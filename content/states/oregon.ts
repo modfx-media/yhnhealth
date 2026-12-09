@@ -1,4 +1,6 @@
 import {
+  CDC_BRFSS_2024_HREF,
+  CDC_BRFSS_2024_LABEL,
   CDC_OBESITY_2024_HREF,
   CDC_OBESITY_2024_LABEL,
   CENSUS_AGE_65_2024_HREF,
@@ -7,6 +9,7 @@ import {
 import type { HoStatePage } from "./types";
 
 /** Final Oregon copy, Nov 13, 2026. Copy kept as written. */
+/** Dec 9, 2026: shared credential and program-blurb text replaced with one link line; state-specific CDC BRFSS 2024 figures added (see Sources). */
 const oregon: HoStatePage = {
   slug: "oregon",
   name: "Oregon",
@@ -27,7 +30,7 @@ const oregon: HoStatePage = {
     },
     {
       type: "p",
-      text: "From an Oregon address the visit is a Health Optimization Program with Dr. Lillee Chianese, DC, ART, CPSC, NRCME, held on video. There is no Your Health Now room in Portland, Eugene, Salem, Bend, or Medford. The longer pathway for complex or ongoing illness, Personalized Clinical Care, is also not listed for this state. Washington, across the Columbia, is one of the nine places where that clinical pathway is published. A Portland ZIP code does not put you on Washington\u2019s page. If you live in California, use the California Health Optimization page instead of this one: [Health Optimization in California](/health-optimization-programs/california). The nine-place list itself is on [Functional Medicine](/functional-medicine).",
+      text: "From an Oregon address the visit is a Health Optimization Program, held on video. There is no Your Health Now room in Portland, Eugene, Salem, Bend, or Medford. The longer pathway for complex or ongoing illness, Personalized Clinical Care, is also not listed for this state. Washington, across the Columbia, is one of the nine places where that clinical pathway is published. A Portland ZIP code does not put you on Washington\u2019s page. If you live in California, use the California Health Optimization page instead of this one: [Health Optimization in California](/health-optimization-programs/california). The nine-place list itself is on [Functional Medicine](/functional-medicine).",
     },
     {
       type: "p",
@@ -44,8 +47,8 @@ const oregon: HoStatePage = {
     {
       type: "ul",
       items: [
-        "All twelve [Health Optimization Programs](/health-optimization-programs), by secure video, from anywhere in the state.",
-        "A complimentary 30-minute consult with Dr. Lillee, booked through Jane App or by calling (609) 651-7436, as a fit check before a first visit.",
+        "Any [Health Optimization Program](/health-optimization-programs) over secure video, from Astoria to Ontario and Klamath Falls.",
+        "A free 30-minute fit check, bookable in Jane App or by phone at (609) 651-7436.",
       ],
     },
     {
@@ -91,35 +94,47 @@ const oregon: HoStatePage = {
     },
     {
       type: "h2",
-      text: "Oregon health picture, and which programs are most relevant here",
+      text: "Oregon in the public health data",
     },
     {
       type: "p",
-      text: "These figures describe the state. They are not testimonials, and they are not a diagnosis.",
+      text: "These are statewide figures from the Census Bureau and the CDC. None of them describe our patients.",
     },
     {
       type: "p",
-      text: "Oregon is older than the country as a whole. The Census Bureau\u2019s 2024 ACS 1-year estimates put 19.9% of Oregon\u2019s population at age 65 or older, compared with 18.0% nationally \u2014 older than Texas (14.0%) and Georgia (15.8%), and close to Michigan and Ohio. That is why the Oregon guide leads with the [Longevity & Healthy Aging Program](/health-optimization-programs), for people who want a proactive plan around energy, cognitive function, and longer-term wellness, and the [Heart Health Optimization Program](/health-optimization-programs), for people whose focus is cardiovascular wellness or family history. Neither program is emergency care, and neither replaces a local physician when urgent symptoms appear.",
+      text: "Oregon skews older than the U.S. In the Census Bureau\u2019s 2024 ACS 1-year estimates, 19.9% of Oregonians are 65 or older, compared with 18.0% nationally and 14.0% in Texas. So this guide leads with [Longevity & Healthy Aging](/health-optimization-programs) and [Heart Health Optimization](/health-optimization-programs). Neither is emergency care, and neither takes the place of an Oregon physician when symptoms are urgent.",
     },
     {
       type: "p",
-      text: "The CDC\u2019s 2024 BRFSS adult obesity maps put Oregon at 33.5%. That is lower than Michigan, Ohio, Texas, and Georgia on the same table, and it is still more than one in three adults. For residents whose goals involve weight change, cravings, low energy, or a slower metabolism, the [Healthy Weight & Metabolism Program](/health-optimization-programs) is the pathway designed for that work.",
+      text: "Oregon\u2019s adult obesity rate on the CDC\u2019s 2024 BRFSS maps is 33.5%, lower than Michigan, Ohio, Texas, or Georgia but still about one adult in three. For weight or metabolism goals, ask about the [Healthy Weight & Metabolism Program](/health-optimization-programs).",
     },
     {
       type: "p",
-      text: "The [Hormone Balance & Vitality Program](/health-optimization-programs) is the fourth pathway we highlight here, for symptoms that may be related to hormone imbalance such as fatigue, weight changes, poor sleep, mood changes, or low energy. Before the consult, a useful briefing is [when functional medicine and conventional care each fit](/articles/functional-medicine-vs-conventional). If inflammation or nutrition is more of the picture, [inflammation and chronic illness](/articles/inflammation-chronic-illness) and [personalized nutrition and functional medicine](/articles/personalized-nutrition-functional-medicine) are the closer reads.",
+      text: "Two other Oregon answers in the CDC\u2019s 2024 Behavioral Risk Factor Surveillance System are worth knowing. 27.3% of adults said a health professional had told them they have a depressive disorder, compared with a 22.0% median for the states and D.C. And 74.5% had a routine checkup in the past year, below the 79.2% median.",
+    },
+    {
+      type: "p",
+      text: "Oregonians are active, though. Only 19.0% reported no exercise outside work in the past month, under the 21.8% median and the lowest of the ten states we cover. A program can build on that. It cannot treat depression. If low mood is the main thing going on, an Oregon mental health clinician or your doctor is the right first call, and 988 is there by phone or text in a crisis.",
+    },
+    {
+      type: "p",
+      text: "Hormone-related symptoms, such as poor sleep, low energy, or changes in weight and mood, fall under the [Hormone Balance & Vitality Program](/health-optimization-programs). Useful reading first: [when functional medicine and conventional care each fit](/articles/functional-medicine-vs-conventional), plus [inflammation and chronic illness](/articles/inflammation-chronic-illness) or [personalized nutrition and functional medicine](/articles/personalized-nutrition-functional-medicine) if those are closer to your concerns.",
     },
     {
       type: "h2",
-      text: "Limits of this offer, stated plainly",
+      text: "What this offer does not cover in Oregon",
     },
     {
       type: "p",
-      text: "What we do, on this offer, is a structured Health Optimization Program: a documented intake, a 90-minute visit with Dr. Lillee, a 6- or 12-month pathway, and follow-up, using a functional medicine approach. What we do not do from Oregon is provide a local physical exam, an adjustment, urgent or emergency care, or Personalized Clinical Care for complex illness. We also do not present Dr. Lillee as a medical doctor or as a naturopathic physician. A Health Optimization Program is not a replacement for your Oregon primary care relationship.",
+      text: "Here the offer is a structured program: intake paperwork, a ninety-minute first visit on video, then six or twelve months of follow-up. From Oregon it does not include a hands-on exam, an adjustment, urgent care, or the clinical pathway for complex illness, and it does not replace your Oregon primary care doctor. The clinician is also not a naturopathic physician.",
     },
     {
       type: "p",
-      text: "If the consult shows that your case is more complex than a program, the honest answer may be that the clinical pathway is not listed in Oregon and that another kind of local care is the better next step.",
+      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD. Training and background are on [Meet the Doctor](/meet-the-doctor), and every program is described on the [programs page](/health-optimization-programs).",
+    },
+    {
+      type: "p",
+      text: "If the consult shows your situation is more than a program can handle, we will point you toward local care in Oregon instead.",
     },
     {
       type: "h2",
@@ -136,8 +151,8 @@ const oregon: HoStatePage = {
   ],
   faqs: [
     {
-      q: "Is there a Your Health Now clinic in Portland, Eugene, or Bend?",
-      a: "No. There is no YHN office anywhere in Oregon. Program visits are by secure video statewide. The two physical clinics are in Merchantville, New Jersey, and Chalfont, Pennsylvania.",
+      q: "Do you have a clinic in Portland, Eugene, or Bend?",
+      a: "No. There is no office anywhere in Oregon. Oregonians do the program on secure video, and our two physical offices are in Merchantville, New Jersey, and Chalfont, Pennsylvania.",
     },
     {
       q: "Is functional medicine telehealth offered in Oregon? What about Washington, next door?",
@@ -148,12 +163,8 @@ const oregon: HoStatePage = {
       a: "The calendar is Eastern time. Most of Oregon is Pacific time, so subtract three hours. Posted hours that run until 8:00 p.m. Eastern close at 5:00 p.m. Pacific. If you live in the part of Malheur County that uses Mountain time, subtract two hours.",
     },
     {
-      q: "Is Dr. Lillee a medical doctor or a naturopathic physician?",
-      a: "No. She is a Doctor of Chiropractic (DC, ART, CPSC, NRCME). Her training is listed on [Meet the Doctor](/meet-the-doctor). Your Health Now is not a naturopathic clinic.",
-    },
-    {
-      q: "Can I get a chiropractic adjustment in Oregon through this visit?",
-      a: "No. Adjustments and physical exams are only at the New Jersey and Pennsylvania clinics. Oregon program visits are video only.",
+      q: "Is an adjustment included for Oregon patients?",
+      a: "No. Exams and adjustments only happen in person in New Jersey and Pennsylvania. From Oregon, every visit is on video.",
     },
     {
       q: "Is this a mental-health clinic?",
@@ -172,6 +183,10 @@ const oregon: HoStatePage = {
     {
       href: CENSUS_AGE_65_2024_HREF,
       text: `${CENSUS_AGE_65_2024_LABEL}. Oregon 19.9%; United States 18.0%.`,
+    },
+    {
+      href: CDC_BRFSS_2024_HREF,
+      text: `${CDC_BRFSS_2024_LABEL}. Oregon, 2024 crude prevalence: ever told they have a depressive disorder 27.3% (median 22.0%); routine checkup within the past year 74.5% (median 79.2%); no leisure-time physical activity 19.0% (median 21.8%).`,
     },
   ],
 };
