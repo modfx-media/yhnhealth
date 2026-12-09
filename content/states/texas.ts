@@ -1,4 +1,6 @@
 import {
+  CDC_BRFSS_2024_HREF,
+  CDC_BRFSS_2024_LABEL,
   CDC_OBESITY_2024_HREF,
   CDC_OBESITY_2024_LABEL,
   CENSUS_AGE_65_2024_HREF,
@@ -7,6 +9,7 @@ import {
 import type { HoStatePage } from "./types";
 
 /** Final Texas copy, Nov 13, 2026. Broken article URLs were retargeted to /articles/functional-medicine-fatigue-root-causes. */
+/** Dec 9, 2026: shared credential and program-blurb text replaced with one link line; state-specific CDC BRFSS 2024 figures added (see Sources). */
 const texas: HoStatePage = {
   slug: "texas",
   name: "Texas",
@@ -23,11 +26,11 @@ const texas: HoStatePage = {
     },
     {
       type: "p",
-      text: "What a Texan can start, from the Piney Woods to the Permian Basin, is a video Health Optimization Program with Dr. Lillee Chianese, DC, ART, CPSC, NRCME. It is a proactive plan for energy, hormones, metabolism, and longer-range health, for someone who is not asking to unpack a complex illness on the first call. You begin with a fit-check conversation. If you continue, the next session is ninety minutes on video, and you then decide on six months or a year.",
+      text: "What a Texan can start, from the Piney Woods to the Permian Basin, is a Health Optimization Program run over video: a planned stretch of work on energy, hormones, weight, or how you want to feel at sixty. It is not built for someone who needs a complicated illness worked up. The first call is a short fit check. If you go ahead, a ninety-minute history visit follows, and the program itself runs six or twelve months.",
     },
     {
       type: "p",
-      text: "What is not currently listed for Texas is Personalized Clinical Care, the functional medicine telehealth pathway Your Health Now offers for more complex or ongoing illness. That clinical pathway is open today in nine places listed on the [Functional Medicine](/functional-medicine) page: New Jersey, Pennsylvania, Florida, Delaware, Vermont, Arizona, Idaho, Washington, and Washington, D.C. If you live in Texas and your situation is chronic, multi-system, or has not improved with conventional care, say so on the consult. We will not place you in a Health Optimization Program just so Texas has a listing, and we will not imply that the nine-state clinical pathway is already listed here.",
+      text: "Personalized Clinical Care, our functional medicine pathway for complex or long-running illness, is not listed for Texas. The [Functional Medicine](/functional-medicine) page shows where it is open. If your problem is chronic, touches several body systems, or has not improved with standard care, tell us on the first call. We will not sign a Texan up for a program just so the state has a listing.",
     },
     {
       type: "p",
@@ -44,8 +47,8 @@ const texas: HoStatePage = {
     {
       type: "ul",
       items: [
-        "All twelve [Health Optimization Programs](/health-optimization-programs), by secure video, from anywhere in the state.",
-        "A complimentary 30-minute consult with Dr. Lillee, booked through Jane App or by calling (609) 651-7436, as a fit check before a first visit.",
+        "Every [Health Optimization Program](/health-optimization-programs) by secure video, whether you log in from Lubbock, Laredo, or a ranch outside Abilene.",
+        "A free 30-minute consult, booked through Jane App or by calling (609) 651-7436, to check fit before any paid visit.",
       ],
     },
     {
@@ -90,39 +93,47 @@ const texas: HoStatePage = {
     },
     {
       type: "p",
-      text: "There is no \u201cAustin track,\u201d no \u201cHouston track,\u201d and no \u201cWest Texas track.\u201d The program is the program. The only geography that changes the logistics is which clock you use when you book, and whether you also intend to travel to one of the two clinics for hands-on care, which most Texas residents will not.",
+      text: "Nobody gets a separate Austin, Houston, or West Texas version. What changes from one part of Texas to another is the clock you book on, and whether you would ever fly east for hands-on care at one of the two offices. Most Texans never do.",
     },
     {
       type: "h2",
-      text: "Texas health picture, and which programs are most relevant here",
+      text: "Texas numbers from the CDC and the Census Bureau",
     },
     {
       type: "p",
-      text: "These figures describe the state. They are not testimonials, and they are not a diagnosis.",
+      text: "None of the numbers below come from our patients. They are statewide survey and census figures. They tell you about Texas, not about you.",
     },
     {
       type: "p",
-      text: "The CDC\u2019s 2024 BRFSS maps of self-reported height and weight ([adult obesity by state, 2024](https://www.cdc.gov/obesity/media/pdfs/2025/12/2011-2024-overall-obesity-prevalence-map-508.pdf)) put Texas at 35.6%, higher than New York, California, and Florida, whose guides are already on this site. For residents whose goals involve weight change, cravings, low energy, or a slower metabolism, the [Healthy Weight & Metabolism Program](/health-optimization-programs) is the pathway designed for that work. It is not a claim that we treat a particular diagnosis, and it is not a promise of a particular result.",
+      text: "On the CDC\u2019s 2024 BRFSS obesity table, built from what adults report about their own height and weight ([adult obesity by state, 2024](https://www.cdc.gov/obesity/media/pdfs/2025/12/2011-2024-overall-obesity-prevalence-map-508.pdf)), Texas sits at 35.6%. That is roughly one adult in three. If weight, cravings, or a slow metabolism is why you are reading this, ask about the [Healthy Weight & Metabolism Program](/health-optimization-programs) on the consult. Nobody can promise a number on the scale, and we will not.",
     },
     {
       type: "p",
-      text: "Texas is also younger, as a whole, than the country. The Census Bureau\u2019s 2024 ACS 1-year estimates put 14.0% of Texas\u2019s population at age 65 or older, compared with 18.0% nationally. A younger age structure is not the same thing as having no interest in staying well over time, and it does not mean every Texas patient is early in adulthood. Two other programs belong in a Texas conversation because of how people actually describe their days: long commutes, shift work, and the distance between cities. The [Energy Restoration Program](/health-optimization-programs) is for ongoing fatigue, burnout, low motivation, poor recovery, or brain fog. The [Hormone Balance & Vitality Program](/health-optimization-programs) is for symptoms that may be related to hormone imbalance such as fatigue, weight changes, poor sleep, mood changes, or low energy. Briefings before the consult, not substitutes for it, are [why fatigue persists](/articles/functional-medicine-fatigue-root-causes) and [when functional medicine and conventional care each fit](/articles/functional-medicine-vs-conventional).",
+      text: "Texas skews young. Census Bureau ACS 1-year estimates for 2024 put 14.0% of Texans at 65 or older, against 18.0% for the whole country. Most Texans who call us are working age, and the conversation is usually about energy, sleep, and hormones while holding down a job and a long drive. That is where [Energy Restoration](/health-optimization-programs) and [Hormone Balance & Vitality](/health-optimization-programs) come in. For reading before the call, try [why fatigue persists](/articles/functional-medicine-fatigue-root-causes) and [when functional medicine and conventional care each fit](/articles/functional-medicine-vs-conventional).",
     },
     {
       type: "p",
-      text: "The [Longevity & Healthy Aging Program](/health-optimization-programs) remains open to Texas residents who want that longer view, even though the state as a whole is younger than Oregon, Michigan, or Ohio. The other programs on the main [programs](/health-optimization-programs) page stay open as well, including the Heart Health Optimization Program for people whose focus is cardiovascular wellness or family history. That program is not emergency care, and it does not replace a local physician when urgent symptoms appear.",
+      text: "The same 2024 CDC survey, the Behavioral Risk Factor Surveillance System, asked Texans a few other questions that matter here. 25.1% said they had done no physical activity or exercise outside their job in the past month, above the 21.8% median for the states and D.C. 24.0% said they had no one they think of as their personal doctor or health care provider, the highest share of the ten states we cover and well over the 16.1% median. And 17.4% said that at some point in the past year they needed to see a doctor but could not because of the cost.",
+    },
+    {
+      type: "p",
+      text: "Put together, that is a lot of Texans without a regular doctor. A video program does not fix that, and it should not be your only care. If you do not have a primary care doctor in Texas, finding one is worth doing alongside anything you start with us, especially because 13.5% of Texas adults in the same survey said a doctor had told them they have diabetes, and diabetes needs regular local follow-up.",
+    },
+    {
+      type: "p",
+      text: "Longer-range goals are welcome too. The [Longevity & Healthy Aging Program](/health-optimization-programs) is open to Texans of any age, and the Heart Health Optimization Program is there for people with a family history they want to get ahead of. Neither is emergency care. Chest pain or stroke signs mean 911 or the nearest Texas ER, not a video booking.",
     },
     {
       type: "h2",
-      text: "Who you see, and questions we will answer plainly",
+      text: "Who you see, and where a program stops",
     },
     {
       type: "p",
-      text: "Telehealth visits are with Dr. Lillee Chianese. She is a Doctor of Chiropractic (Sherman College, summa cum laude). She is Webster Technique Certified, an Elite Provider in Active Release Technique (ART), an instructor for the Certification in Patient-Specific Chiropractic (CPSC), and a Nationally Registered Certified Medical Examiner (NRCME). She is not an MD, and Your Health Now is not a naturopathic clinic. Those are the two comparisons people in Texas often raise with us first. Her full training is on [Meet the Doctor](/meet-the-doctor).",
+      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD. Training and background are on [Meet the Doctor](/meet-the-doctor), and every program is described on the [programs page](/health-optimization-programs).",
     },
     {
       type: "p",
-      text: "A Health Optimization Program is also not a substitute for a Texas primary care relationship. If the consult shows that your case is more complex than a program, the honest answer may be that the clinical pathway is not listed in Texas and that another kind of local care is the better next step.",
+      text: "If the first call shows your case is bigger than a program, we will tell you. For a Texan the better answer may be a local physician, a specialist in Houston or Dallas, or a clinic closer to home, not a program stretched to fit.",
     },
     {
       type: "h2",
@@ -139,32 +150,32 @@ const texas: HoStatePage = {
   ],
   faqs: [
     {
-      q: "Is there a Your Health Now clinic in Austin, Houston, Dallas, or San Antonio?",
-      a: "No. There is no YHN office anywhere in Texas. Program visits are by secure video statewide. The two physical clinics are in Merchantville, New Jersey, and Chalfont, Pennsylvania.",
+      q: "Do you have an office in Austin, Houston, Dallas, or San Antonio?",
+      a: "No. There is nothing in Texas. Visits happen over secure video wherever you are in the state, and our only two offices are in New Jersey and Pennsylvania.",
     },
     {
-      q: "Is functional medicine telehealth (Personalized Clinical Care) offered in Texas?",
-      a: "Not currently. Texas residents can use Health Optimization Programs by video. The more intensive functional medicine clinical pathway is listed today in nine other states and Washington, D.C., not in Texas.",
+      q: "Can a Texan get the functional medicine pathway, Personalized Clinical Care?",
+      a: "Not at the moment. In Texas the listed option is a Health Optimization Program by video. The clinical pathway for more complex illness is listed for other states, which the Functional Medicine page names.",
     },
     {
       q: "What time should I book if I live in Texas?",
       a: "The calendar is Eastern time. Most of Texas is Central time, so subtract one hour. If you live in El Paso or Hudspeth County, you are on Mountain time; subtract two hours. Posted hours that run until 8:00 p.m. Eastern close at 7:00 p.m. Central and 6:00 p.m. Mountain.",
     },
     {
-      q: "Is Dr. Lillee a medical doctor?",
-      a: "No. She is a Doctor of Chiropractic (DC, ART, CPSC, NRCME). Her training is listed on [Meet the Doctor](/meet-the-doctor). Your Health Now is not a naturopathic clinic.",
-    },
-    {
-      q: "Can I get a chiropractic adjustment as part of this Texas visit?",
-      a: "No. Adjustments and physical exams are only at the New Jersey and Pennsylvania clinics. Texas program visits are video only.",
+      q: "Can I get adjusted as part of a Texas program?",
+      a: "No. Adjustments need hands on, and those only happen at the Merchantville and Chalfont offices. Everything for Texas patients is on video.",
     },
     {
       q: "Is the program any different if I live in a major metro, or only if I live far from one?",
       a: "No. The program is open to Texas residents statewide. There is no metro requirement, because there is no Texas office to be near.",
     },
     {
-      q: "What if my situation is more complex than a Health Optimization Program?",
-      a: "Tell Dr. Lillee that on the complimentary consult. Do not choose a proactive program just because it is the offer currently listed for Texas. If Personalized Clinical Care is not open in the state, the honest next step may be a different kind of local care, not a stretched program.",
+      q: "What if a program is the wrong fit for me?",
+      a: "Say so on the free call. We would rather tell a Texan that a local doctor or specialist is the better next step than sell a six-month program that does not match the problem.",
+    },
+    {
+      q: "Why does this page talk about having a regular doctor?",
+      a: "Because in the CDC\u2019s 2024 survey, 24.0% of Texas adults said they had no personal doctor or health care provider. A video program is meant to sit next to local primary care, not take its place.",
     },
   ],
   sources: [
@@ -175,6 +186,10 @@ const texas: HoStatePage = {
     {
       href: CENSUS_AGE_65_2024_HREF,
       text: `${CENSUS_AGE_65_2024_LABEL}. Texas 14.0%; United States 18.0%.`,
+    },
+    {
+      href: CDC_BRFSS_2024_HREF,
+      text: `${CDC_BRFSS_2024_LABEL}. Texas, 2024 crude prevalence: no leisure-time physical activity 25.1% (median 21.8%); no personal doctor or health care provider 24.0% (median 16.1%); could not see a doctor because of cost 17.4% (median 11.5%); ever told they have diabetes 13.5%.`,
     },
   ],
 };

@@ -1,14 +1,17 @@
 import {
+  CDC_BRFSS_2024_HREF,
+  CDC_BRFSS_2024_LABEL,
+  CDC_NNDSS_2023_HREF,
+  CDC_NNDSS_2023_LABEL,
   CDC_OBESITY_2024_HREF,
   CDC_OBESITY_2024_LABEL,
   CENSUS_AGE_65_2024_HREF,
   CENSUS_AGE_65_2024_LABEL,
-  CDC_NNDSS_2023_HREF,
-  CDC_NNDSS_2023_LABEL,
 } from "./citations";
 import type { HoStatePage } from "./types";
 
 /** Final Michigan copy, Nov 13, 2026. Copy kept as written. */
+/** Dec 9, 2026: shared credential and program-blurb text replaced with one link line; state-specific CDC BRFSS 2024 figures added (see Sources). */
 const michigan: HoStatePage = {
   slug: "michigan",
   name: "Michigan",
@@ -46,8 +49,8 @@ const michigan: HoStatePage = {
     {
       type: "ul",
       items: [
-        "All twelve [Health Optimization Programs](/health-optimization-programs), by secure video, from anywhere in the state.",
-        "A complimentary 30-minute consult with Dr. Lillee, booked through Jane App or by calling (609) 651-7436, as a fit check before a first visit.",
+        "Any of the [Health Optimization Programs](/health-optimization-programs) on secure video, from Detroit and Grand Rapids up to Houghton and Sault Ste. Marie.",
+        "A no-cost 30-minute consult first, in Jane App or at (609) 651-7436.",
       ],
     },
     {
@@ -68,7 +71,7 @@ const michigan: HoStatePage = {
     },
     {
       type: "p",
-      text: "Most of Michigan is on Eastern time, the same clock as our clinics. Four western Upper Peninsula counties \u2014 Gogebic, Iron, Dickinson, and Menominee \u2014 are on Central time, one hour behind. If you live in one of those four counties, subtract an hour from the booking calendar. An 8:00 a.m. Eastern slot is 7:00 a.m. there. The posted Monday\u2013Friday hours of 7:30 a.m. to 8:00 p.m. Eastern run 6:30 a.m. to 7:00 p.m. Central. Everyone else in Michigan, including Detroit, Grand Rapids, Ann Arbor, and the rest of the Upper Peninsula, stays on Eastern time and does not convert.",
+      text: "Lower Michigan and most of the Upper Peninsula keep Eastern time, the same as our offices. Gogebic, Iron, Dickinson, and Menominee counties use Central time, so subtract an hour there: an 8:00 a.m. calendar slot is 7:00 a.m. in Iron Mountain or Ironwood, and the last 8:00 p.m. Eastern opening is 7:00 p.m.",
     },
     {
       type: "p",
@@ -76,31 +79,39 @@ const michigan: HoStatePage = {
     },
     {
       type: "p",
-      text: "There is no \u201cLower Peninsula track\u201d and no \u201cUpper Peninsula track.\u201d The program is the program. The only geography that changes the logistics is which clock you use when you book.",
+      text: "The program does not change between peninsulas. Only the booking clock does.",
     },
     {
       type: "h2",
-      text: "Michigan health picture, and which programs are most relevant here",
+      text: "Michigan in the CDC and Census numbers",
     },
     {
       type: "p",
-      text: "These figures describe the state, not results we claim for patients.",
+      text: "All of these are statewide public figures, not anything measured in our practice.",
     },
     {
       type: "p",
-      text: "The CDC\u2019s 2024 BRFSS adult obesity maps put Michigan at 36.1%, among the higher figures for the states with guides so far, and well above New York, California, and Florida. For residents whose goals involve weight change, cravings, low energy, or a slower metabolism, the [Healthy Weight & Metabolism Program](/health-optimization-programs) is the pathway designed for that work. It is not a promise of a particular result.",
+      text: "Michigan adults reported an obesity rate of 36.1% on the CDC\u2019s 2024 BRFSS maps, well above New York, California, and Florida. If weight, cravings, or a slowed metabolism is your reason for calling, the [Healthy Weight & Metabolism Program](/health-optimization-programs) is the one to ask about. No one can promise you a result, and we will not try.",
     },
     {
       type: "p",
-      text: "Michigan is also older than the country as a whole. The Census Bureau\u2019s 2024 ACS 1-year estimates put 19.6% of Michigan\u2019s population at age 65 or older, compared with 18.0% nationally. For residents whose goal is to stay capable as they age, the [Longevity & Healthy Aging Program](/health-optimization-programs) and the [Heart Health Optimization Program](/health-optimization-programs) are the pathways written for that longer view \u2014 energy, cognitive function, cardiovascular wellness, or family history. Neither program is emergency care, and neither replaces a local physician when urgent symptoms appear.",
+      text: "Michigan is a little older than the country. 19.6% of residents were 65 or older in the Census Bureau\u2019s 2024 ACS 1-year estimates, against 18.0% nationally. For staying strong and sharp with age, look at [Longevity & Healthy Aging](/health-optimization-programs) and [Heart Health Optimization](/health-optimization-programs). Neither is emergency care, and a Michigan physician comes first for any sudden symptoms.",
     },
     {
       type: "p",
-      text: "A third public fact that belongs on a Michigan page is tick-borne illness. CDC\u2019s 2023 National Notifiable Diseases Surveillance System tables report 1,152 Lyme disease cases in Michigan (1,089 confirmed and 63 probable). A Health Optimization Program is not a Lyme pathway. If tick-borne illness, lingering symptoms after a tick bite, or a long, complicated recovery is why you are calling, say so on the consult. We will not stretch a proactive program to cover a kind of care that is not currently listed for Michigan. The site\u2019s articles on [chronic Lyme and functional medicine](/articles/chronic-lyme-functional-medicine) and [chronic Lyme vs. mold illness](/articles/chronic-lyme-vs-mold-illness-symptoms-and-testing), and the [Lyme disease solutions](/lyme-disease-solutions) page, are useful background; they are not a substitute for a clinical pathway that this state does not yet have on the live site.",
+      text: "Lyme disease is part of Michigan\u2019s picture as well. CDC\u2019s 2023 National Notifiable Diseases Surveillance System tables list 1,152 Michigan cases, 1,089 confirmed and 63 probable. A Health Optimization Program is not Lyme care, and the clinical pathway that might cover it is not listed for Michigan. If a tick bite or a long recovery is why you are calling, say so on the consult. Background reading: [chronic Lyme and functional medicine](/articles/chronic-lyme-functional-medicine), [chronic Lyme vs. mold illness](/articles/chronic-lyme-vs-mold-illness-symptoms-and-testing), and [Lyme disease solutions](/lyme-disease-solutions).",
     },
     {
       type: "p",
-      text: "The [Energy Restoration Program](/health-optimization-programs) remains open as well, for ongoing fatigue, burnout, poor recovery, or brain fog, and pairs naturally with the article on [functional medicine and fatigue](/articles/functional-medicine-fatigue-root-causes).",
+      text: "Michigan\u2019s answers in the CDC\u2019s 2024 Behavioral Risk Factor Surveillance System point in two directions. 26.7% of adults said they had been told they have a depressive disorder, above the 22.0% median for the states and D.C., and 13.6% had been told they have diabetes. Yet only 11.6% said they had no personal doctor or provider, the lowest share of the ten states we cover and well under the 16.1% median.",
+    },
+    {
+      type: "p",
+      text: "Most Michigan callers, then, already have a doctor. Keep that doctor involved, especially for diabetes follow-up. Depression needs a mental health clinician or your physician, not a wellness program, and in a crisis you can call or text 988.",
+    },
+    {
+      type: "p",
+      text: "[Energy Restoration](/health-optimization-programs) is open as well, for fatigue, burnout, or slow recovery, with [functional medicine and fatigue](/articles/functional-medicine-fatigue-root-causes) as background reading.",
     },
     {
       type: "h2",
@@ -108,7 +119,11 @@ const michigan: HoStatePage = {
     },
     {
       type: "p",
-      text: "Telehealth visits are with Dr. Lillee Chianese. She is a Doctor of Chiropractic (Sherman College, summa cum laude). She is Webster Technique Certified, an Elite Provider in Active Release Technique (ART), an instructor for the Certification in Patient-Specific Chiropractic (CPSC), and a Nationally Registered Certified Medical Examiner (NRCME). She is not an MD. People in Michigan often ask what a functional medicine doctor actually does, and what the disadvantages are. On this offer, the work is a structured Health Optimization Program: a documented intake, a 90-minute visit, a 6- or 12-month pathway, and follow-up. From Michigan, this offer does not include a local clinic visit, a physical exam, an adjustment, emergency care, or Personalized Clinical Care. It does not replace your Michigan primary care relationship. Her biography is on [Meet the Doctor](/meet-the-doctor).",
+      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD. Training and background are on [Meet the Doctor](/meet-the-doctor), and every program is described on the [programs page](/health-optimization-programs).",
+    },
+    {
+      type: "p",
+      text: "People in Michigan often ask what a functional medicine doctor actually does. On this offer the answer is a structured program: intake, a ninety-minute video visit, six or twelve months of follow-up. It does not include a clinic visit, an exam, an adjustment, emergency care, or Personalized Clinical Care, and it does not replace your Michigan primary care doctor.",
     },
     {
       type: "h2",
@@ -129,24 +144,20 @@ const michigan: HoStatePage = {
       a: "No. There is no YHN office on the Lower Peninsula or the Upper Peninsula. Program visits are by secure video statewide.",
     },
     {
-      q: "Is functional medicine telehealth offered in Michigan, or only Health Optimization Programs?",
-      a: "Only the Health Optimization Programs are currently listed as open to Michigan residents. Personalized Clinical Care is offered today in nine other states and Washington, D.C., not in Michigan.",
+      q: "Is the functional medicine pathway open in Michigan, or just the programs?",
+      a: "Just the Health Optimization Programs for now. Personalized Clinical Care is listed in other states, and Michigan is not on that list yet.",
     },
     {
       q: "I live in the western Upper Peninsula. How do I book?",
       a: "If you live in Gogebic, Iron, Dickinson, or Menominee County, you are on Central time, one hour behind the booking calendar. Subtract an hour from the Eastern-time slot you see. The rest of Michigan, including the rest of the Upper Peninsula, stays on Eastern time and does not convert.",
     },
     {
-      q: "Is Dr. Lillee a medical doctor?",
-      a: "No. She is a Doctor of Chiropractic (DC, ART, CPSC, NRCME). Details are on [Meet the Doctor](/meet-the-doctor).",
-    },
-    {
-      q: "Can I get a chiropractic adjustment in Michigan through this visit?",
-      a: "No. Adjustments and physical exams are only at the New Jersey and Pennsylvania clinics. Michigan program visits are video only.",
+      q: "Will a Michigan program include an adjustment?",
+      a: "No. Adjustments and exams are only done in person at the New Jersey and Pennsylvania offices. Michigan visits are on video.",
     },
     {
       q: "I have questions about Lyme disease. Is this the right page?",
-      a: "A Health Optimization Program is not the Lyme pathway, and Personalized Clinical Care is not currently listed for Michigan. Tell Dr. Lillee why you are calling on the complimentary consult so you are not placed in the wrong type of care. Background reading is on the Lyme pages linked above.",
+      a: "Probably not on its own. A Health Optimization Program is not Lyme care, and the clinical pathway is not listed for Michigan. Mention Lyme on the free consult so you are not placed in the wrong kind of care. The Lyme pages linked above are background reading.",
     },
     {
       q: "I live in Michigan, near Ohio. Which page should I use?",
@@ -165,6 +176,10 @@ const michigan: HoStatePage = {
     {
       href: CDC_NNDSS_2023_HREF,
       text: `${CDC_NNDSS_2023_LABEL}. Michigan, 2023: 1,152 reported Lyme disease cases (1,089 confirmed, 63 probable).`,
+    },
+    {
+      href: CDC_BRFSS_2024_HREF,
+      text: `${CDC_BRFSS_2024_LABEL}. Michigan, 2024 crude prevalence: ever told they have a depressive disorder 26.7% (median 22.0%); ever told they have diabetes 13.6% (median 12.0%); no personal doctor or health care provider 11.6% (median 16.1%).`,
     },
   ],
 };

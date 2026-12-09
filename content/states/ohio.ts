@@ -1,14 +1,17 @@
 import {
+  CDC_BRFSS_2024_HREF,
+  CDC_BRFSS_2024_LABEL,
+  CDC_NNDSS_2023_HREF,
+  CDC_NNDSS_2023_LABEL,
   CDC_OBESITY_2024_HREF,
   CDC_OBESITY_2024_LABEL,
   CENSUS_AGE_65_2024_HREF,
   CENSUS_AGE_65_2024_LABEL,
-  CDC_NNDSS_2023_HREF,
-  CDC_NNDSS_2023_LABEL,
 } from "./citations";
 import type { HoStatePage } from "./types";
 
 /** Final Ohio copy, Nov 13, 2026. Copy kept as written. */
+/** Dec 9, 2026: shared credential and program-blurb text replaced with one link line; state-specific CDC BRFSS 2024 figures added (see Sources). */
 const ohio: HoStatePage = {
   slug: "ohio",
   name: "Ohio",
@@ -25,11 +28,11 @@ const ohio: HoStatePage = {
     },
     {
       type: "p",
-      text: "What an Ohio resident can start, from the lakefront to the Ohio River, is a video Health Optimization Program with Dr. Lillee Chianese, DC, ART, CPSC, NRCME. It is a proactive plan for people who want help with energy, hormones, metabolism, or a longer view of health, and who are not asking for a complex-illness workup. The opening call is a fit check. If you go on, the next meeting is ninety minutes on video. After that you decide whether to stay six months or a full year.",
+      text: "From Lake Erie to the Ohio River, an Ohio resident can start a Health Optimization Program on video. It is for people who want a plan for energy, hormones, weight, or aging, and who are not looking for a work-up of a complicated illness. A short fit-check call comes first. After that there is a ninety-minute video meeting, and then you choose between six months and a full year.",
     },
     {
       type: "p",
-      text: "What is not currently listed for Ohio is Personalized Clinical Care, the functional medicine telehealth pathway for more complex or ongoing illness. That clinical pathway is open today in nine places listed on the [Functional Medicine](/functional-medicine) page. Pennsylvania, next door, is one of those nine, and Pennsylvania also has an in-person clinic in Chalfont and a live Health Optimization page. If you live in Ohio, those Pennsylvania pages are not your offer. Living in Youngstown or Toledo does not turn you into a Pennsylvania patient. If you live in Pennsylvania, use [Health Optimization in Pennsylvania](/health-optimization-programs/pennsylvania) or [Functional Medicine Telehealth in Pennsylvania](/functional-medicine/pennsylvania) instead of this one. If you live in Michigan, use [Health Optimization in Michigan](/health-optimization-programs/michigan).",
+      text: "Personalized Clinical Care, the pathway for complex or ongoing illness, is not listed for Ohio. Pennsylvania next door is on the [Functional Medicine](/functional-medicine) list and has an office in Chalfont, but those pages are for Pennsylvania residents, and a Youngstown or Toledo address does not change that. Pennsylvanians should use [Health Optimization in Pennsylvania](/health-optimization-programs/pennsylvania) or [Functional Medicine Telehealth in Pennsylvania](/functional-medicine/pennsylvania). Michigan residents have [Health Optimization in Michigan](/health-optimization-programs/michigan).",
     },
     {
       type: "p",
@@ -50,8 +53,8 @@ const ohio: HoStatePage = {
     {
       type: "ul",
       items: [
-        "All twelve [Health Optimization Programs](/health-optimization-programs), by secure video, from anywhere in the state.",
-        "A complimentary 30-minute consult with Dr. Lillee, booked through Jane App or by calling (609) 651-7436, as a fit check before a first visit.",
+        "Each [Health Optimization Program](/health-optimization-programs) on secure video, from Toledo and Akron to Dayton and Athens.",
+        "A free half-hour consult to check fit, through Jane App or (609) 651-7436.",
       ],
     },
     {
@@ -72,7 +75,7 @@ const ohio: HoStatePage = {
     },
     {
       type: "p",
-      text: "The entire state is on Eastern time, the same clock as the Merchantville and Chalfont clinics. A time on the booking calendar is the time on your clock, whether you are in Cincinnati, Cleveland, or along the Indiana or West Virginia line. You do not convert.",
+      text: "All of Ohio is on Eastern time, like our offices, so you never convert, whether you are in Cincinnati, Cleveland, or near the Indiana or West Virginia line.",
     },
     {
       type: "p",
@@ -84,27 +87,35 @@ const ohio: HoStatePage = {
     },
     {
       type: "h2",
-      text: "Ohio health picture, and which programs are most relevant here",
+      text: "Ohio\u2019s health numbers, and how they shape this guide",
     },
     {
       type: "p",
-      text: "These figures describe the state. They are not testimonials, and they are not a diagnosis.",
+      text: "These come from the CDC and the Census Bureau and describe Ohio as a whole, not our patients.",
     },
     {
       type: "p",
-      text: "On the CDC\u2019s 2024 BRFSS adult obesity maps, Ohio\u2019s prevalence is 36.9% \u2014 the highest figure among Texas, Georgia, Michigan, Oregon, and Ohio, and higher than Texas (35.6%), Georgia (35.4%), Michigan (36.1%), and Oregon (33.5%) on the same table. That is one reason we put the [Healthy Weight & Metabolism Program](/health-optimization-programs) first among the programs we highlight here. The program is designed for people dealing with weight gain, difficulty losing weight, cravings, low energy, or a sense that metabolism has slowed. It is not a claim that we treat a particular diagnosis, and it is not a promise of a particular result.",
+      text: "Ohio\u2019s 36.9% adult obesity rate on the CDC\u2019s 2024 BRFSS maps is the highest of the ten states we cover, a little above Michigan at 36.1%. That is why the [Healthy Weight & Metabolism Program](/health-optimization-programs) comes first on this page. It is aimed at weight gain, trouble losing weight, cravings, and low energy. It does not treat a diagnosis, and results are not promised.",
     },
     {
       type: "p",
-      text: "Ohio is also older than the country as a whole. The Census Bureau\u2019s 2024 ACS 1-year estimates put 19.1% of Ohio\u2019s population at age 65 or older, compared with 18.0% nationally. For residents whose goal is to stay capable as they age, the [Longevity & Healthy Aging Program](/health-optimization-programs) and the [Heart Health Optimization Program](/health-optimization-programs) are the pathways written for that work \u2014 energy, cognitive function, cardiovascular wellness, or family history. Neither program is emergency care, and neither replaces a local physician when urgent symptoms appear.",
+      text: "Ohio is slightly older than the U.S. as a whole. The Census Bureau\u2019s 2024 ACS 1-year estimates put 19.1% of Ohioans at 65 or older, compared with 18.0% nationally. For people who want to stay capable later in life, [Longevity & Healthy Aging](/health-optimization-programs) and [Heart Health Optimization](/health-optimization-programs) are the programs to ask about. Urgent symptoms go to an Ohio physician or the ER, not to a video program.",
     },
     {
       type: "p",
-      text: "The third public fact that belongs on an Ohio page is tick-borne illness. CDC\u2019s 2023 National Notifiable Diseases Surveillance System tables report 1,307 Lyme disease cases in Ohio (940 confirmed and 367 probable). A Health Optimization Program is not a Lyme pathway. If Lyme disease, a suspected tick-borne illness, or a long, complicated recovery is why you are calling, say so on the consult. We will not stretch a proactive program to cover a kind of care that is not currently listed for Ohio. The site\u2019s articles on [chronic Lyme and functional medicine](/articles/chronic-lyme-functional-medicine) and [chronic Lyme vs. mold illness](/articles/chronic-lyme-vs-mold-illness-symptoms-and-testing), and the [Lyme disease solutions](/lyme-disease-solutions) page, are useful background; they are not a substitute for Personalized Clinical Care in a state where that pathway is not yet listed.",
+      text: "Tick-borne illness shows up in Ohio\u2019s data too. CDC\u2019s 2023 National Notifiable Diseases Surveillance System tables count 1,307 Ohio Lyme disease cases, 940 confirmed and 367 probable. We do not offer Lyme care in Ohio: a Health Optimization Program is not built for it, and the clinical pathway is not listed here. If that is your situation, tell us on the consult. For background, see the [Lyme disease solutions](/lyme-disease-solutions) page and two articles, one [on chronic Lyme](/articles/chronic-lyme-functional-medicine) and one [comparing Lyme and mold illness](/articles/chronic-lyme-vs-mold-illness-symptoms-and-testing).",
     },
     {
       type: "p",
-      text: "The [Energy Restoration Program](/health-optimization-programs) and the [Hormone Balance & Vitality Program](/health-optimization-programs) remain open to Ohio residents as well. Before the consult, read [why fatigue persists](/articles/functional-medicine-fatigue-root-causes) and [when functional medicine and conventional care each fit](/articles/functional-medicine-vs-conventional).",
+      text: "In the CDC\u2019s 2024 Behavioral Risk Factor Surveillance System, 13.1% of Ohio adults said a doctor had told them they have diabetes, above the 12.0% median for the states and D.C. 22.2% reported no physical activity outside work in the past month, and 26.6% said they had been told they have a depressive disorder, compared with a 22.0% median.",
+    },
+    {
+      type: "p",
+      text: "Diabetes care and depression care both belong with your Ohio doctor or a licensed mental health clinician. A Health Optimization Program is about proactive goals and does not manage either condition. In a mental health crisis, call or text 988.",
+    },
+    {
+      type: "p",
+      text: "Ohioans can also choose [Energy Restoration](/health-optimization-programs) or [Hormone Balance & Vitality](/health-optimization-programs). Two reads before the call: [the fatigue article](/articles/functional-medicine-fatigue-root-causes) and [how functional and conventional care compare](/articles/functional-medicine-vs-conventional).",
     },
     {
       type: "h2",
@@ -112,11 +123,15 @@ const ohio: HoStatePage = {
     },
     {
       type: "p",
-      text: "Telehealth visits are with Dr. Lillee Chianese. She is a Doctor of Chiropractic (Sherman College, summa cum laude). She is Webster Technique Certified, an Elite Provider in Active Release Technique (ART), an instructor for the Certification in Patient-Specific Chiropractic (CPSC), and a Nationally Registered Certified Medical Examiner (NRCME). She is not an MD, and she is not a naturopathic physician. Her biography is on [Meet the Doctor](/meet-the-doctor). A Health Optimization Program is not a replacement for your Ohio primary care relationship.",
+      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD. Training and background are on [Meet the Doctor](/meet-the-doctor), and every program is described on the [programs page](/health-optimization-programs).",
     },
     {
       type: "p",
-      text: "If the consult shows that your case is more complex than a program, the honest answer may be that the clinical pathway is not listed in Ohio and that another kind of local care is the better next step.",
+      text: "A program does not replace your Ohio primary care doctor, and the clinician is not a naturopathic physician.",
+    },
+    {
+      type: "p",
+      text: "When a consult shows a case is bigger than a program, the better next step for an Ohioan is usually local care, and we will say so.",
     },
     {
       type: "h2",
@@ -133,32 +148,28 @@ const ohio: HoStatePage = {
   ],
   faqs: [
     {
-      q: "Is there a Your Health Now clinic in Columbus, Cleveland, or Cincinnati?",
-      a: "No. There is no YHN office anywhere in Ohio. Program visits are by secure video statewide. The two physical clinics are in Merchantville, New Jersey, and Chalfont, Pennsylvania.",
+      q: "Do you have a clinic in Columbus, Cleveland, or Cincinnati?",
+      a: "No. There is no office in Ohio at all. Ohioans do the program on secure video, and the two physical offices are in Merchantville, New Jersey, and Chalfont, Pennsylvania.",
     },
     {
-      q: "Is functional medicine telehealth offered in Ohio, or only Health Optimization Programs?",
-      a: "Only the Health Optimization Programs are currently listed as open to Ohio residents. Personalized Clinical Care is offered today in nine other states and Washington, D.C., not in Ohio.",
+      q: "Can Ohioans use the functional medicine pathway, or only the programs?",
+      a: "Only the Health Optimization Programs right now. Personalized Clinical Care is listed in other states, including Pennsylvania, but not in Ohio.",
     },
     {
       q: "I live in eastern Ohio, near Pennsylvania. Can I use the Chalfont clinic or the Pennsylvania functional medicine page?",
       a: "Those pages are for Pennsylvania residents. If you live in Ohio, this Health Optimization page is the offer currently listed for you. If you live in Pennsylvania, use [Health Optimization in Pennsylvania](/health-optimization-programs/pennsylvania) or [Functional Medicine Telehealth in Pennsylvania](/functional-medicine/pennsylvania).",
     },
     {
-      q: "What time zone is the booking calendar on?",
-      a: "Eastern time, which is Ohio\u2019s time zone statewide. A slot at 7:30 a.m. is 7:30 a.m. on your clock.",
+      q: "Do I need to change the time when I book from Ohio?",
+      a: "No. The calendar is Eastern and so is all of Ohio, so 7:30 a.m. on the calendar is 7:30 a.m. where you are.",
     },
     {
-      q: "Is Dr. Lillee a medical doctor or a naturopathic physician?",
-      a: "No. She is a Doctor of Chiropractic (DC, ART, CPSC, NRCME). Her training is listed on [Meet the Doctor](/meet-the-doctor). Your Health Now is not a naturopathic clinic.",
+      q: "Is an adjustment part of an Ohio program?",
+      a: "No. Exams and adjustments are in person only, in New Jersey and Pennsylvania. Ohio program visits are on video.",
     },
     {
-      q: "Can I get a chiropractic adjustment in Ohio through this visit?",
-      a: "No. Adjustments and physical exams are only at the New Jersey and Pennsylvania clinics. Ohio program visits are video only.",
-    },
-    {
-      q: "I have questions about Lyme disease. Is this the right page?",
-      a: "A Health Optimization Program is not the Lyme pathway, and Personalized Clinical Care is not currently listed for Ohio. Tell Dr. Lillee why you are calling on the complimentary consult so you are not placed in the wrong type of care.",
+      q: "I think I have Lyme disease. Should I book a program?",
+      a: "Not as a substitute for Lyme care. A Health Optimization Program does not treat Lyme, and the clinical pathway is not listed for Ohio. Say why you are calling on the free consult so you are pointed to the right kind of care.",
     },
     {
       q: "Is the program different in Columbus than it is in Cleveland or Cincinnati?",
@@ -177,6 +188,10 @@ const ohio: HoStatePage = {
     {
       href: CDC_NNDSS_2023_HREF,
       text: `${CDC_NNDSS_2023_LABEL}. Ohio, 2023: 1,307 reported Lyme disease cases (940 confirmed, 367 probable).`,
+    },
+    {
+      href: CDC_BRFSS_2024_HREF,
+      text: `${CDC_BRFSS_2024_LABEL}. Ohio, 2024 crude prevalence: ever told they have diabetes 13.1% (median 12.0%); no leisure-time physical activity 22.2% (median 21.8%); ever told they have a depressive disorder 26.6% (median 22.0%).`,
     },
   ],
 };

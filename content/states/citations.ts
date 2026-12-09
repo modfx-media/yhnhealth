@@ -15,3 +15,9 @@ export const CDC_NNDSS_2023_HREF = "https://stacks.cdc.gov/view/cdc/251108/cdc_2
 
 export const CDC_NNDSS_2023_LABEL =
   "CDC National Notifiable Diseases Surveillance System annual tables, United States, 2023";
+
+export const CDC_BRFSS_2024_HREF =
+  "https://data.cdc.gov/Behavioral-Risk-Factors/Behavioral-Risk-Factor-Surveillance-System-BRFSS-P/dttw-5yxu";
+
+export const CDC_BRFSS_2024_LABEL =
+  "CDC, Behavioral Risk Factor Surveillance System (BRFSS) Prevalence & Trends Data, 2024, crude prevalence by state; medians are for all states and D.C.";

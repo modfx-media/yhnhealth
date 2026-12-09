@@ -1,4 +1,6 @@
 import {
+  CDC_BRFSS_2024_HREF,
+  CDC_BRFSS_2024_LABEL,
   CDC_OBESITY_2024_HREF,
   CDC_OBESITY_2024_LABEL,
   CENSUS_AGE_65_2024_HREF,
@@ -7,52 +9,64 @@ import {
 import type { HoStatePage } from "./types";
 
 /** Final California copy, Nov 13, 2026. */
+/** Dec 9, 2026: shared credential and program-blurb text replaced with one link line; state-specific CDC BRFSS 2024 figures added (see Sources). */
 const california: HoStatePage = {
   slug: "california",
   name: "California",
   abbreviation: "CA",
   presence: "ho-telehealth",
   title: "Health Optimization Telehealth in California | YHN",
-  metaDescription:
-    "California residents can start a Health Optimization Program by video with Dr. Lillee Chianese. Book in Pacific time. There is no YHN clinic in California.",
+  metaDescription: "California residents can start a Health Optimization Program by video with Dr. Lillee Chianese. Book in Pacific time. There is no YHN clinic in California.",
   h1: "Health Optimization Programs by Telehealth in California",
   primaryKeyword: "health optimization california",
   blocks: [
     {
       type: "p",
-      text: "California is three hours behind the clocks in our New Jersey and Pennsylvania clinics. That one fact should change how you book. The Your Health Now calendar and the posted clinic hours — Monday through Friday, 7:30 a.m. to 8:00 p.m. Eastern — are 4:30 a.m. to 5:00 p.m. Pacific. An early Eastern slot is still the middle of the night in Los Angeles, San Diego, San Jose, or Sacramento. A late-afternoon Pacific slot is already evening in Merchantville. Pick the time that exists on your clock, not the time that looks convenient on an East Coast calendar.",
+      text: "California is three hours behind the clocks in our New Jersey and Pennsylvania clinics. That one fact should change how you book. The Your Health Now calendar and the posted clinic hours \u2014 Monday through Friday, 7:30 a.m. to 8:00 p.m. Eastern \u2014 are 4:30 a.m. to 5:00 p.m. Pacific. An early Eastern slot is still the middle of the night in Los Angeles, San Diego, San Jose, or Sacramento. A late-afternoon Pacific slot is already evening in Merchantville. Pick the time that exists on your clock, not the time that looks convenient on an East Coast calendar.",
     },
     {
       type: "p",
-      text: "What you are booking is a Health Optimization Program with Dr. Lillee Chianese, DC, ART, CPSC, NRCME, by secure video. Your Health Now does not have a California clinic, and Personalized Clinical Care — the functional medicine telehealth pathway for more complex or ongoing illness — is not currently listed for California. Both of those limits are stated here on purpose. The programs are open to California residents because the site states that Health Optimization consults are open to residents of every state. The clinical pathway is open today in nine other places listed on the [Functional Medicine](/functional-medicine) page, not here.",
+      text: "What you can book from California is a Health Optimization Program, run entirely over secure video. There is no Your Health Now clinic in the state, and Personalized Clinical Care, our functional medicine pathway for complex or long-running illness, is not listed for California. Arizona, one state over, is on that list. California is not. The current list is on the [Functional Medicine](/functional-medicine) page.",
     },
     {
       type: "p",
       text: "Los Angeles, San Diego, and San Francisco are where California patients most often expect a walk-in functional medicine office. That expectation is not a waiting room we have in any of those cities. Care for California residents is one statewide video program with Dr. Lillee, done from home.",
     },
-    { type: "h2", text: "What is available in California — and what is not" },
-    { type: "p", text: "Available to California residents:" },
     {
-      type: "ul",
-      items: [
-        "All twelve [Health Optimization Programs](/health-optimization-programs), by secure video, from anywhere in the state.",
-        "A complimentary 30-minute consult with Dr. Lillee, booked through Jane App or by calling (609) 651-7436, as a fit check before you continue.",
-      ],
+      type: "h2",
+      text: "What is available in California \u2014 and what is not",
     },
-    { type: "p", text: "Not available in California:" },
-    {
-      type: "ul",
-      items: [
-        "A Your Health Now office, a physical exam, or a chiropractic adjustment. Hands-on care is only at 5 W Chestnut Ave, Merchantville, NJ, and 350 N Main St #201, Chalfont, PA. If you are not traveling to one of those clinics, the entire program is video.",
-        "Personalized Clinical Care / functional medicine telehealth for complex or chronic illness. That pathway is currently offered in New Jersey, Pennsylvania, Florida, Delaware, Vermont, Arizona, Idaho, Washington, and Washington, D.C. Arizona, Idaho, and Washington are already on that list; California is not. We will not describe a Health Optimization Program as that clinical pathway, and we do not offer functional medicine clinic care in California.",
-        "A prediction that a program will produce a particular result. Program details are covered in the consult.",
-        "A statement that Dr. Lillee is licensed for every service in California. Telehealth licensing rules vary by state and by provider type. The team confirms licensing and scope of practice before a first visit.",
-      ],
-    },
-    { type: "h2", text: "How care works from California, including the time change" },
     {
       type: "p",
-      text: "The first conversation is the free 30-minute consult. It is not a treatment visit and not a diagnosis. You talk through why you are calling and whether a Health Optimization Program is appropriate. If you continue, the program starts with a 90-minute telehealth visit: intake, goal setting, and the choice of a 6-month or 12-month pathway. Professional supplements, when recommended, are purchased separately.",
+      text: "Available to California residents:",
+    },
+    {
+      type: "ul",
+      items: [
+        "Each of the [Health Optimization Programs](/health-optimization-programs) by secure video, from San Diego to Eureka and out to the Inland Empire.",
+        "A free 30-minute consult first, through Jane App or at (609) 651-7436, to see whether a program fits.",
+      ],
+    },
+    {
+      type: "p",
+      text: "Not available in California:",
+    },
+    {
+      type: "ul",
+      items: [
+        "An office, an in-person exam, or an adjustment in California. Hands-on care only happens at 5 W Chestnut Ave, Merchantville, NJ, and 350 N Main St #201, Chalfont, PA, so for a Californian the whole program is on video.",
+        "The functional medicine clinical pathway for complex or chronic illness. It is listed in other states, California is not one of them, and a Health Optimization Program is not a stand-in for it.",
+        "A promised result. What a program can and cannot do for you is part of the consult.",
+        "A blanket licensing claim for California. Telehealth rules differ by state and by type of provider, and licensing and scope are checked before your first visit.",
+      ],
+    },
+    {
+      type: "h2",
+      text: "How care works from California, including the time change",
+    },
+    {
+      type: "p",
+      text: "Start with the free half-hour consult. It is a conversation about why you are calling, not a diagnosis and not treatment. If a program makes sense, the first paid visit is ninety minutes on video and covers your history and goals, and then you pick six or twelve months. Any professional supplements suggested along the way are bought separately.",
     },
     {
       type: "p",
@@ -71,37 +85,58 @@ const california: HoStatePage = {
       type: "p",
       text: "There is no separate Southern California or Bay Area version of the program. Distance to our clinics is measured in plane tickets, not miles across the state, so the work is designed to be finished by video whether you live in San Diego, the Central Valley, the Bay Area, or far northern California.",
     },
-    { type: "h2", text: "California health picture, and which programs are most relevant here" },
     {
-      type: "p",
-      text: "These figures describe the state. They are not testimonials, and they are not a diagnosis.",
+      type: "h2",
+      text: "What California\u2019s public health numbers show",
     },
     {
       type: "p",
-      text: "The CDC’s 2024 BRFSS adult obesity maps put California at 29.1% — close to New York (29.5%) and Florida (29.6%) on the same table. For residents whose goals involve weight change, cravings, or metabolism, the [Healthy Weight & Metabolism Program](/health-optimization-programs) is the pathway designed for that work.",
+      text: "Everything in this section is statewide data from federal surveys. It is not a summary of our patients.",
     },
     {
       type: "p",
-      text: "California is younger, as a whole, than the other states in this first group. The Census Bureau’s 2024 ACS 1-year estimates put 16.5% of California’s population at age 65 or older, compared with 18.0% nationally, 20.4% in Pennsylvania, and 21.8% in Florida. “Younger than Florida” is not the same thing as having no interest in aging well. People in Los Angeles, San Diego, and the Bay Area often want a longevity clinic they can walk into. Your Health Now does not keep a storefront clinic in any of those cities. Longevity support with Dr. Lillee is a video program you do from home. The [Longevity & Healthy Aging Program](/health-optimization-programs) is the pathway written for people who want to take a proactive approach to energy, cognitive function, and longer-term wellness. The [Heart Health Optimization Program](/health-optimization-programs) sits next to it for residents who want a structured look at cardiovascular wellness and family history. Neither program is emergency care, and neither replaces a local physician when urgent symptoms appear.",
+      text: "California\u2019s adult obesity rate on the CDC\u2019s 2024 BRFSS maps is 29.1%, one of the lower figures among the states we cover and near New York\u2019s 29.5%. Lower still means more than one adult in four. For weight and metabolism goals, the [Healthy Weight & Metabolism Program](/health-optimization-programs) is the one to raise on the consult.",
     },
     {
       type: "p",
-      text: "The third program highlighted for California is the [Hormone Balance & Vitality Program](/health-optimization-programs), for symptoms that may be related to hormone imbalance such as fatigue, weight changes, poor sleep, mood changes, or low energy. The article on [functional medicine, hormones, and thyroid](/articles/functional-medicine-hormone-thyroid) is a useful briefing before the consult, not a substitute for one. If inflammation or lingering discomfort is more of the picture than hormones, [inflammation and chronic illness](/articles/inflammation-chronic-illness) and [personalized nutrition and functional medicine](/articles/personalized-nutrition-functional-medicine) are the closer reads, and the Inflammation & Pain Recovery Program remains open to California residents on the main [programs](/health-optimization-programs) page.",
+      text: "Californians are younger than the national average. The Census Bureau\u2019s 2024 ACS 1-year estimates count 16.5% of residents at 65 or older, versus 18.0% nationally and 21.8% in Florida. Plenty of people in Los Angeles, San Diego, and the Bay Area still ask for a longevity clinic they can walk into. We do not have one there. The [Longevity & Healthy Aging](/health-optimization-programs) and [Heart Health Optimization](/health-optimization-programs) programs are done from home, and neither one is urgent care or a stand-in for a California physician when symptoms are sudden or severe.",
     },
-    { type: "h2", text: "Limits of this offer, stated plainly" },
+    {
+      type: "p",
+      text: "Two answers from California adults in the CDC\u2019s 2024 Behavioral Risk Factor Surveillance System stand out. 20.3% said they have no one they consider their personal doctor or health care provider, compared with a 16.1% median for the states and D.C. And 75.0% had a routine checkup in the past year, below the 79.2% median, so about one Californian in four went more than a year without one.",
+    },
+    {
+      type: "p",
+      text: "Exercise is a brighter spot. 20.7% of California adults reported no physical activity outside work in the past month, a little under the 21.8% median. That is a reasonable base for a program, but it does not replace the checkup. If it has been a while since yours, book it with a California doctor alongside anything you do with us.",
+    },
+    {
+      type: "p",
+      text: "Hormone questions come up often from California callers. The [Hormone Balance & Vitality Program](/health-optimization-programs) covers that ground, and the article on [functional medicine, hormones, and thyroid](/articles/functional-medicine-hormone-thyroid) is good reading before the call. If inflammation or nagging pain is the bigger issue, start with [inflammation and chronic illness](/articles/inflammation-chronic-illness) or [personalized nutrition and functional medicine](/articles/personalized-nutrition-functional-medicine). The Inflammation & Pain Recovery Program is open to Californians as well.",
+    },
+    {
+      type: "h2",
+      text: "What this offer leaves out in California",
+    },
     {
       type: "p",
       text: "People in California often ask what a functional medicine doctor actually does, how that differs from a regular doctor, and what the disadvantages are. Those are fair questions, especially where there is no in-state clinic and the more intensive clinical pathway is not offered.",
     },
     {
       type: "p",
-      text: "What we do, on this offer, is a structured Health Optimization Program: a documented intake, a 90-minute visit with Dr. Lillee, a 6- or 12-month pathway, and follow-up, using a functional medicine approach. What we do not do from California is provide a local physical exam, an adjustment, urgent or emergency care, or Personalized Clinical Care for complex illness. We also do not present Dr. Lillee as a medical doctor. She is a chiropractic physician (DC, ART, CPSC, NRCME); her biography is on [Meet the Doctor](/meet-the-doctor). A Health Optimization Program is not a replacement for your California primary care relationship, and it is not a good fit if what you actually need is hands-on or hospital-level care.",
+      text: "On this offer you get a structured program: an intake, a ninety-minute first visit, six or twelve months of follow-up, and a functional medicine approach throughout. You do not get a local exam, an adjustment, urgent care, or the clinical pathway for complex illness while you live in California. It is also a poor fit if what you need is hands-on or hospital-level care.",
     },
     {
       type: "p",
-      text: "If the consult shows that your case is more complex than a program, the honest answer may be that the clinical pathway is not listed in California and that another kind of local care is the better next step.",
+      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD. Training and background are on [Meet the Doctor](/meet-the-doctor), and every program is described on the [programs page](/health-optimization-programs).",
     },
-    { type: "h2", text: "How to start" },
+    {
+      type: "p",
+      text: "If the consult turns up something bigger than a program, the right next step may be a California physician or specialist rather than us.",
+    },
+    {
+      type: "h2",
+      text: "How to start",
+    },
     {
       type: "p",
       text: "Book a complimentary 30-minute consult through Jane App, or call (609) 651-7436, and convert the slot to Pacific time before you confirm it. You can also [contact us](/contact-us) if you need help with the time conversion or with a question that is not the consult itself. Published states are listed on the [states hub](/states). Clinic addresses, if you ever need them, are on [Locations](/locations).",
@@ -113,36 +148,36 @@ const california: HoStatePage = {
   ],
   faqs: [
     {
-      q: "Is there a Your Health Now clinic in Los Angeles, San Diego, or San Francisco?",
-      a: "No. There is no YHN office anywhere in California. Program visits are by secure video statewide. The two physical clinics are in Merchantville, New Jersey, and Chalfont, Pennsylvania.",
+      q: "Do you have a clinic in Los Angeles, San Diego, or San Francisco?",
+      a: "No, and none anywhere else in California. Program visits are on secure video. Our two physical offices are in Merchantville, New Jersey, and Chalfont, Pennsylvania.",
     },
     {
-      q: "Is functional medicine telehealth (Personalized Clinical Care) available in California?",
-      a: "Not currently. California residents can use Health Optimization Programs by video. The more intensive functional medicine clinical pathway is listed today in nine other states and Washington, D.C., including Arizona, Idaho, and Washington, but not California.",
+      q: "Is Personalized Clinical Care, the functional medicine pathway, open in California?",
+      a: "Not right now. Californians can join a Health Optimization Program by video. The clinical pathway for complex illness is listed in other states, and the Functional Medicine page names them.",
     },
     {
       q: "What time should I book if I live in California?",
       a: "The calendar is Eastern time. Subtract three hours for Pacific time. Posted hours that run until 8:00 p.m. Eastern close at 5:00 p.m. Pacific. Early morning Eastern slots are before a typical California workday starts.",
     },
     {
-      q: "Where do I ask how a California program is set up?",
-      a: "Program details are covered in the complimentary 30-minute consult, or by calling (609) 651-7436. Convert the booking slot to Pacific time before you confirm it.",
+      q: "Who explains how a California program is set up?",
+      a: "We go through it on the free 30-minute consult, or you can call (609) 651-7436. Change the slot to Pacific time before you confirm.",
     },
     {
       q: "What does a Health Optimization Program actually involve?",
       a: "A free 30-minute fit-check consult, then, if you continue, a 90-minute telehealth visit and a 6- or 12-month structured pathway with Dr. Lillee. It is not an in-person exam and not a chiropractic adjustment.",
     },
     {
-      q: "What are the limits of this kind of care?",
-      a: "From California, this offer does not include a local clinic visit, a physical exam, an adjustment, emergency care, or the Personalized Clinical Care pathway. It also does not replace your primary care physician. Licensing and scope are confirmed before a first visit.",
-    },
-    {
-      q: "Is Dr. Lillee a medical doctor?",
-      a: "No. She is a Doctor of Chiropractic (DC, ART, CPSC, NRCME). Her training is listed on [Meet the Doctor](/meet-the-doctor).",
+      q: "What can this offer not do from California?",
+      a: "It cannot give you a local visit, a physical exam, an adjustment, emergency care, or the clinical pathway for complex illness, and it does not replace your California doctor. Licensing and scope get confirmed before the first visit.",
     },
     {
       q: "Can I still use a program if I live far from a major metro, or only if I live in Los Angeles or the Bay Area?",
       a: "The program is open to California residents statewide. There is no metro requirement, because there is no California office to be near.",
+    },
+    {
+      q: "Do I need a regular doctor in California to join a program?",
+      a: "It is a good idea. In 2024, 20.3% of California adults told the CDC they had no personal doctor or provider. A video program works best next to local primary care, not in place of it.",
     },
   ],
   sources: [
@@ -153,6 +188,10 @@ const california: HoStatePage = {
     {
       href: CENSUS_AGE_65_2024_HREF,
       text: `${CENSUS_AGE_65_2024_LABEL}. California 16.5%; United States 18.0%; Pennsylvania 20.4%; Florida 21.8%.`,
+    },
+    {
+      href: CDC_BRFSS_2024_HREF,
+      text: `${CDC_BRFSS_2024_LABEL}. California, 2024 crude prevalence: no personal doctor or health care provider 20.3% (median 16.1%); routine checkup within the past year 75.0% (median 79.2%); no leisure-time physical activity 20.7% (median 21.8%).`,
     },
   ],
 };

@@ -1,4 +1,6 @@
 import {
+  CDC_BRFSS_2024_HREF,
+  CDC_BRFSS_2024_LABEL,
   CDC_OBESITY_2024_HREF,
   CDC_OBESITY_2024_LABEL,
   CENSUS_AGE_65_2024_HREF,
@@ -7,6 +9,7 @@ import {
 import type { HoStatePage } from "./types";
 
 /** Final Georgia copy, Nov 13, 2026. Broken article URLs were retargeted to /articles/functional-medicine-fatigue-root-causes. */
+/** Dec 9, 2026: shared credential and program-blurb text replaced with one link line; state-specific CDC BRFSS 2024 figures added (see Sources). */
 const georgia: HoStatePage = {
   slug: "georgia",
   name: "Georgia",
@@ -23,11 +26,11 @@ const georgia: HoStatePage = {
     },
     {
       type: "p",
-      text: "From Atlanta\u2019s perimeter to Savannah, Augusta, Macon, and Columbus, the offer is a video Health Optimization Program with Dr. Lillee Chianese, DC, ART, CPSC, NRCME. It is built for people who want a proactive plan around energy, hormones, metabolism, or longevity, and who are not bringing a complex illness that has already resisted ordinary care. You start with a fit-check call. If it fits, you come back for a ninety-minute video visit, then stay six months or a year.",
+      text: "From inside the Perimeter to Savannah, Augusta, Macon, and Columbus, what Georgians can book is a Health Optimization Program on video. People use it when they want a plan for energy, hormones, metabolism, or aging well, and they are not arriving with a complicated illness that ordinary care has already failed to sort out. A short fit-check call happens first. If you continue, there is a ninety-minute video intake, followed by a six- or twelve-month program.",
     },
     {
       type: "p",
-      text: "What is not currently listed for Georgia is Personalized Clinical Care, the functional medicine telehealth pathway for more complex or ongoing illness. That clinical pathway is open today in nine places listed on the [Functional Medicine](/functional-medicine) page. Florida, next door, is one of those nine, and Florida also has its own Health Optimization page. If you live in Georgia, those Florida pages are not your offer. If you live in Florida, use [Health Optimization in Florida](/health-optimization-programs/florida) or [Functional Medicine Telehealth in Florida](/functional-medicine/florida) instead of this one.",
+      text: "Personalized Clinical Care, our functional medicine pathway for complex or long-running illness, is not listed for Georgia. Florida, across the state line, is on that list on the [Functional Medicine](/functional-medicine) page and has its own pages, but those pages are for people who live in Florida. Florida residents should use [Health Optimization in Florida](/health-optimization-programs/florida) or [Functional Medicine Telehealth in Florida](/functional-medicine/florida).",
     },
     {
       type: "h2",
@@ -40,8 +43,8 @@ const georgia: HoStatePage = {
     {
       type: "ul",
       items: [
-        "All twelve [Health Optimization Programs](/health-optimization-programs), by secure video, including for people who live well outside metro Atlanta.",
-        "A complimentary 30-minute consult with Dr. Lillee, booked through Jane App or by calling (609) 651-7436, as a fit check before a first visit.",
+        "Any of the [Health Optimization Programs](/health-optimization-programs) over secure video, from Dalton and Rome down to Valdosta and the Golden Isles.",
+        "A free half-hour fit-check consult. Book it in Jane App or call (609) 651-7436.",
       ],
     },
     {
@@ -62,7 +65,7 @@ const georgia: HoStatePage = {
     },
     {
       type: "p",
-      text: "Georgia is on Eastern time, the same clock as the Merchantville and Chalfont clinics. A time on the booking calendar is the time on your clock, whether you are in Atlanta, Savannah, or well outside those metros.",
+      text: "Georgia runs on Eastern time, as both of our offices do, so a slot on the calendar is the hour on your own clock.",
     },
     {
       type: "p",
@@ -74,27 +77,35 @@ const georgia: HoStatePage = {
     },
     {
       type: "h2",
-      text: "Georgia health picture, and which programs are most relevant here",
+      text: "Georgia figures from the CDC and the Census Bureau",
     },
     {
       type: "p",
-      text: "These figures describe the state, not our patient roster.",
+      text: "These are statewide numbers. None of them describe our patients.",
     },
     {
       type: "p",
-      text: "The CDC\u2019s 2024 BRFSS adult obesity maps put Georgia at 35.4%, close to Texas (35.6%) on the same table and higher than New York, California, and Florida, whose guides are already on this site. For residents whose goals involve weight change, cravings, low energy, or a slower metabolism, the [Healthy Weight & Metabolism Program](/health-optimization-programs) is the pathway designed for that work. It is not a promise of a particular result.",
+      text: "In the CDC\u2019s 2024 BRFSS tables, 35.4% of Georgia adults reported a height and weight in the obesity range. Texas, at 35.6%, is the closest of the other states we cover. When weight or metabolism is the main goal, raise the [Healthy Weight & Metabolism Program](/health-optimization-programs) on the consult. We do not promise a result.",
     },
     {
       type: "p",
-      text: "Georgia is younger than the country as a whole. The Census Bureau\u2019s 2024 ACS 1-year estimates put 15.8% of Georgia\u2019s population at age 65 or older, compared with 18.0% nationally. That is one reason the Georgia guide does not lead with aging alone. A second, more everyday pattern \u2014 long workdays, travel through Hartsfield-Jackson, and stacked professional schedules \u2014 is why we also highlight the [Energy Restoration Program](/health-optimization-programs), for ongoing fatigue, burnout, poor recovery, or brain fog, and the [Hormone Balance & Vitality Program](/health-optimization-programs), for symptoms that may be related to hormone imbalance such as fatigue, poor sleep, mood changes, or low energy. Our article on [why fatigue persists](/articles/functional-medicine-fatigue-root-causes) is a companion for that conversation, not a stand-in for a visit.",
+      text: "Georgia is a younger state. In the Census Bureau\u2019s 2024 ACS 1-year estimates, 15.8% of Georgians are 65 or older, compared with 18.0% across the U.S. Most Georgia callers are mid-career, and what they bring up tends to be long days, flights out of Hartsfield-Jackson, and feeling flat by mid-afternoon. Those conversations usually land on [Energy Restoration](/health-optimization-programs) or [Hormone Balance & Vitality](/health-optimization-programs). A good primer is [our article on fatigue](/articles/functional-medicine-fatigue-root-causes).",
     },
     {
       type: "p",
-      text: "The [Longevity & Healthy Aging Program](/health-optimization-programs) remains open to Georgia residents who want that longer view. So do the other programs on the main programs page, including pathways for gut health and inflammation. If those are the concerns you want to read about first, see [functional medicine and gut health](/articles/functional-medicine-gut-health) and [inflammation and chronic illness](/articles/inflammation-chronic-illness).",
+      text: "Cost came up in the same CDC survey. In 2024, 16.4% of Georgia adults said there was a time in the past year when they needed a doctor but did not go because of what it would cost. The median for the states and D.C. was 11.5%. 23.0% said they had done no exercise at all outside work in the past month, and 12.8% said a doctor had told them they have diabetes.",
     },
     {
       type: "p",
-      text: "If what you need is help with a long, complicated illness rather than a proactive plan, say so on the consult. We will not stretch a Health Optimization Program to cover a kind of care that is not currently listed for Georgia.",
+      text: "We mention cost because the consult is free, and its job is to answer one question straight: is a paid program a good use of your money right now? If a covered visit with a Georgia primary care doctor, or diabetes follow-up, should come first, we will say that.",
+    },
+    {
+      type: "p",
+      text: "Anyone in Georgia can still choose the [Longevity & Healthy Aging Program](/health-optimization-programs), and the rest of the programs page is open too, gut health and inflammation included. Reading first? Try [functional medicine and gut health](/articles/functional-medicine-gut-health) or [inflammation and chronic illness](/articles/inflammation-chronic-illness).",
+    },
+    {
+      type: "p",
+      text: "Bring up a long, tangled illness on the first call if that is what is going on. We will not bend a program around care that is not offered in Georgia.",
     },
     {
       type: "h2",
@@ -102,7 +113,11 @@ const georgia: HoStatePage = {
     },
     {
       type: "p",
-      text: "Telehealth visits are with Dr. Lillee Chianese. She is a Doctor of Chiropractic (Sherman College, summa cum laude). She is Webster Technique Certified, an Elite Provider in Active Release Technique (ART), an instructor for the Certification in Patient-Specific Chiropractic (CPSC), and a Nationally Registered Certified Medical Examiner (NRCME). She is not an MD. People in Georgia often start with the fact that she is not an MD, and they sometimes ask how functional medicine differs from integrative medicine. Those terms are used loosely in conversation, and they are not interchangeable licenses. At Your Health Now, Georgia residents can use a structured Health Optimization Program with Dr. Lillee, by video. Her biography is on [Meet the Doctor](/meet-the-doctor).",
+      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD. Training and background are on [Meet the Doctor](/meet-the-doctor), and every program is described on the [programs page](/health-optimization-programs).",
+    },
+    {
+      type: "p",
+      text: "Georgians also ask how functional medicine differs from integrative medicine. People use the two words loosely, and neither one is a license. What is open to you from Georgia is a structured program by video.",
     },
     {
       type: "h2",
@@ -119,36 +134,36 @@ const georgia: HoStatePage = {
   ],
   faqs: [
     {
-      q: "Is there a Your Health Now clinic in Atlanta?",
-      a: "No. There is no YHN office anywhere in Georgia, including metro Atlanta, Savannah, or Augusta. Program visits are by secure video statewide.",
+      q: "Do you have a clinic in Atlanta?",
+      a: "No. Nothing in metro Atlanta, Savannah, Augusta, or anywhere else in Georgia. Georgians do the whole program on secure video.",
     },
     {
-      q: "Is functional medicine telehealth offered in Georgia, or only Health Optimization Programs?",
-      a: "Only the Health Optimization Programs are currently listed as open to Georgia residents. Personalized Clinical Care, the functional medicine telehealth pathway for more complex or ongoing illness, is offered today in nine other states and Washington, D.C., not in Georgia.",
+      q: "Can Georgians get the functional medicine pathway, or just the programs?",
+      a: "Just the Health Optimization Programs for now. Personalized Clinical Care is listed in other states, and Georgia is not one of them.",
     },
     {
       q: "I live in Georgia, near the Florida line. Can I use your Florida functional medicine page?",
       a: "That page is for Florida residents. If you live in Georgia, this Health Optimization page is the offer currently listed for you. If you live in Florida, use [Health Optimization in Florida](/health-optimization-programs/florida) or [Functional Medicine Telehealth in Florida](/functional-medicine/florida).",
     },
     {
-      q: "What time zone is the booking calendar on?",
-      a: "Eastern time, which is Georgia\u2019s time zone. A slot at 7:30 a.m. is 7:30 a.m. on your clock.",
+      q: "Do I need to convert the booking time from Georgia?",
+      a: "No. Georgia and the calendar are both on Eastern time, so 7:30 a.m. on the calendar is 7:30 a.m. in Atlanta or Savannah.",
     },
     {
-      q: "Is Dr. Lillee a medical doctor?",
-      a: "No. She is a Doctor of Chiropractic (DC, ART, CPSC, NRCME). Details are on [Meet the Doctor](/meet-the-doctor).",
+      q: "Is a chiropractic adjustment part of a Georgia program?",
+      a: "No. Adjustments and exams are hands-on and only happen at the New Jersey and Pennsylvania offices. From Georgia it is all video.",
     },
     {
-      q: "Can I get a chiropractic adjustment in Georgia through this visit?",
-      a: "No. Adjustments and physical exams are only at the New Jersey and Pennsylvania clinics. Georgia program visits are video only.",
+      q: "What does this offer leave out for someone in Georgia?",
+      a: "A local clinic, an in-person exam, adjustments, emergency care, and the clinical pathway for complex illness. It also does not replace your Georgia primary care doctor. Licensing and scope are checked before the first visit.",
     },
     {
-      q: "What are the limits of this kind of care from Georgia?",
-      a: "From Georgia, this offer does not include a local clinic visit, a physical exam, an adjustment, emergency care, or the Personalized Clinical Care pathway. It also does not replace your primary care physician. Licensing and scope are confirmed before a first visit.",
+      q: "What if my health problem is bigger than a program?",
+      a: "Tell us on the free consult. If the clinical pathway is not open in Georgia, the right step may be local care instead of a program stretched past what it is for.",
     },
     {
-      q: "What if my situation is more complex than a Health Optimization Program?",
-      a: "Tell Dr. Lillee that on the complimentary consult. If Personalized Clinical Care is not open in Georgia, the honest next step may be a different kind of local care, not a stretched program.",
+      q: "Is the consult really free?",
+      a: "Yes. It costs nothing, and its purpose is to work out whether a paid program makes sense for you. In 2024, 16.4% of Georgia adults told the CDC they had skipped a needed doctor visit because of cost, so we take that question seriously.",
     },
   ],
   sources: [
@@ -159,6 +174,10 @@ const georgia: HoStatePage = {
     {
       href: CENSUS_AGE_65_2024_HREF,
       text: `${CENSUS_AGE_65_2024_LABEL}. Georgia 15.8%; United States 18.0%.`,
+    },
+    {
+      href: CDC_BRFSS_2024_HREF,
+      text: `${CDC_BRFSS_2024_LABEL}. Georgia, 2024 crude prevalence: could not see a doctor because of cost 16.4% (median 11.5%); no leisure-time physical activity 23.0% (median 21.8%); ever told they have diabetes 12.8%.`,
     },
   ],
 };
