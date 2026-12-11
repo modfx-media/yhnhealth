@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/sync-live-articles.mjs",
     "build": "next build",
+    "prebuild": "node scripts/sync-live-articles.mjs",
+    "sync:articles": "node scripts/sync-live-articles.mjs",
     "start": "next start",
     "lint": "eslint",
     "test:metadata": "tsx --test lib/cms/resolveMetadata.test.ts",

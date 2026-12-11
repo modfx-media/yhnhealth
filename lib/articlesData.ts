@@ -1,3 +1,5 @@
+import { LIVE_ARTICLES } from "./liveArticles.generated";
+
 export type ArticleBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -3631,6 +3633,10 @@ export const ARTICLES: Article[] = [
     related: ["lyme-disease-specialist-villanova-pa", "functional-medicine-fatigue-root-causes", "functional-medicine-gut-health"],
   },
 ];
+
+for (const article of LIVE_ARTICLES) {
+  if (!ARTICLES.some((existing) => existing.slug === article.slug)) ARTICLES.push(article);
+}
 
 export const ARTICLE_BY_SLUG: Record<string, Article> = ARTICLES.reduce(
   (acc, a) => {
