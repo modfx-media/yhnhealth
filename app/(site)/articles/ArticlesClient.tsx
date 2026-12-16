@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { ArrowUpRight, BookOpen, Calendar, Clock, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, Clock, Search } from "lucide-react";
 import { Breadcrumbs, BookingStrip, FadeUp } from "@/components/page/Primitives";
 import { ARTICLE_CATEGORIES, type Article } from "@/lib/articlesData";
 
@@ -151,10 +151,6 @@ function ArticlesIndex({ articles }: { articles: Article[] }) {
                   <p className="mt-4 text-base leading-relaxed text-stone">{featured.excerpt}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-stone">
                     <span className="inline-flex items-center gap-2">
-                      <Calendar size={11} className="text-accent-dark" />
-                      {featured.date}
-                    </span>
-                    <span className="inline-flex items-center gap-2">
                       <Clock size={11} className="text-accent-dark" />
                       {featured.readTime} min read
                     </span>
@@ -218,7 +214,7 @@ function ArticlesIndex({ articles }: { articles: Article[] }) {
                     <div className="mt-5 flex items-center justify-between gap-3 border-t border-brand/10 pt-4">
                       <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-stone">
                         <Clock size={11} className="text-accent-dark" />
-                        {a.readTime} min · {a.date}
+                        {a.readTime} min
                       </span>
                       <Link
                         href={`/articles/${a.slug}`}

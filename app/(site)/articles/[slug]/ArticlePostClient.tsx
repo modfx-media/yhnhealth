@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   BadgeCheck,
   BookOpen,
-  Calendar,
   Clock,
   Phone,
   Share2,
@@ -204,10 +203,6 @@ export default function ArticlePostClient({
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-stone">
-                <span className="inline-flex items-center gap-2">
-                  <Calendar size={12} className="text-accent-dark" />
-                  {article.date}
-                </span>
                 <span className="inline-flex items-center gap-2">
                   <Clock size={12} className="text-accent-dark" />
                   {article.readTime} min read
