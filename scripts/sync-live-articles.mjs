@@ -6,7 +6,7 @@
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ORIGIN = "https://yhnhealth.com";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -128,12 +128,7 @@ function blocksFromArticle(articleHtml) {
       if (text) blocks.push({ type: el.tag, text });
     } else if (el.tag === "p") {
       const text = inlineText(innerHtml(el.html));
-      const bullets = text.split(/\s*•\s*/).map((item) => item.trim()).filter(Boolean);
-      if (text.trim().startsWith("•") && bullets.length >= 2) {
-        blocks.push({ type: "list", items: bullets });
-      } else if (text) {
-        blocks.push({ type: "p", text });
-      }
+      if (text) blocks.push({ type: "p", text });
     } else if (el.tag === "ul" || el.tag === "ol") {
       const items = [...el.html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
         .map((match) => inlineText(match[1]))
@@ -166,7 +161,7 @@ function metaContent(html, key) {
   return decode((match?.[1] || match?.[2] || "").trim());
 }
 
-function articleFromHtml(slug, html) {
+export function articleFromHtml(slug, html) {
   const articleStart = html.indexOf('<article class="lg:col-span-8"');
   if (articleStart === -1) throw new Error("article body not found");
   const articleEnd = html.indexOf("</article>", articleStart);
@@ -178,9 +173,13 @@ function articleFromHtml(slug, html) {
   const title = h1Match ? inlineText(h1Match[1]) : slug;
   const titleTag = inlineText((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "");
   const seoTitle = titleTag.replace(/\s*\|\s*Your Health Now\s*$/i, "").trim();
-  const dateMatch = html.match(
-    new RegExp(`</svg>((?:${MONTHS})\\s+\\d{1,2},\\s+\\d{4})</span>`, "i"),
-  );
+  const published = html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
+  const monthNames = MONTHS.split("|");
+  const dateFromPublished = published
+    ? `${monthNames[Number(published[1].slice(5, 7)) - 1]} ${Number(published[1].slice(8, 10))}, ${published[1].slice(0, 4)}`
+    : "";
+  const hero = html.slice(0, Math.max(html.indexOf('<article class="lg:col-span-8"'), 0));
+  const dateMatch = hero.match(new RegExp(`((?:${MONTHS})\\s+\\d{1,2},\\s+\\d{4})`, "i"));
   const readMatch = html.match(/<\/svg>(\d+)<!-- --> min read/);
   const categoryMatch = html.match(/<\/svg>([^<]+)<\/span>\s*<h1\b/i);
   const categoryText = categoryMatch ? decode(categoryMatch[1]).trim() : "";
@@ -200,11 +199,13 @@ function articleFromHtml(slug, html) {
     seoTitle: seoTitle && seoTitle !== title ? seoTitle : undefined,
     excerpt: metaContent(html, "description"),
     category,
-    date: dateMatch ? dateMatch[1] : "",
+    date: dateFromPublished || (dateMatch ? dateMatch[1] : ""),
     readTime: readMatch ? Number(readMatch[1]) : Math.max(1, Math.round(words / 220)),
     image: "",
     imageAlt: imageAltMatch ? decode(imageAltMatch[1]) : title,
     author: author || undefined,
+    documentTitle: titleTag || undefined,
+    related: [],
     body,
     remoteImage: metaContent(html, "og:image"),
   };
@@ -267,6 +268,41 @@ ${rows.join(",\n")}
 `;
 }
 
+/** Card copy on the live /articles page, including CMS excerpts that differ from the meta description. */
+async function liveCardFields() {
+  const html = await fetchText(`${ORIGIN}/articles`);
+  const marker = '{\\"articles\\":';
+  const start = html.indexOf(marker);
+  if (start === -1) return new Map();
+  let depth = 0;
+  let end = start;
+  for (let i = start; i < html.length; i++) {
+    if (html[i] === "\\") {
+      i += 1;
+      continue;
+    }
+    if (html[i] === "{") depth += 1;
+    else if (html[i] === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        end = i + 1;
+        break;
+      }
+    }
+  }
+  const json = html
+    .slice(start, end)
+    .replace(/\\"/g, '"')
+    .replace(/\\\\/g, "\\");
+  const articles = JSON.parse(json).articles;
+  return new Map(
+    articles.map((article) => [
+      article.slug,
+      { excerpt: String(article.excerpt || "").trim(), category: String(article.category || "").trim() },
+    ]),
+  );
+}
+
 function liveArticleEntries(xml) {
   const entries = [];
   const pattern =
@@ -316,12 +352,18 @@ async function main() {
   }
 
   console.log(`[sync-articles] pulling ${wanted.length} article${wanted.length === 1 ? "" : "s"}`);
+  const cards = await liveCardFields().catch(() => new Map());
   const articles = [];
   const failures = [];
   for (const entry of wanted) {
     try {
       const html = await fetchText(`${ORIGIN}/articles/${entry.slug}`);
       const article = articleFromHtml(entry.slug, html);
+      const card = cards.get(entry.slug);
+      const metaDescription = article.excerpt;
+      if (card?.excerpt) article.excerpt = card.excerpt;
+      if (metaDescription && metaDescription !== article.excerpt) article.seoDescription = metaDescription;
+      if (card?.category && CATEGORIES.includes(card.category)) article.category = card.category;
       article.image = await saveImage(entry.slug, article.remoteImage);
       delete article.remoteImage;
       articles.push(article);
@@ -342,6 +384,8 @@ async function main() {
   console.log(`[sync-articles] wrote ${path.relative(ROOT, OUT_FILE)}`);
 }
 
-main().catch((error) => {
-  console.warn(`[sync-articles] skipped: ${error.message}`);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.warn(`[sync-articles] skipped: ${error.message}`);
+  });
+}

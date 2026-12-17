@@ -1,3 +1,5 @@
+import { SHOP_COLLECTIONS, SHOP_PATH } from "@/lib/shop";
+
 export type NavLeaf = { label: string; href: string };
 export type NavGroup = { label: string; href?: string; children: NavLeaf[] };
 export type NavChild = NavLeaf | NavGroup;
@@ -128,6 +130,32 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
 ];
+
+/**
+ * The Shop is unlisted while the client reviews it: it stays out of the main
+ * menu, footer, and sitemap, and only shows in the header on /shop pages.
+ */
+export const SHOP_NAV_ITEM: NavItem = {
+  label: "Shop",
+  href: SHOP_PATH,
+  children: SHOP_COLLECTIONS.map((collection) => ({
+    label: collection.navLabel,
+    href: `${SHOP_PATH}/${collection.slug}`,
+  })),
+};
+
+export function isShopPath(pathname: string | null): boolean {
+  return pathname === SHOP_PATH || Boolean(pathname?.startsWith(`${SHOP_PATH}/`));
+}
+
+/** Header items for a route: Shop is added before Contact on /shop pages and removed everywhere else. */
+export function navItemsForPath(items: NavItem[], pathname: string | null): NavItem[] {
+  const base = items.filter((item) => item.href !== SHOP_PATH);
+  if (!isShopPath(pathname)) return base;
+  const contactAt = base.findIndex((item) => item.href === "/contact-us");
+  if (contactAt === -1) return [...base, SHOP_NAV_ITEM];
+  return [...base.slice(0, contactAt), SHOP_NAV_ITEM, ...base.slice(contactAt)];
+}
 
 /** All canonical paths - used by the sitemap and for routing. */
 export const SITE_PATHS: string[] = [

@@ -19,7 +19,8 @@ const MONTHS: Record<string, string> = {
 }
 
 /** Convert "August 25, 2026" (or already-ISO) to YYYY-MM-DD without shifting the calendar day. */
-export function displayDateToIso(date: string): string {
+export function displayDateToIso(date: string | null | undefined): string {
+  if (!date?.trim()) return ""
   const iso = date.trim()
   if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso
   const match = iso.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/)
@@ -65,11 +66,13 @@ function blocksToSections(body: ArticleBlock[]): { heading: string; body: string
 function articleToBlogPost(article: Article): BlogPostData {
   const firstP = article.body.find((b) => b.type === 'p')
   const intro = firstP && firstP.type === 'p' ? firstP.text : article.excerpt
-  const related = (article.related ?? [])
-    .map((slug) => ARTICLES.find((a) => a.slug === slug))
-    .filter((a): a is Article => Boolean(a))
-    .slice(0, 3)
-    .map((a) => ({ title: a.title, slug: a.slug }))
+  const related = Array.isArray(article.related)
+    ? article.related
+        .map((slug) => ARTICLES.find((a) => a.slug === slug))
+        .filter((a): a is Article => Boolean(a))
+        .slice(0, 3)
+        .map((a) => ({ title: a.title, slug: a.slug }))
+    : undefined
 
   return {
     slug: article.slug,
@@ -82,7 +85,7 @@ function articleToBlogPost(article: Article): BlogPostData {
     coverAlt: article.imageAlt,
     sections: blocksToSections(article.body),
     cta: DEFAULT_CTA,
-    relatedPosts: related.length ? related : undefined,
+    relatedPosts: related,
   }
 }
 

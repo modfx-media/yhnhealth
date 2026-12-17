@@ -9,10 +9,10 @@ const PATH = "/";
 const fallbackMetadata: Metadata = {
   title: {
     absolute:
-      "Chiropractor in Chalfont, PA & Merchantville, NJ | Your Health Now",
+      "Your Health Now | Chiropractic Care & Functional Medicine",
   },
   description:
-    "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Doctor-led care for back pain, neck pain, sciatica, and root-cause health. Same-week appointments.",
+    "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Get doctor-led care for back pain, sciatica, and more.",
   keywords: [
     "chiropractor chalfont pa",
     "chiropractor merchantville nj",
@@ -22,9 +22,9 @@ const fallbackMetadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
-    title: "Chiropractor in Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "Your Health Now | Chiropractic Care & Functional Medicine",
     description:
-      "Chiropractic and functional medicine under one roof in Chalfont, PA and Merchantville, NJ. Book a visit.",
+      "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Get doctor-led care for back pain, sciatica, and more.",
     url: `${SITE_URL}/`,
     type: "website",
     siteName: "Your Health Now",
@@ -39,9 +39,9 @@ const fallbackMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chiropractor in Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "Your Health Now | Chiropractic Care & Functional Medicine",
     description:
-      "Doctor-led chiropractic and functional medicine in Chalfont, PA and Merchantville, NJ.",
+      "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Get doctor-led care for back pain, sciatica, and more.",
     images: ["/images/yhn-clone/your-health-now.jpg"],
   },
   robots: { index: true, follow: true },

@@ -70,6 +70,7 @@ export function blogPostToArticle(post: BlogPostData): Article {
 }
 
 export function relatedArticlesFor(post: BlogPostData, all: Article[]): Article[] {
+  if (Array.isArray(post.relatedPosts) && post.relatedPosts.length === 0) return []
   const fromRanked = (post.relatedPosts ?? [])
     .map((r) => all.find((a) => a.slug === r.slug))
     .filter((a): a is Article => a !== undefined)

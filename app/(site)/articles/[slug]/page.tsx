@@ -53,11 +53,11 @@ export async function generateMetadata({
     });
   }
   const a = blogPostToArticle(post);
-  const title = a.seoTitle ?? a.title;
-  const description = a.excerpt;
+  const title = a.documentTitle ?? `${a.seoTitle ?? a.title} | Your Health Now`;
+  const description = a.seoDescription ?? a.excerpt;
   const url = `${SITE_URL}/articles/${a.slug}`;
   return cmsMetadata(`/articles/${a.slug}`, {
-    title: { absolute: `${title} | Your Health Now` },
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: {

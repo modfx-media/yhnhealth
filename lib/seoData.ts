@@ -7,199 +7,199 @@ export type SeoEntry = { title: string; description: string };
 
 export const SEO: Record<string, SeoEntry> = {
   "/about-us": {
-    title: "About Us in Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "About Your Health Now | Natural Chiropractic Care in NJ & PA",
     description:
-      "Looking for pain relief? Our chiropractor offers adjustments in Chalfont, PA & Merchantville, NJ. If you're seeking treatment, call today for an appointment!",
+      "Learn how Your Health Now brings chiropractic and functional medical services to families across New Jersey and Pennsylvania. Discover our mission!",
   },
   "/meet-the-doctor": {
-    title: "Dr. Chris, Marc & Lillee Chianese | Your Health Now",
+    title: "Meet Our Chiropractic Physicians in NJ & PA | YHN",
     description:
-      "Meet Dr. Chris Chianese (MS, DC, FMCP), Dr. Marc Chianese (MS, DC), and Dr. Lillee Chianese (DC, Webster, NRCME) — the chiropractic and functional medicine team in Merchantville, NJ and Chalfont, PA.",
+      "Get to know the chiropractic physicians behind Your Health Now. We care for families across PA and NJ with practical, gentle treatments. Book today!",
   },
   "/locations": {
-    title: "Chiropractic Clinics in Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Visit Our New Jersey & Pennsylvania Chiropractic Clinics",
     description:
-      "Two Your Health Now clinics: 5 W Chestnut Ave, Merchantville, NJ and 350 N Main St #201, Chalfont, PA. Hours, directions, and online booking for new patients.",
+      "Locate Your Health Now clinics in Merchantville, NJ & Chalfont, PA for chiropractic care, 9-state functional medicine, and pediatric wellness care.",
   },
   "/testimonials": {
-    title: "Testimonials | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Real Patient Reviews & Results | Your Health Now",
     description:
-      "Read patient testimonials from Merchantville, NJ & Chalfont, PA. Real stories of recovery from back pain, sciatica, headaches, and chronic conditions.",
+      "Discover how Your Health Now helps patients ease pain and move better. Browse honest reviews from people across New Jersey and Pennsylvania today.",
   },
   "/articles": {
-    title: "Articles | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Wellness Tips & Chiropractic Articles | Your Health Now Blog",
     description:
-      "Chiropractic and functional medicine articles from Your Health Now - posture, nutrition, pain relief, and root-cause health insights for NJ & PA patients.",
+      "Browse easy-to-read chiropractic and wellness articles from Your Health Now. Get clear tips on movement, recovery, and staying healthy every single day.",
   },
   "/contact-us": {
-    title: "Contact | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Contact Your Health Now | Find a Local Chiro in NJ & PA",
     description:
-      "Contact Your Health Now in Merchantville, NJ or Chalfont, PA. Call, email, or book online for chiropractic and functional medicine appointments.",
+      "Ready to feel better? Reach out to your local chiro at Your Health Now. We serve patients across New Jersey and Pennsylvania. Schedule a visit today!",
   },
   "/functional-medicine": {
-    title: "Functional Medicine Telehealth in 9 States | Your Health Now",
+    title: "Functional Medicine Doctor in Short Hills, NJ | YHN",
     description:
-      "Doctor-led functional medicine for complex, chronic conditions. A personalized care plan, with telehealth in 9 states and clinics in Merchantville, NJ and Chalfont, PA.",
+      "Your Health Now finds the root cause of your health issues. Work with our functional medicine doctor today! Serving Short Hills, NJ and beyond.",
   },
   "/health-optimization-programs": {
-    title: "Health Optimization Programs | Your Health Now",
+    title: "Health Optimization Programs in NJ & PA | Your Health Now",
     description:
-      "12 doctor-designed Health Optimization Programs - weight and metabolism, hormones, energy, thyroid, gut, longevity and more. 6- or 12-month pathways, with consults in all 50 states.",
+      "Boost your energy and feel stronger with health optimization programs at Your Health Now. We create custom wellness plans for clients in NJ and PA. Contact us!",
   },
   "/family-chiropractic-care": {
-    title: "Chiropractor in Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "Family Chiropractor in Haddonfield, NJ | Your Health Now",
     description:
-      "Chiropractic care in Chalfont, PA and Merchantville, NJ for back pain, neck pain, sciatica, and family adjustments. Doctor-led, same-week appointments. Book today.",
+      "Looking for a family chiropractor in Haddonfield, NJ and nearby areas? Your Health Now offers gentle care for kids and adults to help you feel great.",
   },
   "/functional-postural-analysis": {
-    title: "Functional Postural Analysis | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Postural Analysis Chiropractor in NJ & PA | Your Health Now",
     description:
-      "Functional postural analysis in Chalfont, PA & Merchantville, NJ - identify imbalances driving pain, then restore alignment with corrective chiropractic care.",
+      "Fix slouching and daily aches with help from our postural analysis chiropractor. Serving communities across PA and NJ, Your Health Now helps you move better.",
   },
   "/functional-movement-restoration": {
-    title: "Functional Movement Restoration | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Functional Movement Restoration Chiropractor in NJ & PA",
     description:
-      "Restore pain-free movement patterns at Your Health Now in Chalfont, PA & Merchantville, NJ. Movement assessments and corrective therapy for daily function.",
+      "Move without pain with help from our functional movement restoration chiropractor. Your Health Now serves areas across NJ and PA to help you stay active.",
   },
   "/functional-kinesiology": {
-    title: "Functional Kinesiology | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Functional Kinesiology Chiropractor in NJ & PA | YHN",
     description:
-      "Applied functional kinesiology in Merchantville, NJ & Chalfont, PA. Muscle testing to uncover hidden imbalances and guide precise chiropractic treatment.",
+      "Our functional kinesiology chiropractor tests how your muscles and joints work together. Serving areas across NJ and PA, we help you heal naturally. Book now!",
   },
   "/webster-technique": {
-    title: "Webster Technique | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Webster Technique Chiropractor in Saddle River, NJ | YHN",
     description:
-      "Webster Technique chiropractic care in Chalfont, PA & Merchantville, NJ. Gentle pelvic alignment for expectant moms - reduce pain and prepare for delivery.",
+      "Find a certified Webster Technique chiropractor in Saddle River, NJ and nearby areas. Your Health Now supports moms-to-be with gentle pelvic balance. Book now!",
   },
   "/pregnancy-care": {
-    title: "Pregnancy Care | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Pregnancy Chiropractic Care in Main Line, PA | YHN",
     description:
-      "Prenatal chiropractic care in Merchantville, NJ & Chalfont, PA. Safe, gentle adjustments to ease back pain, sciatica, and prepare your body for birth.",
+      "Get gentle pregnancy chiropractic care in Main Line, PA and nearby towns. Your Health Now helps ease back pain and pelvic tension for expectant moms. Call now!",
   },
   "/pediatric-care": {
-    title: "Pediatric Care | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Pediatric Chiropractor in Moorestown, NJ | Your Health Now",
     description:
-      "Pediatric chiropractic care in Chalfont, PA & Merchantville, NJ. Gentle, child-specific adjustments supporting healthy development from infancy onward.",
+      "Visit a gentle pediatric chiropractor in Moorestown, NJ and nearby areas. Your Health Now supports healthy growth and comfort for babies and children.",
   },
   "/geriatric-care": {
-    title: "Geriatric Care | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Gentle Chiropractic Care for Seniors in NJ & PA | YHN",
     description:
-      "Geriatric chiropractic care in Merchantville, NJ & Chalfont, PA. Gentle adjustments to restore mobility, ease joint pain, and improve quality of life.",
+      "Gentle chiropractic care to help seniors move with ease. Serving areas in Pennsylvania and New Jersey. Call Your Health Now to schedule an appointment.",
   },
   "/athletic-care": {
-    title: "Athletic Care | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Sports Recovery in Merion Station, PA | Sports Chiropractor",
     description:
-      "Sports chiropractic and athletic recovery care in Chalfont, PA & Merchantville, NJ. Performance-focused treatment for athletes at every level.",
+      "Get back in the game with our sports recovery solutions in and around Merion Station, PA. Our chiropractor treats injuries and boosts mobility. Book a visit!",
   },
   "/art": {
-    title: "ART | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "ART Soft Tissue Therapy in Alpine, NJ | Your Health Now",
     description:
-      "Active Release Technique (ART) in Merchantville, NJ & Chalfont, PA. Hands-on soft-tissue therapy for muscle tightness, nerve entrapment, and chronic pain.",
+      "Relieve muscle and nerve pain with ART soft tissue therapy in Alpine, NJ and nearby areas. Your Health Now treats overuse injuries safely. Book today!",
   },
   "/iastm": {
-    title: "IASTM | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "IASTM Therapy in Gladwyne, PA | Soft Tissue Relief | YHN",
     description:
-      "Instrument-Assisted Soft Tissue Mobilization (IASTM) in Chalfont, PA & Merchantville, NJ. Targeted scar tissue and fascia therapy to restore movement.",
+      "Break up tight tissue with our IASTM therapy in Gladwyne, PA and nearby towns. Your Health Now uses gentle steel tools to ease chronic muscle pain safely.",
   },
   "/percussion-therapy": {
-    title: "Percussion Therapy | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Percussion Therapy in Devon, PA | Muscle & Joint Relief",
     description:
-      "Percussion therapy in Merchantville, NJ & Chalfont, PA. Deep muscle release to relieve tension, speed recovery, and complement your chiropractic care.",
+      "Relieve stiff joints and sore muscles with our percussion therapy in and around Devon, PA. Your Health Now helps restore your range of motion. Book today!",
   },
   "/arthrostimulation-therapy": {
-    title: "Arthrostimulation Therapy | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Arthrostimulation Therapy in NJ & PA | Your Health Now",
     description:
-      "Arthrostimulation therapy in Chalfont, PA & Merchantville, NJ. Gentle, low-force adjustments for sensitive joints, seniors, and post-injury recovery.",
+      "Improve how your brain and muscles communicate with arthrostimulation therapy. Book now! Your Health Now serves patients across New Jersey and Pennsylvania.",
   },
   "/vibracussion-therapy": {
-    title: "Vibracussion Therapy | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Vibracussion Therapy in NJ & PA | Deep Tissue Relief | YHN",
     description:
-      "Vibracussion therapy in Merchantville, NJ & Chalfont, PA. Vibration-based soft tissue treatment to relax muscles and prepare the body for adjustment.",
+      "Reach deep muscle layers with vibracussion therapy to ease joint pain and boost mobility. Your Health Now serves areas across NJ and Pennsylvania.",
   },
   "/decompression-therapy": {
-    title: "Decompression Therapy | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Spinal Decompression Therapy in Haverford, PA | YHN",
     description:
-      "Non-surgical spinal decompression in Chalfont, PA & Merchantville, NJ for herniated discs, sciatica, and chronic low back pain. Book a consultation today.",
+      "Ease tight tissues with our spinal decompression therapy in Haverford, PA and nearby areas. Your Health Now uses clinical cupping to relieve deep tension.",
   },
   "/lyme-disease-solutions": {
-    title: "Lyme Disease Solutions | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Lyme Disease Specialist in Villanova, PA | Your Health Now",
     description:
-      "Functional medicine solutions for chronic Lyme in Merchantville, NJ & Chalfont, PA. A personalized care plan and protocols for lasting recovery.",
+      "Need a Lyme disease specialist in and around Villanova, PA? Your Health Now offers whole-body recovery plans to help you regain your daily energy.",
   },
   "/physician-grade-supplementation": {
-    title: "Physician Grade Supplementation | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Physician-Grade Supplements in NJ & PA | Your Health Now",
     description:
-      "Physician-grade supplements in Chalfont, PA & Merchantville, NJ. Doctor-curated nutraceuticals matched to your bloodwork and functional medicine plan.",
+      "Support your daily health with physician-grade supplements from Your Health Now. We guide patients across New Jersey and Pennsylvania. Call for details!",
   },
   "/dot-physicals": {
-    title: "DOT Physicals | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Certified DOT Physical Exams & CME Care | Your Health Now",
     description:
-      "DOT physical exams in Merchantville, NJ & Chalfont, PA. FMCSA-certified, on-site, and same-week appointments for commercial drivers.",
+      "Stay road-ready with our certified DOT physical exams and fitness-for-duty checks. Serving New Jersey and Pennsylvania, we make exams quick and simple.",
   },
   "/ergonomics": {
-    title: "Ergonomics | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Workplace Ergonomics Assessment in NJ & PA | Your Health Now",
     description:
-      "Workplace ergonomics consultations in Chalfont, PA & Merchantville, NJ. Reduce desk-related neck, back, and wrist pain with custom setup guidance.",
+      "Prevent desk injuries with our workplace ergonomics assessments at Your Health Now. We help businesses across New Jersey and Pennsylvania. Book now!",
   },
   "/health-talks": {
-    title: "Health Talks | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Engaging Corporate Health Talks in NJ & PA | Your Health Now",
     description:
-      "Free health talks from Your Health Now in Merchantville, NJ & Chalfont, PA. On-site sessions on posture, nutrition, stress, and root-cause health.",
+      "Inspire healthier habits with engaging corporate health talks from Your Health Now. We bring practical wellness workshops across New Jersey and PA.",
   },
   "/integrative-nutrition": {
-    title: "Integrative Nutrition | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Integrative Medicine Doctor in Haverford, PA | Your Health Now",
     description:
-      "Integrative nutrition coaching in Chalfont, PA & Merchantville, NJ. Personalized food plans built around your bloodwork and your unique health goals.",
+      "See our integrative medicine doctor for nutrition and whole-body care. Your Health Now serves patients in Haverford, PA and nearby areas. Get in touch!",
   },
   "/lifestyle-and-nutritional-advice": {
-    title: "Lifestyle & Nutritional Advice | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Lifestyle & Nutritional Coaching in NJ & PA | YHN",
     description:
-      "Lifestyle and nutrition guidance in Merchantville, NJ & Chalfont, PA. Sleep, stress, movement, and food strategies tailored to your health story.",
+      "Build healthy daily habits with lifestyle & nutritional coaching at Your Health Now. We guide clients across NJ and PA to thrive and stay healthy.",
   },
   "/worksite-care": {
-    title: "Worksite Care | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Worksite Care | On-Site Corporate Chiropractic Care",
     description:
-      "On-site corporate chiropractic care for NJ & PA employers. Reduce comp claims and boost productivity with Your Health Now workplace wellness.",
+      "Bring on-site corporate chiropractic care right to your office. Your Health Now helps teams across New Jersey and Pennsylvania reduce pain and stress.",
   },
   "/3d-spine-simulator": {
-    title: "3D Spine Simulator | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "3D Spine Simulator | Learn How Your Spine Works | YHN",
     description:
-      "Interactive 3D spine simulator from Your Health Now - explore how spinal misalignment causes pain and how chiropractic care restores function.",
+      "Use our interactive 3D spine simulator to see how your vertebrae, discs, and nerves work together. Understand what causes back pain at Your Health Now.",
   },
   "/cpsc": {
-    title: "CPSC | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "CPSC Health & Wellness Program Overview | Your Health Now",
     description:
-      "CPSC chiropractic patient seminars in Chalfont, PA & Merchantville, NJ. Learn how Your Health Now treats pain at the root and what to expect as a patient.",
+      "Get started with the CPSC program at Your Health Now. Learn simple, practical habits for pain relief, movement, and long-term health at your own pace.",
   },
   "/module-1": {
-    title: "Module 1 | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Module 1: General Functional Analysis | Your Health Now",
     description:
-      "Module 1 of Your Health Now's chiropractic patient seminar - how the nervous system controls health and why spinal alignment matters.",
+      "Learn practical functional evaluation in Module 1 from Your Health Now. Spot and fix patient dysfunction with clear, quick screening and analysis.",
   },
   "/module-2": {
-    title: "Module 2 | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Module 2: Subluxation & Functional Analysis of the Spine",
     description:
-      "Module 2 of Your Health Now's chiropractic patient seminar - subluxation patterns, postural distortion, and how the body adapts to stress.",
+      "Dive into Module 2 on spinal subluxation and functional analysis. Learn how anatomy and neurology guide specific chiropractic adjustments in care.",
   },
   "/module-3": {
-    title: "Module 3 | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Module 3: Upper Extremity Subluxation & Functional Analysis",
     description:
-      "Module 3 of Your Health Now's chiropractic patient seminar - phase-of-care planning, from corrective adjustments to wellness maintenance.",
+      "Explore Module 3 on the spine and upper extremity link. Use anatomy and neurology to guide Top-Down-Inside-Out chiropractic adjustments for patients.",
   },
   "/module-4": {
-    title: "Module 4 | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Module 4: Lower Extremity Subluxation & Functional Analysis",
     description:
-      "Module 4 of Your Health Now's chiropractic patient seminar - nutrition, supplementation, and the lifestyle drivers behind chronic disease.",
+      "Study the spine, pelvis, and lower extremity link in Module 4. Apply anatomy and neurology for Top-Down-Inside-Out chiropractic care at Your Health Now.",
   },
   "/module-5": {
-    title: "Module 5 | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Module 5: Functional Progression & Lifestyle Prescription",
     description:
-      "Module 5 of Your Health Now's chiropractic patient seminar - exercise, movement, and self-care that compound healing between visits.",
+      "Guide patients toward stronger health in Module 5. Use health matrices and lifestyle plans to spot new dysfunction after meeting key outcome markers.",
   },
   "/module-6": {
-    title: "Module 6 | Chiropractors In Merchantville, NJ & Chalfont, PA | Your Health Now",
+    title: "Module 6: Chiropractic Patient Management | Your Health Now",
     description:
-      "Module 6 of Your Health Now's chiropractic patient seminar - long-term wellness, family care, and next steps in your health journey.",
+      "Build strong patient management skills in Module 6 at Your Health Now. Learn to explain function simply, educate patients, and support steady growth.",
   },
   "/privacy-policy": {
     title: "Privacy Policy | Your Health Now",
@@ -207,24 +207,64 @@ export const SEO: Record<string, SeoEntry> = {
       "Privacy policy for yhnhealth.com - how Your Health Now collects, uses and protects your information.",
   },
   "/lower-back": {
-    title: "Back Pain & Sciatica Relief | Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "Lower Back Pain Chiropractor in NJ & PA | Your Health Now",
     description:
-      "Diagnosis-driven back pain and sciatica relief in Chalfont, PA & Merchantville, NJ. Decompression, chiropractic adjustments, and core rehab that target the actual cause.",
+      "Stop letting sciatica slow you down. See our lower back pain chiropractor at Your Health Now. We serve patients across New Jersey and Pennsylvania. Call now!",
   },
   "/head-and-neck": {
-    title: "Neck Pain, Headache & Whiplash Care | Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "Neck Pain and Headache Chiropractor in NJ & PA | YHN",
     description:
-      "Neck pain, tension headache, migraine, and whiplash care in Chalfont, PA & Merchantville, NJ. Upper-cervical adjustments and documented post-accident treatment plans.",
+      "Tired of stiff necks and tension headaches? Our neck pain and headache chiropractor serves patients across Pennsylvania and New Jersey. Book a visit!",
   },
   "/upper-back": {
-    title: "Upper Back & Mid-Spine Pain Relief | Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "Upper Back Pain Chiropractor in NJ & PA | Your Health Now",
     description:
-      "Upper back and mid-spine pain relief in Chalfont, PA & Merchantville, NJ. Thoracic mobilization, rib-mechanics care, and real workstation fixes for desk-driven pain.",
+      "Ease desk tension and stiffness with help from our upper back pain chiropractor. Your Health Now helps patients across New Jersey and Pennsylvania feel better.",
   },
   "/shoulder-and-clavicle": {
-    title: "Shoulder Pain Relief | Chalfont, PA & Merchantville, NJ | Your Health Now",
+    title: "Shoulder Pain Chiropractor in NJ & PA | Your Health Now",
     description:
-      "Whole-shoulder pain relief in Chalfont, PA & Merchantville, NJ. Rotator cuff, scapular, and thoracic-spine care combined with ART and IASTM soft-tissue therapy.",
+      "Restore arm movement with help from our shoulder pain chiropractor at Your Health Now. We treat joint and muscle pain for patients across NJ and PA. Book now!",
+  },
+  "/shop": {
+    title: "Shop | Your Health Now",
+    description:
+      "Shop physician-curated supplements, recovery tools, posture support, and Lifestyle by Lillee. Enjoy 10% off purchases through the YHN Shop.",
+  },
+  "/shop/physician-grade-supplements": {
+    title: "Physician-Grade Supplements | Your Health Now",
+    description:
+      "Professional-quality supplements, thoughtfully curated by the doctors of YHN. Shop by wellness goal or choose a YHN-curated pack.",
+  },
+  "/shop/pain-recovery": {
+    title: "Pain & Recovery | Your Health Now",
+    description:
+      "Trusted tools to support recovery, relieve everyday soreness and tension, and extend appropriate home care between visits.",
+  },
+  "/shop/sleep-posture": {
+    title: "Sleep & Posture | Your Health Now",
+    description:
+      "Physician-selected pillows and cushions for more comfortable positioning of the head, neck, and lower back.",
+  },
+  "/shop/movement-support": {
+    title: "Movement & Support | Your Health Now",
+    description:
+      "Practical products selected to help you stay active, supported, and consistent at home, at work, and during exercise.",
+  },
+  "/shop/lifestyle-by-lillee": {
+    title: "Lifestyle by Lillee | Your Health Now",
+    description:
+      "Dr. Lillee’s curated collection of clean skincare, supplements, fitness essentials, hair care, beauty, and healthier-home products.",
+  },
+  "/shop/custom-solutions": {
+    title: "Custom Solutions | Your Health Now",
+    description:
+      "Schedule a custom Foot Levelers orthotics casting at the Merchantville, NJ or Chalfont, PA clinic.",
+  },
+  "/shop/partner-recommendations": {
+    title: "Partner Recommendations | Your Health Now",
+    description:
+      "Patient discounts on Saatva mattresses and the MitoPRO red-light system, selected by Your Health Now.",
   },
 };
 

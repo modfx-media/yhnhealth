@@ -29,14 +29,7 @@ export default function Page() {
               Privacy Policy
             </h1>
             <div className="mt-4 h-[3px] w-24 bg-accent" />
-            <p className="mt-4 text-sm text-stone">
-              Last updated:{" "}
-              {new Date().toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </p>
+            <p className="mt-4 text-sm text-stone">Last updated: December 16, 2026</p>
           </div>
         </section>
 
