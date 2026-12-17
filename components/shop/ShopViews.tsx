@@ -29,6 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/page/Primitives";
+import { PackCarousel } from "@/components/shop/PackCarousel";
 import {
   CASTING_LINKS,
   SHOP_COLLECTIONS,
@@ -160,7 +161,7 @@ function ShopHero({
   return (
     <section className="relative overflow-hidden bg-cream-light">
       <div className="relative aspect-[16/9] w-full md:absolute md:inset-0 md:aspect-auto">
-        <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover object-right" />
+        <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover object-[right_top]" />
         <div
           aria-hidden
           className="absolute inset-0 hidden bg-gradient-to-r from-cream-light via-cream-light/90 to-cream-light/0 md:block md:via-35% md:to-65%"
@@ -439,16 +440,22 @@ export function ShopHub() {
     <main>
       {/* Hero */}
       <section className="relative overflow-hidden bg-cream-light">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-steel-soft/50 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-48 left-1/3 h-[420px] w-[420px] rounded-full bg-accent/10 blur-3xl"
-        />
-        <div className="container relative grid items-center gap-14 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div>
+        <div className="relative aspect-[16/9] w-full lg:absolute lg:inset-0 lg:aspect-auto">
+          <Image
+            src={SHOP_INTRO.image}
+            alt={SHOP_INTRO.imageAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[80%_center]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 hidden bg-gradient-to-r from-cream-light via-cream-light/90 to-cream-light/0 lg:block lg:via-40% lg:to-70%"
+          />
+        </div>
+        <div className="container relative py-10 md:py-14 lg:py-28">
+          <div className="max-w-xl">
             <Breadcrumbs trail={[{ label: "Home", href: "/" }, { label: "Shop" }]} />
             <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-brand/10 bg-white/80 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.24em] text-brand backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -460,7 +467,7 @@ export function ShopHub() {
             <p className="mt-5 block py-1 font-script text-4xl leading-[1.3] text-accent-dark md:text-5xl">
               {SHOP_INTRO.tagline}
             </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-stone md:text-lg">{SHOP_INTRO.paragraphs[0]}</p>
+            <p className="mt-4 text-base leading-relaxed text-stone md:text-lg">{SHOP_INTRO.paragraphs[0]}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
                 href="#collections"
@@ -489,33 +496,6 @@ export function ShopHub() {
                 </div>
               ))}
             </dl>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative aspect-square overflow-hidden rounded-[2.5rem] shadow-card-hover">
-              <Image
-                src={SHOP_INTRO.image}
-                alt={SHOP_INTRO.imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover object-[86%_center]"
-              />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-dark/30 via-transparent to-transparent" />
-            </div>
-            <div className="absolute -left-3 bottom-8 flex items-center gap-3 rounded-2xl bg-white/95 p-4 pr-6 shadow-card-hover backdrop-blur md:-left-8">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-accent-dark">
-                <BadgePercent size={22} strokeWidth={1.6} aria-hidden />
-              </span>
-              <div>
-                <p className="font-display text-xl leading-none text-brand-dark">10% off</p>
-                <p className="mt-1 text-xs text-stone">All purchases through the YHN Shop</p>
-              </div>
-            </div>
-            <div className="absolute -left-3 top-8 flex items-center gap-2.5 rounded-full bg-white/95 px-4 py-2.5 shadow-card backdrop-blur md:-left-6">
-              <Stethoscope size={16} className="text-brand" aria-hidden />
-              <span className="text-xs font-semibold text-brand">Physician-curated</span>
-            </div>
           </div>
         </div>
       </section>
@@ -676,14 +656,13 @@ export function ShopHub() {
           </div>
         </div>
         <div className="container mt-12">
-          <ul className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 [scrollbar-width:none] md:-mx-8 md:px-8">
+          <PackCarousel>
             {packGroup.products.map((product, i) => (
               <li key={product.name} className="w-[290px] shrink-0 snap-start md:w-[320px]">
                 <ProductCard product={product} group={packGroup} collection={supplements} index={i} />
               </li>
             ))}
-          </ul>
-          <p className="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-stone-light">Scroll to see all packs</p>
+          </PackCarousel>
         </div>
       </section>
 
