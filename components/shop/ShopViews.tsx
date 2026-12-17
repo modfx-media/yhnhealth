@@ -142,6 +142,13 @@ function OfferPill({ tone = "light" }: { tone?: "light" | "dark" }) {
   );
 }
 
+/**
+ * The PDF banners are wide (about 2.4:1) and most slots crop a narrow slice of them,
+ * so a viewport-based width would upscale that slice. Always request the full file.
+ */
+const BANNER_SIZES = "1650px";
+const BANNER_QUALITY = 90;
+
 /** Full-bleed banner: the PDF artwork keeps its subject on the right, so copy sits on the left. */
 function ShopHero({
   image,
@@ -161,7 +168,7 @@ function ShopHero({
   return (
     <section className="relative overflow-hidden bg-cream-light">
       <div className="relative aspect-[16/9] w-full md:absolute md:inset-0 md:aspect-auto">
-        <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover object-[right_top]" />
+        <Image src={image} alt={imageAlt} fill priority sizes={BANNER_SIZES} quality={BANNER_QUALITY} className="object-cover object-[right_top]" />
         <div
           aria-hidden
           className="absolute inset-0 hidden bg-gradient-to-r from-cream-light via-cream-light/90 to-cream-light/0 md:block md:via-35% md:to-65%"
@@ -224,7 +231,7 @@ function ProductCard({
                 className={`relative h-full flex-1 transition-transform duration-500 group-hover:-translate-y-1 ${i > 0 ? "-ml-5" : ""}`}
                 style={{ zIndex: images.length - i }}
               >
-                <Image src={src} alt="" fill sizes="200px" className="object-contain drop-shadow-[0_8px_12px_rgba(20,35,72,0.12)]" />
+                <Image src={src} alt="" fill sizes="240px" quality={BANNER_QUALITY} className="object-contain drop-shadow-[0_8px_12px_rgba(20,35,72,0.12)]" />
               </div>
             ))}
           </div>
@@ -234,6 +241,7 @@ function ProductCard({
             alt={product.name}
             fill
             sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+            quality={BANNER_QUALITY}
             className={`transition-transform duration-500 group-hover:scale-105 ${
               images[0].startsWith("/images/shop/products/") ? "object-contain p-6 pt-12" : "object-cover"
             }`}
@@ -321,7 +329,8 @@ function CollectionCard({ collection, featured = false }: { collection: ShopColl
         src={collection.image}
         alt={collection.imageAlt}
         fill
-        sizes={featured ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
+        sizes={BANNER_SIZES}
+        quality={BANNER_QUALITY}
         style={{ objectPosition: collection.imageFocus }}
         className="object-cover transition-transform duration-700 group-hover:scale-105"
       />
@@ -446,7 +455,8 @@ export function ShopHub() {
             alt={SHOP_INTRO.imageAlt}
             fill
             priority
-            sizes="100vw"
+            sizes={BANNER_SIZES}
+            quality={BANNER_QUALITY}
             className="object-cover object-[80%_center]"
           />
           <div
@@ -541,7 +551,8 @@ export function ShopHub() {
                       src={collection.image}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      sizes={BANNER_SIZES}
+                      quality={BANNER_QUALITY}
                       style={{ objectPosition: collection.imageFocus }}
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -593,7 +604,8 @@ export function ShopHub() {
                 src={lillee.image}
                 alt={lillee.imageAlt}
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes={BANNER_SIZES}
+                quality={BANNER_QUALITY}
                 className="object-cover object-[80%_center]"
               />
             </div>
@@ -679,7 +691,8 @@ export function ShopHub() {
                 src={partners.image}
                 alt={partners.imageAlt}
                 fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
+                sizes={BANNER_SIZES}
+                quality={BANNER_QUALITY}
                 style={{ objectPosition: partners.imageFocus }}
                 className="object-cover"
               />
