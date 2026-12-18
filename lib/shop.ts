@@ -64,7 +64,7 @@ export const SHOP_INTRO = {
     "Instead of navigating endless options on your own, shop YHN’s physician-curated collections with confidence, whether you want to support everyday wellness, sleep, digestion, healthy aging, energy, recovery, posture, movement, or performance.",
   ],
   offer: "Enjoy 10% off all purchases through the YHN Shop.",
-  image: "/images/shop/shop.jpg",
+  image: "/images/shop/shop-hd.jpg",
   imageAlt: "Couple walking along a coastal trail",
   description:
     "Shop physician-curated supplements, recovery tools, posture support, and Lifestyle by Lillee. Enjoy 10% off purchases through the YHN Shop.",
@@ -78,7 +78,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
     card: "Professional-quality supplements, curated by the doctors of YHN and grouped into packs that work well together.",
     description:
       "Professional-quality supplements, thoughtfully curated by the doctors of YHN. Shop by wellness goal or choose a convenient YHN-curated pack.",
-    image: "/images/shop/physician-grade-supplements.jpg",
+    image: "/images/shop/physician-grade-supplements-hd.jpg",
     imageAlt: "Supplement bottles on a stone counter in a clinic",
     imageFocus: "72% 60%",
     groups: [
@@ -172,7 +172,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
     card: "Trusted tools for everyday soreness, tension, and home care between visits.",
     description:
       "Trusted tools to support recovery, relieve everyday soreness and tension, and extend appropriate home care between visits.",
-    image: "/images/shop/pain-recovery.jpg",
+    image: "/images/shop/pain-recovery-hd.jpg",
     imageAlt: "Illustrated body highlighting joints for pain and recovery",
     imageFocus: "76% 40%",
     groups: [
@@ -220,7 +220,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
     card: "Physician-selected pillows and cushions for more comfortable head, neck, and seated support.",
     description:
       "Better support for the hours your body spends recovering. Physician-selected pillows designed to support more comfortable positioning of the head and neck.",
-    image: "/images/shop/sleep-posture.jpg",
+    image: "/images/shop/sleep-posture-hd.jpg",
     imageAlt: "Woman sleeping on a contoured cervical pillow",
     imageFocus: "80% 55%",
     groups: [
@@ -270,7 +270,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
     card: "Practical support for staying active at home, at work, and during exercise.",
     description:
       "Support better movement at home, at work, and during exercise. Practical products selected to help you stay active, supported, and consistent.",
-    image: "/images/shop/movement-support.jpg",
+    image: "/images/shop/movement-support-hd.jpg",
     imageAlt: "Woman exercising with a resistance band at home",
     imageFocus: "64% 35%",
     groups: [
@@ -279,9 +279,14 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
           "Support better movement at home, at work, and during exercise. Practical products selected to help you stay active, supported, and consistent.",
         products: [
           {
-            name: "Core CorFit System LS Back Support",
-            images: photos("corfit-back-support.png"),
+            name: "TheraCopper Lumbar Support Wrap",
+            images: photos("theracopper-lumbar.jpg"),
             summary: "Structured lumbar support when your lower back needs it. Designed to provide adjustable support during everyday activity.",
+          },
+          {
+            name: "BodySport Adjustable Ankle Weight Pair",
+            images: photos("bodysport-ankle-weights.jpg"),
+            summary: "Adjustable resistance for your strength routine. Build strength at your own pace. Easily adjust the weight as your workouts progress.",
           },
           {
             name: "Serola Sacroiliac Support Belt",
@@ -305,7 +310,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
     card: "Clean. Strong. Beautiful. Well. Dr. Lillee’s curated beauty, fitness, and home collection.",
     description:
       "Dr. Lillee’s curated collection of clean skincare, professional-grade supplements, fitness essentials, hair care, beauty, and healthier-home products.",
-    image: "/images/shop/lifestyle-by-lillee.jpg",
+    image: "/images/shop/lifestyle-by-lillee-hd.jpg",
     imageAlt: "Dr. Lillee Chianese",
     imageFocus: "80% 30%",
     groups: [
@@ -510,7 +515,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
     card: "Individually customized orthotics, cast at the Merchantville or Chalfont clinic.",
     description:
       "Some products should fit you, not the other way around. Schedule a custom Foot Levelers orthotics casting at Merchantville or Chalfont.",
-    image: "/images/shop/custom-solutions.jpg",
+    image: "/images/shop/custom-solutions-hd.jpg",
     imageAlt: "Custom foot orthotics beside a sneaker",
     imageFocus: "70% 60%",
     groups: [
@@ -520,7 +525,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
         products: [
           {
             name: "Custom Foot Levelers Orthotics",
-            images: ["/images/shop/custom-solutions.jpg"],
+            images: ["/images/shop/custom-solutions-hd.jpg"],
             summary:
               "Support designed around your feet. YHN offers Foot Levelers custom orthotics, individually crafted to support your feet’s unique structure and help you move comfortably through everyday life.",
           },
@@ -535,7 +540,7 @@ export const SHOP_COLLECTIONS: ShopCollection[] = [
     card: "A short list of partner products the doctors recommend, each with a patient discount.",
     description:
       "A select collection of partner products and technologies chosen for quality, usefulness, and value, including Saatva and MitoPRO.",
-    image: "/images/shop/partner-recommendations.jpg",
+    image: "/images/shop/partner-recommendations-hd.jpg",
     imageAlt: "Two people reviewing recovery products at a table",
     imageFocus: "68% 40%",
     groups: [

@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -80,12 +81,6 @@ function productCount(collection: ShopCollection): number {
   return collection.groups.reduce((total, group) => total + group.products.length, 0);
 }
 
-function countLabel(collection: ShopCollection): string {
-  const count = productCount(collection);
-  const noun = collection.slug === "physician-grade-supplements" ? "pack" : "product";
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
-
 function sourceLabel(href: string): string {
   if (href.includes("fullscript.com")) return "Ships via Fullscript";
   if (href.includes("myshopify.com")) return "Ships via YHN Shop";
@@ -129,6 +124,9 @@ function OutboundButton({
   );
 }
 
+/** Collections not covered by the 10% Shop discount (orthotics; partners carry their own rates). */
+const NO_SHOP_DISCOUNT = new Set(["custom-solutions", "partner-recommendations"]);
+
 function OfferPill({ tone = "light" }: { tone?: "light" | "dark" }) {
   return (
     <p
@@ -143,10 +141,10 @@ function OfferPill({ tone = "light" }: { tone?: "light" | "dark" }) {
 }
 
 /**
- * The PDF banners are wide (about 2.4:1) and most slots crop a narrow slice of them,
- * so a viewport-based width would upscale that slice. Always request the full file.
+ * The banners are wide (about 2.3:1) and most slots crop a narrow slice of them,
+ * so a viewport-based width would upscale that slice. Request a near-full-width file.
  */
-const BANNER_SIZES = "1650px";
+const BANNER_SIZES = "1920px";
 const BANNER_QUALITY = 90;
 
 /** Full-bleed banner: the PDF artwork keeps its subject on the right, so copy sits on the left. */
@@ -199,7 +197,6 @@ function ProductCard({
   index: number;
   wide?: boolean;
 }) {
-  const Icon = productIcon(product, collection);
   const isPack = Boolean(product.includes?.length);
   const summaryIsLabel = isPack && (product.summary?.length ?? 0) < 40;
   const link: ShopButton | undefined =
@@ -255,7 +252,7 @@ function ProductCard({
             />
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-card ring-8 ring-white/50 transition-transform duration-500 group-hover:scale-110">
-                <Icon size={38} strokeWidth={1.4} className="text-brand" aria-hidden />
+                {createElement(productIcon(product, collection), { size: 38, strokeWidth: 1.4, className: "text-brand", "aria-hidden": true })}
               </span>
             </div>
           </>
@@ -267,22 +264,17 @@ function ProductCard({
         >
           {badge}
         </span>
-        {isPack ? (
-          <span className="absolute right-4 top-4 rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-            {product.includes!.length} items
-          </span>
-        ) : null}
       </div>
 
       <div className={`flex flex-1 flex-col p-6 ${wide ? "md:justify-center md:p-10" : ""}`}>
         {summaryIsLabel ? (
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-dark">{product.summary}</p>
         ) : null}
-        <h3 className={`font-display text-xl leading-snug text-brand-dark md:text-2xl ${summaryIsLabel ? "mt-2" : ""}`}>
+        <h3 className={`font-display leading-snug text-brand-dark ${wide ? "text-3xl md:text-[2.75rem] md:leading-tight" : "text-xl md:text-2xl"} ${summaryIsLabel ? "mt-2" : ""}`}>
           {product.name}
         </h3>
         {product.summary && !summaryIsLabel ? (
-          <p className="mt-3 text-sm leading-relaxed text-stone">{product.summary}</p>
+          <p className={`leading-relaxed text-stone ${wide ? "mt-4 text-base md:text-lg" : "mt-3 text-sm"}`}>{product.summary}</p>
         ) : null}
         {isPack ? (
           <ul className="mt-4 space-y-2 rounded-2xl bg-cream-light p-4">
@@ -335,9 +327,6 @@ function CollectionCard({ collection, featured = false }: { collection: ShopColl
         className="object-cover transition-transform duration-700 group-hover:scale-105"
       />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/35 to-transparent" />
-      <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-brand backdrop-blur">
-        {countLabel(collection)}
-      </span>
       <div className="relative p-6 md:p-8">
         <h3 className={`font-display text-white ${featured ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"}`}>
           {collection.title}
@@ -356,11 +345,11 @@ function CollectionTabs({ active }: { active?: string }) {
   return (
     <nav aria-label="Shop collections" className="border-b border-brand/10 bg-white">
       <div className="container">
-        <ul className="-mx-1 flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible">
-          <li className="shrink-0 px-1">
+        <ul className="flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] xl:justify-between">
+          <li className="shrink-0">
             <Link
               href={SHOP_PATH}
-              className="inline-flex rounded-full border border-brand/15 px-4 py-2 text-sm font-medium text-stone transition hover:border-brand hover:text-brand"
+              className="inline-flex whitespace-nowrap rounded-full border border-brand/15 px-3.5 py-2 text-[13px] font-medium text-stone transition hover:border-brand hover:text-brand"
             >
               All
             </Link>
@@ -368,11 +357,11 @@ function CollectionTabs({ active }: { active?: string }) {
           {SHOP_COLLECTIONS.map((collection) => {
             const current = collection.slug === active;
             return (
-              <li key={collection.slug} className="shrink-0 px-1">
+              <li key={collection.slug} className="shrink-0">
                 <Link
                   href={`${SHOP_PATH}/${collection.slug}`}
                   aria-current={current ? "page" : undefined}
-                  className={`inline-flex rounded-full px-4 py-2 text-sm font-medium transition ${
+                  className={`inline-flex whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
                     current
                       ? "bg-brand text-white"
                       : "border border-brand/15 text-stone hover:border-brand hover:text-brand"
@@ -443,7 +432,6 @@ export function ShopHub() {
   const partners = SHOP_COLLECTIONS.find((c) => c.slug === "partner-recommendations")!;
   const lilleeCategories = lillee.groups.filter((g) => g.title && g.products.length);
   const totalProducts = SHOP_COLLECTIONS.reduce((sum, c) => sum + productCount(c), 0);
-  const marquee = SHOP_COLLECTIONS.map((c) => c.title);
 
   return (
     <main>
@@ -486,12 +474,6 @@ export function ShopHub() {
                 Shop collections
                 <ArrowRight size={16} aria-hidden />
               </a>
-              <a
-                href="#packs"
-                className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white px-7 py-3.5 text-sm font-semibold text-brand transition hover:border-brand"
-              >
-                Supplement packs
-              </a>
             </div>
             <dl className="mt-12 grid max-w-md grid-cols-3 divide-x divide-brand/10 border-t border-brand/10 pt-6">
               {[
@@ -510,33 +492,15 @@ export function ShopHub() {
         </div>
       </section>
 
-      {/* Collection ticker */}
-      <div className="overflow-hidden bg-brand-dark py-5" aria-hidden>
-        <div className="flex w-max animate-marquee">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center">
-              {[...marquee, ...marquee].map((name, i) => (
-                <span key={`${copy}-${i}`} className="flex items-center">
-                  <span className="whitespace-nowrap px-8 font-display text-xl italic text-white/85 md:text-2xl">{name}</span>
-                  <Sparkles size={14} className="text-accent" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Shop by category */}
       <section id="collections" className="scroll-mt-24 bg-white py-16 md:py-24">
         <div className="container">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.32em] text-accent-dark">Shop by collection</p>
-              <h2 className="mt-3 font-display text-4xl tracking-tight text-brand-dark md:text-5xl">
-                Find what you <em className="italic text-accent-dark">need</em>
-              </h2>
-            </div>
-            <p className="max-w-md text-base leading-relaxed text-stone">{SHOP_INTRO.paragraphs[2]}</p>
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.32em] text-accent-dark">Shop by collection</p>
+            <h2 className="mt-3 font-display text-4xl tracking-tight text-brand-dark md:text-5xl">
+              Find what you <em className="italic text-accent-dark">need</em>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-stone md:text-lg">{SHOP_INTRO.paragraphs[2]}</p>
           </div>
 
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
@@ -556,9 +520,6 @@ export function ShopHub() {
                       style={{ objectPosition: collection.imageFocus }}
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-brand shadow-sm">
-                      {countLabel(collection)}
-                    </span>
                   </div>
                   <div className="flex flex-1 flex-col p-5 md:p-6">
                     <h3 className="font-display text-xl leading-snug text-brand-dark md:text-[1.35rem]">{collection.title}</h3>
@@ -662,7 +623,7 @@ export function ShopHub() {
               href={`${SHOP_PATH}/${supplements.slug}`}
               className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-brand/20 bg-white px-5 py-2.5 text-sm font-semibold text-brand transition hover:border-brand md:self-auto"
             >
-              See all {countLabel(supplements)}
+              See all packs
               <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
@@ -753,7 +714,7 @@ function GroupSection({ group, collection, offset }: { group: ShopGroup; collect
           <ProductCard product={group.products[0]} group={group} collection={collection} index={offset} wide />
         </div>
       ) : (
-        <div className={`mt-8 grid gap-6 sm:grid-cols-2 ${group.products.length === 2 ? "" : "lg:grid-cols-3"}`}>
+        <div className={`mt-8 grid gap-6 sm:grid-cols-2 ${group.products.length === 2 ? "" : group.products.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {group.products.map((product, i) => (
             <ProductCard key={product.name} product={product} group={group} collection={collection} index={offset + i} />
           ))}
@@ -771,7 +732,9 @@ export function ShopCollectionPage({ collection }: { collection: ShopCollection 
   const shopAll = collection.groups.find((group) => group.button)?.button;
   const isCustom = collection.slug === "custom-solutions";
 
-  let offset = 0;
+  const groupStarts = collection.groups.map((_, i) =>
+    collection.groups.slice(0, i).reduce((total, group) => total + group.products.length, 0),
+  );
 
   return (
     <main>
@@ -783,7 +746,7 @@ export function ShopCollectionPage({ collection }: { collection: ShopCollection 
           { label: "Shop", href: SHOP_PATH },
           { label: collection.title },
         ]}
-        eyebrow={`YHN Shop · ${countLabel(collection)}`}
+        eyebrow="The YHN Shop"
         title={collection.title}
       >
         <div className="mt-6 h-[3px] w-20 bg-accent" />
@@ -810,7 +773,7 @@ export function ShopCollectionPage({ collection }: { collection: ShopCollection 
               <ArrowRight size={16} aria-hidden />
             </a>
           )}
-          <OfferPill />
+          {NO_SHOP_DISCOUNT.has(collection.slug) ? null : <OfferPill />}
         </div>
       </ShopHero>
 
@@ -819,13 +782,13 @@ export function ShopCollectionPage({ collection }: { collection: ShopCollection 
       <div id="products" className="scroll-mt-24 bg-white py-14 md:py-20">
         <div className="container space-y-16 md:space-y-20">
           {titledGroups.length > 1 ? (
-            <nav aria-label="Jump to a category" className="flex flex-wrap items-center gap-2">
-              <span className="mr-2 text-[11px] font-bold uppercase tracking-[0.22em] text-stone">Jump to</span>
+            <nav aria-label="Jump to a category" className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]">
+              <span className="mr-1 shrink-0 text-[11px] font-bold uppercase tracking-[0.22em] text-stone">Jump to</span>
               {titledGroups.map((group) => (
                 <a
                   key={group.title}
                   href={`#${slugify(group.title!)}`}
-                  className="rounded-full bg-mist px-4 py-2 text-sm font-medium text-brand transition hover:bg-brand hover:text-white"
+                  className="shrink-0 whitespace-nowrap rounded-full bg-mist px-3 py-2 text-[13px] font-medium text-brand transition hover:bg-brand hover:text-white"
                 >
                   {group.title}
                 </a>
@@ -833,13 +796,9 @@ export function ShopCollectionPage({ collection }: { collection: ShopCollection 
             </nav>
           ) : null}
 
-          {collection.groups.map((group) => {
-            const start = offset;
-            offset += group.products.length;
-            return (
-              <GroupSection key={group.title || "intro"} group={group} collection={collection} offset={start} />
-            );
-          })}
+          {collection.groups.map((group, i) => (
+            <GroupSection key={group.title || "intro"} group={group} collection={collection} offset={groupStarts[i]} />
+          ))}
 
           {isCustom ? (
             <section id="casting" className="scroll-mt-24">
