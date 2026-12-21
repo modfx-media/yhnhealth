@@ -44,6 +44,7 @@ const QUICK_LINKS = [
   { label: "About Us", href: "/about-us" },
   { label: "Meet The Team", href: "/meet-the-doctor" },
   { label: "Articles", href: "/articles" },
+  { label: "Shop", href: "/shop" },
   { label: "Our Locations", href: "/locations" },
   { label: "Service areas", href: "/states" },
   { label: "Telehealth States", href: "/functional-medicine#states" },

@@ -52,9 +52,6 @@ export type ShopCollection = {
 
 export const SHOP_PATH = "/shop";
 
-/** Kept out of search results until the client approves the Shop. */
-export const SHOP_ROBOTS = { index: false, follow: false };
-
 export const SHOP_INTRO = {
   title: "Better products. Less guesswork.",
   tagline: "Helping You Live the Life You Deserve.",

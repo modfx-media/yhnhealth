@@ -3,10 +3,10 @@ import { ShopHub } from "@/components/shop/ShopViews";
 import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 import { buildMetadata } from "@/lib/seoData";
-import { SHOP_PATH, SHOP_ROBOTS } from "@/lib/shop";
+import { SHOP_PATH } from "@/lib/shop";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { ...(await cmsMetadata(SHOP_PATH, buildMetadata(SHOP_PATH))), robots: SHOP_ROBOTS };
+  return cmsMetadata(SHOP_PATH, buildMetadata(SHOP_PATH));
 }
 
 export default function ShopPage() {

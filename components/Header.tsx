@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, ChevronRight, Menu, X, MapPin, Clock, Calendar } from "lucide-react";
-import { NAV_ITEMS, isNavGroup, navItemsForPath, type NavChild, type NavItem } from "@/lib/navigation";
+import { NAV_ITEMS, isNavGroup, withShopNav, type NavChild, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 /** Routes that render as standalone landing pages without the site chrome. */
@@ -529,7 +529,7 @@ function MobileDrawer({
 /* -------------------------------------------------------------------------- */
 export default function Header({ items }: { items?: NavItem[] }) {
   const pathname = usePathname();
-  const navItems = navItemsForPath(items?.length ? items : NAV_ITEMS, pathname);
+  const navItems = withShopNav(items?.length ? items : NAV_ITEMS);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
