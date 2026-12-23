@@ -8,7 +8,7 @@ export default function StatePageChrome() {
     <style>{`
       @media (max-width: 1279px) {
         body:has([data-ho-state-page]) {
-          padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+          padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
         }
         body:has([data-ho-state-page]) [data-sticky-bar]:not([data-ho-state-sticky]) {
           display: none !important;

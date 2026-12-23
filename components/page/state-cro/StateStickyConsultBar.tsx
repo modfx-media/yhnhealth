@@ -19,13 +19,21 @@ export default function StateStickyConsultBar() {
       role="region"
       aria-label="Call or book a free consult"
     >
-      <div className="mx-auto flex max-w-[1100px] items-stretch gap-2 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+      <div
+        data-ho-state-sticky-inner=""
+        className="mx-auto flex max-w-[1100px] items-stretch gap-2 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]"
+      >
         <a
           href={STATE_CONSULT_TEL}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-white/20 px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white"
+          className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-white/20 px-2 text-white"
         >
-          <Phone size={15} strokeWidth={2.25} />
-          Call {STATE_CONSULT_PHONE_DISPLAY}
+          <Phone size={15} className="shrink-0" strokeWidth={2.25} />
+          <span className="flex min-w-0 flex-col items-start leading-none">
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em]">Call</span>
+            <span className="mt-0.5 whitespace-nowrap text-[12px] font-semibold tracking-normal">
+              {STATE_CONSULT_PHONE_DISPLAY}
+            </span>
+          </span>
         </a>
         <a
           href={STATE_CONSULT_JANE_URL}
@@ -35,9 +43,9 @@ export default function StateStickyConsultBar() {
             event.preventDefault();
             openBooking(STATE_CONSULT_JANE_URL);
           }}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white"
+          className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white"
         >
-          <Calendar size={15} strokeWidth={2.25} />
+          <Calendar size={15} className="shrink-0" strokeWidth={2.25} />
           Free Consult
         </a>
       </div>
