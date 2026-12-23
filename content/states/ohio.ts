@@ -123,7 +123,7 @@ const ohio: HoStatePage = {
     },
     {
       type: "p",
-      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD. Training and background are on [Meet the Doctor](/meet-the-doctor), and every program is described on the [programs page](/health-optimization-programs).",
+      text: "Health Optimization visits are with a Doctor of Chiropractic, not an MD.",
     },
     {
       type: "p",
@@ -139,7 +139,7 @@ const ohio: HoStatePage = {
     },
     {
       type: "p",
-      text: "Book a complimentary 30-minute consult through Jane App, or call (609) 651-7436. You do not convert the time. You can also [contact us](/contact-us) if you have a question that is not the consult itself. Published states are listed on the [states hub](/states). Clinic addresses, if you ever need them, are on [Locations](/locations). In-person [family chiropractic care](/family-chiropractic-care) is only at those two offices, not in Ohio.",
+      text: "You do not convert the time. Published states are listed on the [states hub](/states). Clinic addresses, if you ever need them, are on [Locations](/locations). In-person [family chiropractic care](/family-chiropractic-care) is only at those two offices, not in Ohio.",
     },
     {
       type: "p",
