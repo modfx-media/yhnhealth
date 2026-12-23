@@ -55,6 +55,21 @@ const hub: HoHubPage = {
         "[Health Optimization in Ohio](/health-optimization-programs/ohio): programs by video, on Eastern time. There is no clinic in Columbus, Cleveland, or Cincinnati.",
       ],
     },
+    { type: "h2", text: "A third group is now live" },
+    {
+      type: "p",
+      text: "Five more state pages are published. None of these states has a Your Health Now clinic. Arizona and Delaware are also on the Personalized Clinical Care list, so their pages explain both pathways.",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Health Optimization in Colorado](/health-optimization-programs/colorado): programs by video, on Mountain time, two hours behind the booking calendar.",
+        "[Health Optimization in Illinois](/health-optimization-programs/illinois): programs by video, on Central time. There is no clinic in Chicago.",
+        "[Health Optimization in Arizona](/health-optimization-programs/arizona): programs by video, plus [functional medicine telehealth in Arizona](/functional-medicine/arizona). Most of the state does not observe daylight saving time.",
+        "[Health Optimization in Delaware](/health-optimization-programs/delaware): programs by video, plus [functional medicine telehealth in Delaware](/functional-medicine/delaware), on Eastern time.",
+        "[Health Optimization in Massachusetts](/health-optimization-programs/massachusetts): programs by video, on Eastern time. There is no clinic in Boston.",
+      ],
+    },
     {
       type: "p",
       text: "Other states will appear here as their pages are published. Until then they are not linked.",
