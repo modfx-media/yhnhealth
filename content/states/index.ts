@@ -3,6 +3,11 @@ import { CATALOG_BY_SLUG, STATE_CATALOG } from "./catalog";
 import california from "./california";
 import florida from "./florida";
 import georgia from "./georgia";
+import maryland from "./maryland";
+import northCarolina from "./north-carolina";
+import southCarolina from "./south-carolina";
+import utah from "./utah";
+import virginia from "./virginia";
 import michigan from "./michigan";
 import newJersey from "./new-jersey";
 import newYork from "./new-york";
@@ -12,7 +17,7 @@ import pennsylvania from "./pennsylvania";
 import texas from "./texas";
 
 /**
- * Published guides. Batch 1, then Batch 2.
+ * Published guides. Batch 1, then Batch 2, then Batch 4 (draft, not before Jan 4, 2027).
  * To add a state: create content/states/{slug}.ts and append it here.
  * Routes, the map, and both sitemaps read this list. Unpublished catalog
  * entries stay on the map as "coming soon" and do not get a URL.
@@ -28,6 +33,11 @@ export const PUBLISHED_STATE_PAGES: HoStatePage[] = [
   oregon,
   michigan,
   ohio,
+  northCarolina,
+  maryland,
+  utah,
+  virginia,
+  southCarolina,
 ];
 
 export const STATE_BY_SLUG: Record<string, HoStatePage> = Object.fromEntries(
