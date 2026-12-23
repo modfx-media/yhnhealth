@@ -18,16 +18,9 @@ export default function StateConsultCtaBand({ stateName }: { stateName: string }
     >
       <div className="flex flex-col gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-8">
         <div className="min-w-0 max-w-xl">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
-            Free 30-minute consult
-          </p>
-          <h2 className="mt-2 font-display text-2xl font-bold leading-tight md:text-3xl">
-            Talk with Dr. Lillee before you choose a pathway
+          <h2 className="font-display text-2xl font-bold leading-tight md:text-3xl">
+            Free consult for {stateName} residents
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-white/75">
-            The complimentary call is a fit check for {stateName} residents. It is not a
-            diagnosis, and it does not start a program by itself.
-          </p>
         </div>
 
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[16rem]">

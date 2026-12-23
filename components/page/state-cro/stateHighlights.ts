@@ -39,7 +39,7 @@ export function highlightsFromState(state: HoStatePage): StateHighlight[] {
       highlights.push({
         label: "Adult obesity",
         value: `${value}%`,
-        detail: "CDC BRFSS 2024, self-reported height and weight",
+        detail: "CDC BRFSS 2024",
         href: obesity.href,
       });
     }
@@ -59,8 +59,8 @@ export function highlightsFromState(state: HoStatePage): StateHighlight[] {
         label: "Age 65 and older",
         value: `${value}%`,
         detail: national
-          ? `Census ACS 2024. United States ${national}%.`
-          : "Census ACS 2024 1-year estimates",
+          ? `Census ACS 2024 · U.S. ${national}%`
+          : "Census ACS 2024",
         href: census.href,
       });
     }
@@ -84,8 +84,8 @@ export function highlightsFromState(state: HoStatePage): StateHighlight[] {
         label: metric,
         value: `${match[2]}%`,
         detail: match[3]
-          ? `CDC BRFSS 2024. Median for states and D.C. ${match[3]}%.`
-          : "CDC BRFSS 2024 crude prevalence",
+          ? `CDC BRFSS 2024 · U.S. median ${match[3]}%`
+          : "CDC BRFSS 2024",
         href: brfss.href,
       });
     }
@@ -102,7 +102,7 @@ export function highlightsFromState(state: HoStatePage): StateHighlight[] {
         highlights.push({
           label: "Reported Lyme disease cases",
           value: cases[1],
-          detail: "From the Lyme source note already published on this guide",
+          detail: "CDC / state health dept.",
           href: lyme.href,
         });
       }
@@ -120,11 +120,11 @@ export function eligibilityFromPresence(
     const clinic =
       stateName === "New Jersey" ? "Merchantville clinic" : "Chalfont clinic";
     return {
-      heading: `${stateName} eligibility`,
+      heading: `${stateName}`,
       summary: `Health Optimization Programs are open to ${stateName} residents by secure video. The ${clinic} is optional for in-person chiropractic care.`,
       facts: [
-        { label: "Health Optimization Programs by video", available: true },
-        { label: "Personalized Clinical Care listed for this state", available: true },
+        { label: "Programs by video", available: true },
+        { label: "Personalized Clinical Care", available: true },
         { label: `Optional in-person care at the ${clinic}`, available: true },
         { label: "Exam or adjustment over video", available: false },
       ],
@@ -133,25 +133,25 @@ export function eligibilityFromPresence(
 
   if (presence === "fm-telehealth") {
     return {
-      heading: `${stateName} eligibility`,
+      heading: `${stateName}`,
       summary: `Health Optimization Programs and Personalized Clinical Care are both listed for ${stateName} residents, by secure video. There is no Your Health Now clinic in ${stateName}.`,
       facts: [
-        { label: "Health Optimization Programs by video", available: true },
-        { label: "Personalized Clinical Care listed for this state", available: true },
-        { label: `Your Health Now clinic in ${stateName}`, available: false },
+        { label: "Programs by video", available: true },
+        { label: "Personalized Clinical Care", available: true },
+        { label: `Clinic in ${stateName}`, available: false },
         { label: "Exam or adjustment in this state", available: false },
       ],
     };
   }
 
   return {
-    heading: `${stateName} eligibility`,
+    heading: `${stateName}`,
     summary: `Health Optimization Programs are open to ${stateName} residents by secure video. There is no Your Health Now clinic in ${stateName}, and Personalized Clinical Care is not currently listed for this state.`,
     facts: [
-      { label: "Health Optimization Programs by video", available: true },
-      { label: "Complimentary 30-minute consult", available: true },
-      { label: "Personalized Clinical Care listed for this state", available: false },
-      { label: `Your Health Now clinic in ${stateName}`, available: false },
+      { label: "Programs by video", available: true },
+      { label: "Free consult", available: true },
+      { label: "Personalized Clinical Care", available: false },
+      { label: `Clinic in ${stateName}`, available: false },
     ],
   };
 }
