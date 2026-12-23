@@ -55,6 +55,21 @@ const hub: HoHubPage = {
         "[Health Optimization in Ohio](/health-optimization-programs/ohio): programs by video, on Eastern time. There is no clinic in Columbus, Cleveland, or Cincinnati.",
       ],
     },
+    { type: "h2", text: "More state guides" },
+    {
+      type: "p",
+      text: "Five more state pages are published: North Carolina, Maryland, Utah, Virginia, and South Carolina. Each one is telehealth only. There is no Your Health Now clinic in any of them, and Personalized Clinical Care is not currently listed there.",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Health Optimization in North Carolina](/health-optimization-programs/north-carolina): programs by video, on Eastern time, from the mountains to the coast.",
+        "[Health Optimization in Maryland](/health-optimization-programs/maryland): programs by video, on Eastern time. There is no clinic in Baltimore.",
+        "[Health Optimization in Utah](/health-optimization-programs/utah): programs by video, on Mountain time, two hours behind the booking calendar.",
+        "[Health Optimization in Virginia](/health-optimization-programs/virginia): programs by video, on Eastern time. There is no clinic in Richmond or Northern Virginia.",
+        "[Health Optimization in South Carolina](/health-optimization-programs/south-carolina): programs by video, on Eastern time. There is no clinic in Charleston or Greenville.",
+      ],
+    },
     {
       type: "p",
       text: "Other states will appear here as their pages are published. Until then they are not linked.",
