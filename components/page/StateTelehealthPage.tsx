@@ -89,11 +89,17 @@ export default function StateTelehealthPage({ state }: { state: TelehealthState 
               Is functional medicine telehealth available in {state.name}?
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone">
-              Yes. Dr. Chris Chianese, MS, DC, CPSC, IFM FMCP, sees {state.name} residents by secure
-              video visit for functional medicine care.{" "}
-              {state.hasOffice
-                ? `Your Health Now's in-person clinic is in ${state.officeCity}, ${state.abbreviation}, and is available any time you'd prefer to be seen in person.`
-                : `Your Health Now does not have a physical office in ${state.name}; every functional medicine visit for ${state.name} residents is a telehealth visit.`}
+              {state.sections ? (
+                state.sections.available
+              ) : (
+                <>
+                  Yes. Dr. Chris Chianese, MS, DC, CPSC, IFM FMCP, sees {state.name} residents by secure
+                  video visit for functional medicine care.{" "}
+                  {state.hasOffice
+                    ? `Your Health Now's in-person clinic is in ${state.officeCity}, ${state.abbreviation}, and is available any time you'd prefer to be seen in person.`
+                    : `Your Health Now does not have a physical office in ${state.name}; every functional medicine visit for ${state.name} residents is a telehealth visit.`}
+                </>
+              )}
             </p>
           </FadeUp>
 
@@ -103,9 +109,15 @@ export default function StateTelehealthPage({ state }: { state: TelehealthState 
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone">
               {/* TODO: needs client info - confirm Dr. Chris's specific telehealth licensing/compact status for this state before publishing */}
-              Telehealth licensing rules vary by state and by provider type. Our team confirms licensing
-              and scope of practice before your first visit; call or ask during your free consult if you
-              have questions specific to {endSentence(state.name)}
+              {state.sections ? (
+                state.sections.licensing
+              ) : (
+                <>
+                  Telehealth licensing rules vary by state and by provider type. Our team confirms licensing
+                  and scope of practice before your first visit; call or ask during your free consult if you
+                  have questions specific to {endSentence(state.name)}
+                </>
+              )}
             </p>
           </FadeUp>
 
@@ -115,9 +127,15 @@ export default function StateTelehealthPage({ state }: { state: TelehealthState 
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone">
               {/* TODO: needs client info - confirm which outside care-team partner/draw-site network is used for this state */}
-              Functional medicine care is built around your history, symptoms, and goals. If additional
-              evaluation or diagnostics would help, your doctor discusses the options with you directly,
-              since this can depend on your specific case and location in {state.name}.
+              {state.sections ? (
+                state.sections.carePlan
+              ) : (
+                <>
+                  Functional medicine care is built around your history, symptoms, and goals. If additional
+                  evaluation or diagnostics would help, your doctor discusses the options with you directly,
+                  since this can depend on your specific case and location in {state.name}.
+                </>
+              )}
             </p>
           </FadeUp>
 
@@ -126,12 +144,18 @@ export default function StateTelehealthPage({ state }: { state: TelehealthState 
               What needs an in-person visit instead of telehealth?
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone">
-              Telehealth covers the conversation, review of your history, and the care plan itself. A
-              physical exam or chiropractic adjustment requires visiting one of our
-              two clinics in Merchantville, NJ or Chalfont, PA.{" "}
-              {state.hasOffice
-                ? `For ${state.name} residents, the ${state.officeCity} office is the closest option.`
-                : `${state.name} residents who want any in-person component would need to travel to one of those two clinics.`}
+              {state.sections ? (
+                state.sections.inPerson
+              ) : (
+                <>
+                  Telehealth covers the conversation, review of your history, and the care plan itself. A
+                  physical exam or chiropractic adjustment requires visiting one of our
+                  two clinics in Merchantville, NJ or Chalfont, PA.{" "}
+                  {state.hasOffice
+                    ? `For ${state.name} residents, the ${state.officeCity} office is the closest option.`
+                    : `${state.name} residents who want any in-person component would need to travel to one of those two clinics.`}
+                </>
+              )}
             </p>
           </FadeUp>
 
@@ -141,9 +165,15 @@ export default function StateTelehealthPage({ state }: { state: TelehealthState 
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone">
               {/* TODO: needs client info - confirm how insurance coverage questions are answered on the consult */}
-              Insurance coverage for functional medicine telehealth depends on your plan and the
-              services involved. The consult call is the best way to get a straight answer
-              for your {state.name} coverage before you book.
+              {state.sections ? (
+                state.sections.insurance
+              ) : (
+                <>
+                  Insurance coverage for functional medicine telehealth depends on your plan and the
+                  services involved. The consult call is the best way to get a straight answer
+                  for your {state.name} coverage before you book.
+                </>
+              )}
             </p>
           </FadeUp>
         </div>

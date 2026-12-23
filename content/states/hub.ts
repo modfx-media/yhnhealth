@@ -74,6 +74,22 @@ const hub: HoHubPage = {
       type: "p",
       text: "Other states will appear here as their pages are published. Until then they are not linked.",
     },
+    { type: "h2", text: "Functional medicine telehealth, in the other six places" },
+    {
+      type: "p",
+      text: "Personalized Clinical Care, the functional medicine telehealth pathway with Dr. Chris Chianese, is open in nine places. New Jersey, Pennsylvania, and Florida are linked in the first group above. The other six pages are live too, and each one is video only:",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Functional medicine telehealth in Delaware](/functional-medicine/delaware): video visits for Delaware residents, on Eastern time. Merchantville, NJ is the nearer clinic if an in-person exam is ever wanted.",
+        "[Functional medicine telehealth in Vermont](/functional-medicine/vermont): video visits for Vermont residents, on Eastern time. There is no YHN clinic in Vermont.",
+        "[Functional medicine telehealth in Arizona](/functional-medicine/arizona): video visits for Arizona residents. Most of Arizona stays on Mountain Standard Time all year.",
+        "[Functional medicine telehealth in Idaho](/functional-medicine/idaho): video visits for Idaho residents. Southern Idaho is on Mountain time and northern Idaho is on Pacific time.",
+        "[Functional medicine telehealth in Washington](/functional-medicine/washington): video visits for Washington State residents, on Pacific time.",
+        "[Functional medicine telehealth in Washington, D.C.](/functional-medicine/washington-dc): video visits for District of Columbia residents, on Eastern time.",
+      ],
+    },
     { type: "h2", text: "How a Health Optimization Program actually starts" },
     {
       type: "p",
