@@ -1,7 +1,5 @@
 import { SITE_URL } from "@/lib/siteUrl";
 import { CLINICS, type City, type ServiceData } from "@/lib/pseoData";
-import { AVERAGE_RATING, VERIFIED_REVIEW_COUNT, reviewsFor } from "@/lib/testimonialsData";
-import { getDisplayedGoogleReviews } from "@/lib/google-reviews";
 import { TELEHEALTH_STATES, type TelehealthState } from "@/data/telehealth-states";
 import type { HoHubPage, HoStatePage } from "@/content/states/types";
 import { HO_CONTENT_UPDATED } from "@/content/states/updated";
@@ -14,43 +12,10 @@ export const CLINIC_GEO = {
   chalfont: { lat: 40.2887, lng: -75.2096 },
 } as const;
 
-async function reviewNodes(key: "merchantville" | "chalfont") {
-  const { reviews: liveReviews } = await getDisplayedGoogleReviews();
-  const googleNodes = liveReviews
-    .filter((r) => r.location === key)
-    .map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.name },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: 5,
-        bestRating: 5,
-      },
-      reviewBody: r.quote,
-      publisher: { "@type": "Organization", name: "Google" },
-    }));
-
-  const curatedNodes = reviewsFor(key).map((r) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: r.author },
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: r.stars ?? 5,
-      bestRating: 5,
-    },
-    reviewBody: r.text,
-    publisher: r.source ? { "@type": "Organization", name: r.source } : undefined,
-  }));
-
-  return [...googleNodes, ...curatedNodes];
-}
-
 async function clinicNode(key: "merchantville" | "chalfont") {
   const c = CLINICS[key];
   const geo = CLINIC_GEO[key];
   const isNj = key === "merchantville";
-  const { meta } = await getDisplayedGoogleReviews();
-  const locationMeta = meta.byLocation[key];
   return {
     "@type": ["MedicalClinic", "LocalBusiness"],
     "@id": `${SITE_URL}/locations#${key}`,
@@ -97,13 +62,6 @@ async function clinicNode(key: "merchantville" | "chalfont") {
     hasMap: isNj
       ? "https://maps.app.goo.gl/eZph1e6LanqehCXF8"
       : "https://maps.app.goo.gl/XZTDgRGTwdgtHUgS6",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: locationMeta.rating,
-      bestRating: 5,
-      reviewCount: locationMeta.reviewCount,
-    },
-    review: await reviewNodes(key),
   };
 }
 
@@ -188,12 +146,6 @@ export async function organizationGraph() {
           "@type": "State",
           name: s.name,
         })),
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: AVERAGE_RATING,
-          bestRating: 5,
-          reviewCount: VERIFIED_REVIEW_COUNT,
-        },
       },
       {
         "@type": "WebSite",
