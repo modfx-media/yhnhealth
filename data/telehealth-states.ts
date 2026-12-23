@@ -34,6 +34,17 @@ export type TelehealthState = {
   /** One scheduling fact that is true for this state and not copy-pasted. */
   scheduling: string;
   faq: { q: string; a: string }[];
+  /**
+   * Optional state-specific text for the five patient-question H2 sections.
+   * When absent, the shared template text renders unchanged.
+   */
+  sections?: {
+    available: string;
+    licensing: string;
+    carePlan: string;
+    inPerson: string;
+    insurance: string;
+  };
 };
 
 export const TELEHEALTH_STATES: TelehealthState[] = [
@@ -86,6 +97,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "No. The Merchantville clinic operates Monday through Friday from 7:30 AM to 8:00 PM Eastern Time. In-person exams and adjustments are scheduled within those weekday hours.",
       },
     ],
+      sections: {
+      available: "Care is accessible to residents across North, Central, and South Jersey via telehealth. The local Merchantville clinic serves as a physical hub for those wanting in-person services without requiring travel out of state. This dual option allows flexible access regardless of where you live within the state.",
+      licensing: "Telehealth licensing rules vary by state and by provider type, and they change over time. Our team confirms licensing and scope of practice before your first visit. If you have a licensing question specific to New Jersey, ask during the free consult.",
+      carePlan: "Treatment plans are personalized based on your unique history, symptoms, and health goals rather than generic protocols. Diagnostic testing is selected case-by-case to address specific root causes. The initial consult helps determine if you need Personalized Clinical Care or a structured Health Optimization Program with Dr. Lillee Chianese.",
+      inPerson: "Physical examinations and chiropractic adjustments are strictly limited to our two clinic locations: Merchantville, NJ and Chalfont, PA. Video visits do not include hands-on adjustments. If you require spinal manipulation or physical exams, you must schedule a separate in-person appointment at the Merchantville office.",
+      insurance: "Insurance coverage varies by provider and plan type. The initial free consult is the appropriate time to discuss insurance specifics and payment options with Dr. Chris Chianese. We do not make claims about specific insurance benefits; we clarify how billing and insurance interact during your first visit.",
+    },
   },
   {
     slug: "pennsylvania",
@@ -135,6 +153,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "No, the Chalfont clinic is open Monday through Friday from 7:30 a.m. to 8:00 p.m. Eastern time. If you need an in-person exam or adjustment, you must schedule it within these weekday hours.",
       },
     ],
+      sections: {
+      available: "Dr. Chris Chianese provides functional medicine consultations via secure video to anyone in Pennsylvania. The physical office is located in Chalfont, PA, serving as a hub for those in Bucks County who prefer in-person exams or adjustments. Residents from western or central Pennsylvania are not required to travel to the clinic; their care plan is developed entirely through remote consultation.",
+      licensing: "Telehealth licensing rules vary by state and by provider type. Our team confirms licensing and scope of practice before your first visit. Call or ask during your free consult if you have questions specific to Pennsylvania.",
+      carePlan: "Your personalized care plan is built around your medical history, current symptoms, and health goals. Diagnostic testing is tailored to your specific case rather than a standard panel. The approach focuses on root-cause resolution, using the functional medicine framework to address underlying drivers of health issues rather than treating symptoms in isolation.",
+      inPerson: "Physical exams and chiropractic adjustments are strictly limited to the two clinic locations: Merchantville, NJ and Chalfont, PA. For Pennsylvania patients, this means Chalfont is the Pennsylvania clinic for hands-on care. Video visits handle the functional medicine assessment, while physical interventions require an in-person appointment at the Chalfont office.",
+      insurance: "Insurance coverage depends on your specific plan and provider. The free 30-minute consult is the appropriate time to discuss insurance-related questions with Dr. Chris Chianese. He can guide you on how to coordinate care with your existing insurance structure, but he does not manage or guarantee coverage.",
+    },
   },
   {
     slug: "florida",
@@ -183,6 +208,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "There is no in-person component for Florida patients at a local YHN office, as none exists. All functional medicine care is delivered via secure video. The only physical clinics are in New Jersey and Pennsylvania. Therefore, any hands-on services require travel to those states, while all consultations and follow-ups remain remote.",
       },
     ],
+      sections: {
+      available: "Functional medicine telehealth is available to Florida residents statewide. Because there is no local YHN office, care is delivered entirely by video. This means access does not depend on proximity to a clinic, but rather on the ability to connect securely online for consultations and follow-up discussions with Dr. Chris.",
+      licensing: "Licensing rules vary by state and are confirmed before the first visit. Your Health Now team ensures that any care provided complies with local regulations. We do not claim licensure in Florida; instead, we work within the legal framework applicable to telehealth services in this state.",
+      carePlan: "The care plan is built around your history, symptoms, and goals. Diagnostics depend on the case. Dr. Chris Chianese reviews these details during video visits to determine if a personalized care plan makes sense for your situation. This process is tailored to individual needs rather than following a fixed protocol.",
+      inPerson: "Physical exams and chiropractic adjustments are only available at our two clinics in Merchantville, NJ and Chalfont, PA. Florida patients do not receive these services locally. Any hands-on care requires traveling to one of these specific locations, as they are the only sites where such treatments are provided.",
+      insurance: "Insurance coverage depends on your plan. The free 30-minute consult is where you can ask about insurance-related questions. Your Health Now does not make claims about insurance coverage in Florida. Instead, we use the initial video consultation to explore how your care needs align with available benefits or alternatives.",
+    },
   },
   {
     slug: "delaware",
@@ -231,6 +263,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "Yes, potentially. With 30.8% of Delaware adults reporting arthritis (CDC's 2024 BRFSS), navigating to a physical clinic can be difficult. Telehealth removes the travel barrier for the initial assessment and planning phases. You can receive care guidance from home, reserving physical adjustments for when they are strictly necessary at the clinics.",
       },
     ],
+      sections: {
+      available: "Functional medicine telehealth is available to adults living in New Castle, Kent, and Sussex Counties. Whether you reside near Wilmington or along the coastal communities of Sussex County, access to Dr. Chris Chianese’s secure video platform remains equal. The service covers all three counties without geographic restrictions for the virtual consults.",
+      licensing: "Licensing regulations vary by state and profession. Before initiating any consultation, the YHN team confirms that professional licensing requirements are met for the patient’s location and the provider’s scope of practice. No claims are made regarding licensure in Delaware; instead, verification ensures compliance with applicable standards before care begins.",
+      carePlan: "Care plans are constructed from your personal history, current symptoms, and health goals. Diagnostics and recommendations depend entirely on your individual case rather than a standard protocol. For older adults or those managing complex conditions like diabetes or arthritis, the approach adjusts to your unique physiology and lifestyle factors identified during the consult.",
+      inPerson: "Physical examinations and chiropractic adjustments are exclusively performed at YHN’s two clinics: Merchantville, NJ (Camden County) and Chalfont, PA (Bucks County). Delaware patients do not need to travel for the functional medicine assessment. If hands-on care is desired later, Merchantville is generally nearer for most Delaware residents than Chalfont.",
+      insurance: "Insurance coverage depends on your specific health plan and provider policies. The free 30-minute consult serves as the entry point where you can discuss insurance-related questions with Dr. Chris Chianese. No assumptions are made about your coverage; the team addresses reimbursement and access issues based on your personal circumstances during the visit.",
+    },
   },
   {
     slug: "vermont",
@@ -279,6 +318,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "Diagnostics depend on your case. If testing is appropriate, Dr. Chris explains what is needed and how it would be arranged during the consult or a follow-up visit. You do not need to travel to a YHN clinic in New Jersey or Pennsylvania for the functional medicine visits themselves, which take place by video.",
       },
     ],
+      sections: {
+      available: "Every Vermont ZIP code—whether you are in Burlington, Barre, or a road town near the Canadian border—is within reach of Dr. Chris Chianese's video practice. Functional medicine visits are delivered entirely by secure video and work the same way no matter how remote your address. There is no YHN office inside Vermont, so distance from New Jersey or Pennsylvania does not limit what you receive through telehealth.",
+      licensing: "Licensing requirements for telehealth vary across states and change over time. Before your first visit, Dr. Chianese's team verifies the credentials needed to serve you in Vermont. This page does not claim a specific licensure status for Vermont.",
+      carePlan: "Your personalized care plan grows out of a detailed review of symptoms, medical history, lifestyle, and goals—not a one-size-fits-all protocol. Diagnostics are ordered only when they serve the case at hand. Every element is tailored to what Dr. Chris identifies as the root drivers of your health picture.",
+      inPerson: "Physical exams and chiropractic adjustments take place exclusively at YHN's two clinics: 5 W Chestnut Ave in Merchantville, NJ 08109, and 350 N Main St #201 in Chalfont, PA 18914. Both are open Monday through Friday, 7:30 a.m. to 8:00 p.m. Eastern. If you live in Vermont and ever want an in-person component added to your care, that trip would need to be planned separately from your video visits.",
+      insurance: "Insurance coverage for functional medicine telehealth depends on your individual plan, and policies vary widely. The free 30-minute consult is the right place to raise coverage questions—Dr. Chris's team can help you understand what to expect before any paid services begin. No specific insurance claim or guarantee is made on this page.",
+    },
   },
   {
     slug: "arizona",
@@ -327,6 +373,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "Not really. Book through Jane App and note which time zone you are in at the time of your appointment. YHN operates Monday through Friday, 7:30 a.m. to 8:00 p.m. Eastern, so there is a wide window to find a slot that works whether you are on Mountain Standard Time, Mountain Daylight Time, or another zone entirely.",
       },
     ],
+      sections: {
+      available: "Arizona residents can book functional medicine telehealth appointments with Dr. Chris Chianese wherever they are—Phoenix, Tucson, Flagstaff, the Navajo Nation, or a rural community without easy access to specialists. Every appointment is conducted by secure video from YHN's two physical clinics in Merchantville, New Jersey and Chalfont, Pennsylvania.",
+      licensing: "Telehealth licensing requirements differ across states and can change over time. Before your first appointment, the YHN team confirms licensing and scope of practice for Arizona. We do not assume licensure; the check happens before your first visit.",
+      carePlan: "Your personalized care plan takes shape during the free consult: Dr. Chris reviews what you have been experiencing, your medical background, and what you want to accomplish. From there, diagnostics and recommendations depend on your specific situation—there is no one-size-fits-all protocol applied to every Arizona patient.",
+      inPerson: "Physical exams and chiropractic adjustments are available only at YHN's offices in Merchantville, NJ (5 W Chestnut Ave, 08109) and Chalfont, PA (350 N Main St #201, 18914). Arizona does not have a YHN location. If hands-on care is ever part of your plan, travel to one of those two clinics would be necessary.",
+      insurance: "Whether insurance covers functional medicine telehealth depends on your individual plan. The free thirty-minute consult is the right place to raise coverage questions—Dr. Chris and the team can help you understand what to expect before you commit to ongoing care.",
+    },
   },
   {
     slug: "idaho",
@@ -375,6 +428,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "CDC's 2024 BRFSS data shows 14% of Idaho adults experience frequent poor physical health days—above the 13% national median. Functional medicine takes the approach that persistent symptoms deserve root-cause investigation rather than symptom management alone. Whether Dr. Chris's plan fits your situation is exactly what the free consult determines—not a guess, but a direct conversation about your case.",
       },
     ],
+      sections: {
+      available: "Every Idaho resident can book a telehealth visit with Dr. Chris Chianese regardless of which county they live in. Whether you are in Kootenai County, Ada County, or somewhere along the middle stretches of Highway 95, the video platform works the same way. There is no YHN building in Boise or Sandpoint to walk into—access is entirely through secure video.",
+      licensing: "Telehealth licensing rules shift from state to state, and Dr. Chianese's team verifies current licensure requirements for Idaho before any first appointment is confirmed. Nothing is assumed. If there is a gap in coverage for your situation, the team will let you know during scheduling rather than after you have set aside time for a visit.",
+      carePlan: "Dr. Chris builds each plan from scratch: what symptoms brought you here, what your history shows, and what you actually want to feel or achieve. Lab work or other diagnostics may follow when the case calls for it. There is no template copied forward from another patient—every recommendation reflects your specific picture.",
+      inPerson: "Physical exams and chiropractic adjustments happen only at YHN's two offices: 5 W Chestnut Ave in Merchantville, NJ, and 350 N Main St #201 in Chalfont, PA. Both operate Monday through Friday, 7:30 a.m. to 8:00 p.m. Eastern. If your care plan eventually includes an in-person component, travel to one of those clinics is required.",
+      insurance: "Whether insurance applies to your telehealth sessions depends on your specific plan and benefits. The free 30-minute consult is the right moment to ask about coverage, because Dr. Chris's team can help you understand what your policy does and does not cover before any paid visit is scheduled.",
+    },
   },
   {
     slug: "washington",
@@ -423,6 +483,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "Yes. Video visits with Dr. Chris are open to Washington State residents across the entire state — western Washington near the Pacific, central regions near the Cascades, and eastern cities like Spokane. Because all of Washington shares Pacific Time, scheduling is uniform regardless of where you live.",
       },
     ],
+      sections: {
+      available: "Washington State residents can book functional medicine video visits with Dr. Chris Chianese across the entire state — Seattle, Spokane, Tacoma, the Olympic Peninsula, or anywhere in between. The program covers nine locations nationwide: New Jersey, Pennsylvania, Florida, Delaware, Vermont, Arizona, Idaho, Washington State, and Washington, D.C.",
+      licensing: "Telehealth licensing requirements differ from one state to another. Before your first appointment is confirmed, Dr. Chris and the YHN team verify that every regulatory requirement for Washington State is met. No assumption is made about licensure status until that check is complete — you will know before the visit, not after.",
+      carePlan: "Your personalized plan takes shape from a careful review of your health background, present symptoms, and what you want to achieve. Any diagnostic testing ordered depends entirely on your individual situation — there is no standard lab panel applied to every patient. The free 30-minute consult is where that conversation begins.",
+      inPerson: "Physical examinations and chiropractic adjustments take place only at the two YHN clinics: 5 W Chestnut Ave, Merchantville, NJ 08109 and 350 N Main St #201, Chalfont, PA 18914. Both operate Monday through Friday, 7:30 a.m. to 8:00 p.m. Eastern. If you are in Washington State and need hands-on care, travel to one of these locations is required.",
+      insurance: "Insurance coverage for telehealth functional medicine depends on your specific plan. There is no blanket answer that applies to every Washington State policy. Bring insurance questions to the free 30-minute consult so the team can help you understand what your plan covers before committing to ongoing care.",
+    },
   },
   {
     slug: "washington-dc",
@@ -471,6 +538,13 @@ export const TELEHEALTH_STATES: TelehealthState[] = [
         a: "They are entirely different jurisdictions—on opposite sides of the country and three time zones apart. D.C. is a federal district on Eastern time; Washington State is in the Pacific time zone. Each has its own telehealth availability page and separate health data.",
       },
     ],
+      sections: {
+      available: "District of Columbia residents can access functional medicine telehealth visits with Dr. Chris from anywhere within the district boundaries. Because D.C. shares Eastern time with both YHN clinics, scheduling requires no time-zone conversion. The service covers all eight wards—no neighborhood or zip code inside the District is excluded from telehealth eligibility.",
+      licensing: "Medical and chiropractic licensing requirements differ across jurisdictions, and Dr. Chris's team verifies coverage for each patient's location before the first appointment. Your Health Now does not assert licensure in any specific state or district on this page. If you have questions about whether telehealth is appropriate for your situation, the free 30-minute consult is the right place to raise them.",
+      carePlan: "Every functional medicine plan at YHN starts with a detailed review of your health background, present symptoms, and personal goals. From there, Dr. Chris determines which labs or diagnostic tools are relevant to your case—nothing is ordered by default. The resulting plan is specific to you, not a template applied uniformly across patients.",
+      inPerson: "Physical exams and chiropractic adjustments cannot be performed via video. They require one of two YHN locations: Merchantville, NJ (5 W Chestnut Ave) or Chalfont, PA (350 N Main St #201). Both clinics operate Monday through Friday, 7:30 a.m. to 8:00 p.m. Eastern. For D.C. patients who want in-person services, the trip is optional and separate from the telehealth care plan.",
+      insurance: "Whether your insurance covers functional medicine visits depends on your individual plan's benefits. The free 30-minute consultation is the best opportunity to ask about coverage specifics before committing to ongoing care. YHN does not guarantee or predict reimbursement outcomes for any patient.",
+    },
   },
 ];
 
