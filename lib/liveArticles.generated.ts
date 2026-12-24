@@ -4,7 +4,6 @@ export const LIVE_ARTICLES = [
     slug: "athletic-chiropractor-speeds-up-sports-recovery",
     title: "How an Athletic Chiropractor in Moorestown, NJ Speeds Up Sports Recovery",
     seoTitle: "Speed Up Sports Recovery With Expert Chiropractic Care",
-    documentTitle: "Speed Up Sports Recovery With Expert Chiropractic Care",
     excerpt: "Learn how an athletic chiropractor in Moorestown, NJ helps reduce pain, improve mobility, and support faster sports recovery and performance",
     category: "Health & Wellness",
     date: "October 27, 2026",
@@ -12,6 +11,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/athletic-chiropractor-speeds-up-sports-recovery.jpg",
     imageAlt: "Athletic Chiropractor ",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Speed Up Sports Recovery With Expert Chiropractic Care",
     related: [],
     body: [
       {
@@ -48,7 +48,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• How you squat, lunge, and balance\n• How your spine, hips, and ankles move together\n• Whether one side of your body is working harder than the other\n• How your posture changes when you are tired"
+        "text": "• How you squat, lunge, and balance • How your spine, hips, and ankles move together • Whether one side of your body is working harder than the other • How your posture changes when you are tired"
       },
       {
         "type": "p",
@@ -56,7 +56,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Hamstring pulls that keep coming back\n• Ankle sprains that never feel fully stable\n• Shoulder pain from throwing or stick work"
+        "text": "• Hamstring pulls that keep coming back • Ankle sprains that never feel fully stable • Shoulder pain from throwing or stick work"
       },
       {
         "type": "p",
@@ -76,7 +76,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Gentle joint adjustments to improve motion and alignment\n• Soft tissue work and myofascial release to ease tight muscles and fascia\n• Mobility and stability drills that support better movement patterns\n• Taping or bracing suggestions to support healing during play"
+        "text": "• Gentle joint adjustments to improve motion and alignment • Soft tissue work and myofascial release to ease tight muscles and fascia • Mobility and stability drills that support better movement patterns • Taping or bracing suggestions to support healing during play"
       },
       {
         "type": "p",
@@ -84,7 +84,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Easier warm-ups and less “first few steps” pain\n• Smoother changes of direction and cutting\n• More confidence planting, jumping, and landing"
+        "text": "• Easier warm-ups and less “first few steps” pain • Smoother changes of direction and cutting • More confidence planting, jumping, and landing"
       },
       {
         "type": "p",
@@ -92,7 +92,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Soccer players may need ankle, hip, and low-back work for cutting and kicking\n• Football players often need extra neck, shoulder, and mid-back support for contact and blocking\n• Field hockey players tend to benefit from hip, knee, and mid-back care due to the crouched posture\n• Cross-country runners may need focused foot, ankle, hip, and core work for repetitive impact"
+        "text": "• Soccer players may need ankle, hip, and low-back work for cutting and kicking • Football players often need extra neck, shoulder, and mid-back support for contact and blocking • Field hockey players tend to benefit from hip, knee, and mid-back care due to the crouched posture • Cross-country runners may need focused foot, ankle, hip, and core work for repetitive impact"
       },
       {
         "type": "p",
@@ -112,7 +112,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Nutrition, are you eating enough to support training and healing?\n• Sleep, is your schedule and routine giving your body time to repair?\n• Stress, is school, work, or life stress making it harder to recover?"
+        "text": "• Nutrition, are you eating enough to support training and healing? • Sleep, is your schedule and routine giving your body time to repair? • Stress, is school, work, or life stress making it harder to recover?"
       },
       {
         "type": "p",
@@ -120,7 +120,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Ongoing inflammation or swelling that seems slow to calm down\n• Low energy that does not match their training level\n• Muscle soreness that lingers longer than it should"
+        "text": "• Ongoing inflammation or swelling that seems slow to calm down • Low energy that does not match their training level • Muscle soreness that lingers longer than it should"
       },
       {
         "type": "p",
@@ -140,7 +140,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Quick tune-up visits to keep joints moving well\n• Short mobility sessions to keep hips, shoulders, and ankles from tightening up\n• Recovery plans that fit around practice and game schedules"
+        "text": "• Quick tune-up visits to keep joints moving well • Short mobility sessions to keep hips, shoulders, and ankles from tightening up • Recovery plans that fit around practice and game schedules"
       },
       {
         "type": "p",
@@ -152,7 +152,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Reduce the risk of late-season strains and sprains\n• Keep nagging issues from turning into bigger problems\n• Support better performance when it matters most, like playoffs or tryouts"
+        "text": "• Reduce the risk of late-season strains and sprains • Keep nagging issues from turning into bigger problems • Support better performance when it matters most, like playoffs or tryouts"
       },
       {
         "type": "p",
@@ -184,7 +184,6 @@ export const LIVE_ARTICLES = [
     slug: "chronic-fatigue-vs-burnout-vs-depression",
     title: "Chronic Fatigue vs. Burnout vs. Depression: Root Causes and Tests",
     seoTitle: "Chronic Fatigue, Burnout, or Depression? Get Clarity",
-    documentTitle: "Chronic Fatigue, Burnout, or Depression? Get Clarity",
     excerpt: "Learn how a holistic doctor for chronic fatigue in Gladwyne differentiates fatigue, burnout, and depression, plus which tests may help uncover causes",
     category: "Health & Wellness",
     date: "October 6, 2026",
@@ -192,6 +191,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/chronic-fatigue-vs-burnout-vs-depression.jpg",
     imageAlt: "Chronic Fatigue vs. Burnout vs. Depression: Root Causes and Tests",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Chronic Fatigue, Burnout, or Depression? Get Clarity",
     related: [],
     body: [
       {
@@ -224,7 +224,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Emotional exhaustion, feeling you have nothing left to give\n• Cynicism or detachment from work or daily tasks\n• Feeling ineffective, like nothing you do makes a difference\n• Trouble winding down, even when you are off the clock"
+        "text": "• Emotional exhaustion, feeling you have nothing left to give • Cynicism or detachment from work or daily tasks • Feeling ineffective, like nothing you do makes a difference • Trouble winding down, even when you are off the clock"
       },
       {
         "type": "p",
@@ -232,7 +232,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Loss of interest in things that once brought joy\n• Changes in sleep, either too little or too much\n• Changes in appetite\n• Hopeless thoughts or feeling like the future is dark"
+        "text": "• Loss of interest in things that once brought joy • Changes in sleep, either too little or too much • Changes in appetite • Hopeless thoughts or feeling like the future is dark"
       },
       {
         "type": "p",
@@ -248,7 +248,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• When your symptoms started and how they have changed\n• Past infections, injuries, or major life events\n• Workload, caregiving roles, and stress history\n• Medications and supplements\n• Seasonal patterns in energy, sleep, and mood"
+        "text": "• When your symptoms started and how they have changed • Past infections, injuries, or major life events • Workload, caregiving roles, and stress history • Medications and supplements • Seasonal patterns in energy, sleep, and mood"
       },
       {
         "type": "p",
@@ -260,7 +260,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Crashes after very minor exertion can point more toward a chronic fatigue type picture\n• Symptoms that flare with work deadlines or caregiving strain lean more toward burnout\n• A steady loss of pleasure and a sense of hopelessness sitting on top of low energy can point toward depression"
+        "text": "• Crashes after very minor exertion can point more toward a chronic fatigue type picture • Symptoms that flare with work deadlines or caregiving strain lean more toward burnout • A steady loss of pleasure and a sense of hopelessness sitting on top of low energy can point toward depression"
       },
       {
         "type": "p",
@@ -276,7 +276,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Complete blood count, ferritin, and iron studies to look for anemia\n• B12 and folate for nerve and energy support\n• Vitamin D for immune and mood support\n• A thyroid panel that includes TSH, free T3, and free T4\n• A metabolic panel and basic blood sugar markers\n• Inflammatory markers like CRP and ESR"
+        "text": "• Complete blood count, ferritin, and iron studies to look for anemia • B12 and folate for nerve and energy support • Vitamin D for immune and mood support • A thyroid panel that includes TSH, free T3, and free T4 • A metabolic panel and basic blood sugar markers • Inflammatory markers like CRP and ESR"
       },
       {
         "type": "p",
@@ -288,7 +288,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Cortisol patterns from morning to evening\n• DHEA and sex hormones\n• Blood sugar and insulin patterns"
+        "text": "• Cortisol patterns from morning to evening • DHEA and sex hormones • Blood sugar and insulin patterns"
       },
       {
         "type": "p",
@@ -300,7 +300,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Stool testing to assess gut microbiome balance and digestion\n• Food sensitivity panels\n• Organic acids to give clues about mitochondrial function and nutrient status\n• Tests for chronic infections or mold exposure when history suggests a risk"
+        "text": "• Stool testing to assess gut microbiome balance and digestion • Food sensitivity panels • Organic acids to give clues about mitochondrial function and nutrient status • Tests for chronic infections or mold exposure when history suggests a risk"
       },
       {
         "type": "p",
@@ -316,7 +316,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Postural stress from long hours at a desk or on a device\n• Restricted rib and spinal motion that can limit breathing and oxygen delivery\n• Old injuries that cause compensation patterns and constant low-level tension"
+        "text": "• Postural stress from long hours at a desk or on a device • Restricted rib and spinal motion that can limit breathing and oxygen delivery • Old injuries that cause compensation patterns and constant low-level tension"
       },
       {
         "type": "p",
@@ -332,7 +332,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Workload and work style\n• Caregiving duties\n• Screen time and digital overload\n• Eating patterns and blood sugar swings\n• Caffeine and alcohol use\n• Seasonal mood shifts as days get shorter\n• Possible toxin or mold exposure at home or work"
+        "text": "• Workload and work style • Caregiving duties • Screen time and digital overload • Eating patterns and blood sugar swings • Caffeine and alcohol use • Seasonal mood shifts as days get shorter • Possible toxin or mold exposure at home or work"
       },
       {
         "type": "p",
@@ -364,7 +364,6 @@ export const LIVE_ARTICLES = [
     slug: "common-mistakes-when-choosing-hormone-doctor",
     title: "Common Mistakes When Choosing a Hormone Doctor in Alpine, NJ",
     seoTitle: "How To Select a Hormone Doctor in Alpine, NJ",
-    documentTitle: "How To Select a Hormone Doctor in Alpine, NJ",
     excerpt: "Avoid costly mistakes choosing a hormone doctor in Alpine, NJ. Discover key questions to ask, what to look for, and red flags to avoid.",
     category: "Health & Wellness",
     date: "November 17, 2026",
@@ -372,6 +371,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/common-mistakes-when-choosing-hormone-doctor.jpg",
     imageAlt: "Hormone Doctor",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "How To Select a Hormone Doctor in Alpine, NJ",
     related: [],
     body: [
       {
@@ -404,7 +404,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Thyroid function\n• Gut health and digestion\n• Chronic stress levels\n• Inflammation and immune health\n• Sleep quality and daily movement"
+        "text": "• Thyroid function • Gut health and digestion • Chronic stress levels • Inflammation and immune health • Sleep quality and daily movement"
       },
       {
         "type": "p",
@@ -416,7 +416,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Takes a detailed health history, not just a quick checklist\n• Orders broader lab panels, not only one hormone or two\n• Asks about your daily life in Alpine, like commute, activity, and sleep set-up\n• Talks through food choices, digestion, past injuries, and stress patterns\n• Sets clear goals with you and explains how progress will be tracked"
+        "text": "• Takes a detailed health history, not just a quick checklist • Orders broader lab panels, not only one hormone or two • Asks about your daily life in Alpine, like commute, activity, and sleep set-up • Talks through food choices, digestion, past injuries, and stress patterns • Sets clear goals with you and explains how progress will be tracked"
       },
       {
         "type": "p",
@@ -436,7 +436,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Keep appointments during bad weather or icy roads\n• Stay on track when work runs late or kids’ activities shift\n• Continue care while visiting family or traveling within the state\n• Reduce sitting in traffic when you are already worn out"
+        "text": "• Keep appointments during bad weather or icy roads • Stay on track when work runs late or kids’ activities shift • Continue care while visiting family or traveling within the state • Reduce sitting in traffic when you are already worn out"
       },
       {
         "type": "p",
@@ -460,7 +460,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Raise stress chemistry in the body\n• Make it hard to fall or stay asleep\n• Limit your desire or ability to exercise\n• Increase inflammation in muscles and joints"
+        "text": "• Raise stress chemistry in the body • Make it hard to fall or stay asleep • Limit your desire or ability to exercise • Increase inflammation in muscles and joints"
       },
       {
         "type": "p",
@@ -472,7 +472,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Addressing joint and soft-tissue issues to reduce pain and tension\n• Supporting better movement patterns to lower daily stress\n• Pairing hormone support with simple posture and mobility strategies\n• Linking lab findings with how your body actually feels when you move"
+        "text": "• Addressing joint and soft-tissue issues to reduce pain and tension • Supporting better movement patterns to lower daily stress • Pairing hormone support with simple posture and mobility strategies • Linking lab findings with how your body actually feels when you move"
       },
       {
         "type": "p",
@@ -492,7 +492,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Very little testing before starting hormone treatment\n• No clear explanation of which labs are being ordered and why\n• A fixed dose with no plan for regular check-ins or adjustments\n• No schedule for follow-up testing after changes are made\n• A lack of interest in how you are sleeping, moving, and coping day to day"
+        "text": "• Very little testing before starting hormone treatment • No clear explanation of which labs are being ordered and why • A fixed dose with no plan for regular check-ins or adjustments • No schedule for follow-up testing after changes are made • A lack of interest in how you are sleeping, moving, and coping day to day"
       },
       {
         "type": "p",
@@ -500,7 +500,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Which specific labs do you run before treatment, and what are you looking for?\n• How often will labs be repeated once I start?\n• How will we watch for side effects or new symptoms?\n• What happens if my stress, sleep, or weight changes during the winter?\n• How do you communicate with my other providers if they are involved in my care?"
+        "text": "• Which specific labs do you run before treatment, and what are you looking for? • How often will labs be repeated once I start? • How will we watch for side effects or new symptoms? • What happens if my stress, sleep, or weight changes during the winter? • How do you communicate with my other providers if they are involved in my care?"
       },
       {
         "type": "p",
@@ -532,7 +532,6 @@ export const LIVE_ARTICLES = [
     slug: "family-chiropractic-supports-active-kids",
     title: "When Family Chiropractic in Somerset Hills, NJ Supports Active Kids",
     seoTitle: "Active Kids Thrive With Family Chiropractic Care In NJ",
-    documentTitle: "Active Kids Thrive With Family Chiropractic Care In NJ",
     excerpt: "Discover how family chiropractic in Somerset Hills, NJ supports active kids with hands on care, personalized protocols, and root cause relief",
     category: "Health & Wellness",
     date: "November 3, 2026",
@@ -540,6 +539,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/family-chiropractic-supports-active-kids.jpg",
     imageAlt: "Family Chiropractic",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Active Kids Thrive With Family Chiropractic Care In NJ",
     related: [],
     body: [
       {
@@ -568,7 +568,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Posture during school and screen time\n• Balance during sports, dance, or gym class\n• Coordination when they run, jump, and change direction"
+        "text": "• Posture during school and screen time • Balance during sports, dance, or gym class • Coordination when they run, jump, and change direction"
       },
       {
         "type": "p",
@@ -576,7 +576,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Fatigue halfway through practice\n• Frequent “tweaks,” stumbles, or rolled ankles\n• Complaints of tight backs, sore necks, or aching legs\n• Less enthusiasm for sports or favorite activities"
+        "text": "• Fatigue halfway through practice • Frequent “tweaks,” stumbles, or rolled ankles • Complaints of tight backs, sore necks, or aching legs • Less enthusiasm for sports or favorite activities"
       },
       {
         "type": "p",
@@ -596,7 +596,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Posture checks while standing and sitting\n• Simple movement screens like squats, bending, or walking\n• Gentle checks of the spine, hips, and other joints by hand"
+        "text": "• Posture checks while standing and sitting • Simple movement screens like squats, bending, or walking • Gentle checks of the spine, hips, and other joints by hand"
       },
       {
         "type": "p",
@@ -608,7 +608,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Improve joint mobility so movement feels smoother\n• Support better alignment from feet to spine\n• Reduce extra strain on growing muscles and ligaments\n• Lower the chance of common sports-related strains and sprains"
+        "text": "• Improve joint mobility so movement feels smoother • Support better alignment from feet to spine • Reduce extra strain on growing muscles and ligaments • Lower the chance of common sports-related strains and sprains"
       },
       {
         "type": "p",
@@ -628,7 +628,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Possible nutrient gaps tied to common food choices\n• Signs of ongoing inflammation that make small aches feel bigger\n• Sleep patterns that leave kids tired, unfocused, or more injury-prone"
+        "text": "• Possible nutrient gaps tied to common food choices • Signs of ongoing inflammation that make small aches feel bigger • Sleep patterns that leave kids tired, unfocused, or more injury-prone"
       },
       {
         "type": "p",
@@ -636,7 +636,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Simple, kid-friendly anti-inflammatory food choices\n• Hydration habits around school, games, and practices\n• Consistent bedtime routines that help the body repair overnight"
+        "text": "• Simple, kid-friendly anti-inflammatory food choices • Hydration habits around school, games, and practices • Consistent bedtime routines that help the body repair overnight"
       },
       {
         "type": "p",
@@ -656,7 +656,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Infants and toddlers receive extremely light touch, often no more pressure than you would use to check a ripe tomato.\n• School-age kids get gentle, low-force adjustments that match their small frames.\n• Teens may have slightly stronger techniques, closer to adults, but still tailored to their specific body and comfort."
+        "text": "• Infants and toddlers receive extremely light touch, often no more pressure than you would use to check a ripe tomato. • School-age kids get gentle, low-force adjustments that match their small frames. • Teens may have slightly stronger techniques, closer to adults, but still tailored to their specific body and comfort."
       },
       {
         "type": "p",
@@ -668,7 +668,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• What we are checking and why\n• How often visits might make sense\n• How care fits in alongside pediatric visits and sports medicine guidance"
+        "text": "• What we are checking and why • How often visits might make sense • How care fits in alongside pediatric visits and sports medicine guidance"
       },
       {
         "type": "p",
@@ -684,7 +684,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Recurring pains in the same joint or muscle\n• Frequent falls, stumbles, or rolled ankles during play\n• Difficulty sitting comfortably in class or during homework\n• Reluctance to join practices or favorite activities they once enjoyed"
+        "text": "• Recurring pains in the same joint or muscle • Frequent falls, stumbles, or rolled ankles during play • Difficulty sitting comfortably in class or during homework • Reluctance to join practices or favorite activities they once enjoyed"
       },
       {
         "type": "p",
@@ -708,7 +708,6 @@ export const LIVE_ARTICLES = [
     slug: "functional-medicine-for-busy-professionals",
     title: "Breaking Down Functional Medicine in Short Hills, NJ for Busy Professionals",
     seoTitle: "Functional Medicine Care in Short Hills for Professionals",
-    documentTitle: "Functional Medicine Care in Short Hills for Professionals",
     excerpt: "Discover how a functional medicine doctor in Short Hills, NJ helps busy professionals with root-cause care, advanced testing, and telehealth options",
     category: "Health & Wellness",
     date: "October 10, 2026",
@@ -716,6 +715,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/functional-medicine-for-busy-professionals.jpg",
     imageAlt: "functional medicine",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Functional Medicine Care in Short Hills for Professionals",
     related: [],
     body: [
       {
@@ -877,9 +877,133 @@ export const LIVE_ARTICLES = [
     ],
   },
   {
+    slug: "health-optimization-program-for-professionals",
+    title: "Building a Health Optimization Program for North Carolina Professionals",
+    seoTitle: "Health Optimization Strategies for Busy Professionals",
+    excerpt: "Explore how a health optimization program in North Carolina can help busy professionals build personalized routines for energy, resilience, and well-being",
+    category: "Health & Wellness",
+    date: "December 20, 2026",
+    readTime: 4,
+    image: "/images/articles/health-optimization-program-for-professionals.jpg",
+    imageAlt: "Health Optimization Program",
+    author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Health Optimization Strategies for Busy Professionals",
+    related: [],
+    body: [
+      {
+        "type": "h2",
+        "text": "Build a Personalized Path to Higher Daily Performance"
+      },
+      {
+        "type": "p",
+        "text": "A health optimization program in New Jersey can give busy professionals a clearer way to care for their health before fatigue, pain, poor sleep, or brain fog begin running the day. When work travel, long meetings, family duties, and packed calendars compete for attention, your own well-being can easily move to the bottom of the list."
+      },
+      {
+        "type": "p",
+        "text": "We see health optimization as a proactive, personal strategy, not a short-term reset. Our doctor-led approach brings together chiropractic care, functional medicine principles, root-cause investigation, and individualized wellness protocols to help you understand what may be affecting your energy, focus, resilience, recovery, and long-term health."
+      },
+      {
+        "type": "h2",
+        "text": "A Health Optimization Program in New Jersey Starts with a Baseline"
+      },
+      {
+        "type": "p",
+        "text": "Generic wellness advice can sound simple, but it often misses the point. A supplement list or strict routine may not fit your health history, daily demands, current symptoms, or personal goals. Before we can help shape a useful plan, we need to understand the patterns that make up your full picture."
+      },
+      {
+        "type": "p",
+        "text": "Our process begins with a thoughtful review of the factors that may influence how you feel and perform. Depending on your needs and the services available to you, that may include looking at:"
+      },
+      {
+        "type": "p",
+        "text": "• Your health history and current concerns • Sleep quality, stress load, and recovery patterns • Movement habits, posture, and recurring discomfort • Nutrition routines, hydration, and meal consistency • Metabolic concerns and relevant lab findings"
+      },
+      {
+        "type": "p",
+        "text": "Fatigue is not always just about a busy week, and poor recovery is not always simply a sign that you need more motivation. Digestive discomfort, recurring pain, disrupted sleep, chronic stress, and difficulty concentrating can each have their own contributing factors. By looking for meaningful connections instead of treating every concern as separate, we can help create a more focused care plan."
+      },
+      {
+        "type": "p",
+        "text": "This type of baseline also helps avoid unnecessary overwhelm. Rather than asking you to change everything at once, we can identify the areas that deserve the most attention first."
+      },
+      {
+        "type": "h2",
+        "text": "Turn Health Data Into a Practical Workday Plan"
+      },
+      {
+        "type": "p",
+        "text": "Information only becomes useful when it works in real life. A professional with back-to-back calls, a long commute, frequent travel, or unpredictable family obligations needs a plan that can bend without breaking. We help turn personal findings into realistic routines that support your goals without requiring a perfect schedule."
+      },
+      {
+        "type": "p",
+        "text": "For some people, the first priority may be building more consistent meals to avoid the midafternoon crash. For others, it may be improving sleep support, creating movement breaks during desk work, or finding a more reliable recovery routine after exercise. The best starting point depends on what your body is telling us and what you need from your day."
+      },
+      {
+        "type": "p",
+        "text": "A practical plan may focus on a few high-impact actions, such as:"
+      },
+      {
+        "type": "p",
+        "text": "• Nutrition routines that fit your workday • Hydration habits that are easier to maintain • Movement and mobility breaks between long periods of sitting • Stress-management tools that fit into short windows of time • Recovery habits that support steadier sleep and energy"
+      },
+      {
+        "type": "p",
+        "text": "We tailor recommendations to the goals that matter to you. That may mean supporting executive focus during demanding work, maintaining energy through a full day, working toward healthy body composition, or relying less on quick fixes that leave you feeling more drained later."
+      },
+      {
+        "type": "h2",
+        "text": "Protect Energy, Focus, and Recovery Under Pressure"
+      },
+      {
+        "type": "p",
+        "text": "Pressure can become a normal part of professional life, but constant pressure still takes a toll. Long periods of sitting, inconsistent meals, short sleep, and nonstop mental demands can affect how you move, think, and recover. Over time, you may notice that your usual routines no longer leave you feeling refreshed or ready for the next day."
+      },
+      {
+        "type": "p",
+        "text": "Through chiropractic and functional medicine-informed care, we may address mobility, movement patterns, recovery habits, and nervous system regulation when appropriate for your individual needs. Chiropractic care can be one part of a broader plan when discomfort, restricted movement, or recurring flare-ups are affecting your daily routine. Functional medicine principles can also help guide a closer look at lifestyle patterns and other factors that may be worth discussing."
+      },
+      {
+        "type": "p",
+        "text": "Progress is not limited to a number on a scale. We encourage you to notice changes that have a real effect on your life, including:"
+      },
+      {
+        "type": "p",
+        "text": "• More stable energy after lunch • Clearer thinking during demanding tasks • More restful, consistent sleep • Fewer recurring discomfort flare-ups • Improved exercise recovery and mobility"
+      },
+      {
+        "type": "p",
+        "text": "These markers can show whether your plan is fitting your life and supporting the outcomes you care about most."
+      },
+      {
+        "type": "h2",
+        "text": "Use Ongoing Care to Keep Progress Personal"
+      },
+      {
+        "type": "p",
+        "text": "Health optimization is not a one-time project. Your workload can change, family needs can shift, travel can increase, and stress can show up in new ways. As your life changes, a plan that once worked well may need to be adjusted."
+      },
+      {
+        "type": "p",
+        "text": "Regular check-ins give us an opportunity to review symptoms, progress, relevant testing, and lifestyle changes. From there, we can refine nutrition, movement, recovery, and wellness strategies so they continue to make sense for your current goals. For professionals considering a health optimization program in New Jersey, it is important to confirm virtual-care eligibility, appointment options, and which services are available before beginning care."
+      },
+      {
+        "type": "p",
+        "text": "Sustainable performance usually comes from consistent, personalized choices, not extreme routines. A clear baseline, a manageable plan, and ongoing attention to how you feel can help you make health a steady part of your life, even when work and family demands stay high."
+      },
+      {
+        "type": "h2",
+        "text": "Build a Plan That Fits Your Life"
+      },
+      {
+        "type": "p",
+        "text": "At Your Health Now, we help professionals turn their health priorities into practical next steps. Learn how a health optimization program in North Carolina can support your energy, focus, and long-term well-being. When you are ready to discuss your goals, contact us to get started."
+      }
+    ],
+    seoDescription: "Explore how a health optimization program in North Carolina can help busy professionals build personalized routines for energy, resilience, and more.",
+  },
+  {
     slug: "health-optimization-program-worth-the-investment",
     title: "What to Expect From Health Optimization in Ohio",
-    documentTitle: "What to Expect From Health Optimization in Ohio",
     excerpt: "Explore how a health optimization program in Ohio can support personalized, doctor-led care focused on energy, wellness goals, and long-term health.",
     category: "Health & Wellness",
     date: "December 1, 2026",
@@ -887,6 +1011,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/health-optimization-program-worth-the-investment.jpg",
     imageAlt: "health optimization program",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "What to Expect From Health Optimization in Ohio",
     related: [],
     body: [
       {
@@ -1063,7 +1188,6 @@ export const LIVE_ARTICLES = [
     slug: "health-optimization-programs-doctor-led-approach",
     title: "Inside New Jersey Health Optimization Programs: a Doctor-Led Approach",
     seoTitle: "How Doctor-Led Health Optimization Works in New Jersey",
-    documentTitle: "How Doctor-Led Health Optimization Works in New Jersey",
     excerpt: "Learn how a doctor-led health optimization program in New Jersey can support personalized care for energy, mobility, chronic symptoms, and wellness goals.",
     category: "Health & Wellness",
     date: "December 15, 2026",
@@ -1071,6 +1195,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/health-optimization-programs-doctor-led-approach.jpg",
     imageAlt: "Health Optimization Program",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "How Doctor-Led Health Optimization Works in New Jersey",
     related: [],
     body: [
       {
@@ -1219,7 +1344,6 @@ export const LIVE_ARTICLES = [
     slug: "health-optimization-programs-turn-testing-into-action",
     title: "How Los Angeles Health Optimization Programs Turn Testing Into Action",
     seoTitle: "From Lab Results to Personalized Wellness Plans",
-    documentTitle: "From Lab Results to Personalized Wellness Plans",
     excerpt: "Learn how a health optimization program in Los Angeles uses advanced testing and personalized guidance to turn health data into practical next steps.",
     category: "Health & Wellness",
     date: "December 8, 2026",
@@ -1227,6 +1351,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/health-optimization-programs-turn-testing-into-action.jpg",
     imageAlt: "Health Optimization Program",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "From Lab Results to Personalized Wellness Plans",
     related: [],
     body: [
       {
@@ -1371,7 +1496,6 @@ export const LIVE_ARTICLES = [
     slug: "is-hormone-doctor-worth-the-investment",
     title: "Is a Hormone Doctor in Alpine, NJ Worth the Investment?",
     seoTitle: "Understanding the Value of Hormone Care in Alpine, NJ",
-    documentTitle: "Understanding the Value of Hormone Care in Alpine, NJ",
     excerpt: "Learn how personalized testing and root-cause care can help you decide whether a hormone doctor in Alpine, NJ aligns with your health goals today.",
     category: "Health & Wellness",
     date: "November 24, 2026",
@@ -1379,6 +1503,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/is-hormone-doctor-worth-the-investment.jpg",
     imageAlt: "hormone doctor",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Understanding the Value of Hormone Care in Alpine, NJ",
     related: [],
     body: [
       {
@@ -1515,15 +1640,14 @@ export const LIVE_ARTICLES = [
     slug: "pediatric-chiropractor-growth-milestones",
     title: "Choosing a Pediatric Chiropractor in Moorestown, NJ for Growth Milestones",
     seoTitle: "Pediatric Chiropractic Care for Kids in Moorestown NJ",
-    documentTitle: "Pediatric Chiropractic Care for Kids in Moorestown NJ",
     excerpt: "Healthy growth is not just about how tall a child gets; it is also about how they move, balance, sleep, and focus.",
-    seoDescription: "Learn what to look for in a pediatric chiropractor in Moorestown, NJ to support growth milestones with gentle, family-focused care and guidance.",
     category: "Health & Wellness",
     date: "October 20, 2026",
     readTime: 6,
     image: "/images/articles/pediatric-chiropractor-growth-milestones.jpg",
     imageAlt: "Pediatric Chiropractor",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Pediatric Chiropractic Care for Kids in Moorestown NJ",
     related: [],
     body: [
       {
@@ -1544,7 +1668,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Spinal alignment and motion\n• Reflexes and basic nerve function\n• Muscle balance and flexibility\n• How a child rolls, crawls, walks, and sits"
+        "text": "• Spinal alignment and motion • Reflexes and basic nerve function • Muscle balance and flexibility • How a child rolls, crawls, walks, and sits"
       },
       {
         "type": "p",
@@ -1552,7 +1676,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Favoring one side when rolling or reaching\n• Scooting instead of crawling on hands and knees\n• Toe walking or stiff movement\n• Slumping or leaning while sitting"
+        "text": "• Favoring one side when rolling or reaching • Scooting instead of crawling on hands and knees • Toe walking or stiff movement • Slumping or leaning while sitting"
       },
       {
         "type": "p",
@@ -1568,7 +1692,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Head control while on the tummy or being held\n• Rolling from back to tummy and tummy to back\n• Sitting without support\n• Crawling on hands and knees\n• Pulling up to stand, cruising along furniture, and first steps"
+        "text": "• Head control while on the tummy or being held • Rolling from back to tummy and tummy to back • Sitting without support • Crawling on hands and knees • Pulling up to stand, cruising along furniture, and first steps"
       },
       {
         "type": "p",
@@ -1580,7 +1704,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Coordinated running, hopping, and jumping\n• Climbing playground equipment with confidence\n• Fine motor skills like coloring and early handwriting comfort\n• Posture with backpack use and at a school desk\n• Head position and shoulder rounding during screen time"
+        "text": "• Coordinated running, hopping, and jumping • Climbing playground equipment with confidence • Fine motor skills like coloring and early handwriting comfort • Posture with backpack use and at a school desk • Head position and shoulder rounding during screen time"
       },
       {
         "type": "p",
@@ -1596,7 +1720,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Specific training or continuing education focused on pediatrics\n• Experience working with infants, toddlers, and school-age children\n• Gentle, child-friendly techniques and tools\n• A clear, simple way of explaining what they are doing and why"
+        "text": "• Specific training or continuing education focused on pediatrics • Experience working with infants, toddlers, and school-age children • Gentle, child-friendly techniques and tools • A clear, simple way of explaining what they are doing and why"
       },
       {
         "type": "p",
@@ -1604,7 +1728,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• A calm, welcoming space with room for strollers and siblings\n• Kid-appropriate equipment and tables\n• Extra time set aside to answer questions\n• A willingness to coordinate care with pediatricians, teachers, or therapists when needed"
+        "text": "• A calm, welcoming space with room for strollers and siblings • Kid-appropriate equipment and tables • Extra time set aside to answer questions • A willingness to coordinate care with pediatricians, teachers, or therapists when needed"
       },
       {
         "type": "p",
@@ -1612,7 +1736,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• How do you adjust your approach for different ages?\n• How will you individualize a care plan for my child’s needs and goals?\n• How do you measure progress over time?\n• How do you support kids who play sports or carry heavy backpacks, especially in the fall?"
+        "text": "• How do you adjust your approach for different ages? • How will you individualize a care plan for my child’s needs and goals? • How do you measure progress over time? • How do you support kids who play sports or carry heavy backpacks, especially in the fall?"
       },
       {
         "type": "p",
@@ -1628,7 +1752,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Light fingertip pressure on specific joints\n• Gentle mobilization to guide movement\n• Soft-tissue work to relax tight muscles\n• Play-based movements to assess coordination"
+        "text": "• Light fingertip pressure on specific joints • Gentle mobilization to guide movement • Soft-tissue work to relax tight muscles • Play-based movements to assess coordination"
       },
       {
         "type": "p",
@@ -1656,7 +1780,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Comfort with sitting at a desk\n• Neck and shoulder tension from reading or screen time\n• Recovery from minor sports strains and sprains\n• General body awareness, balance, and coordination"
+        "text": "• Comfort with sitting at a desk • Neck and shoulder tension from reading or screen time • Recovery from minor sports strains and sprains • General body awareness, balance, and coordination"
       },
       {
         "type": "p",
@@ -1664,7 +1788,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Choosing and fitting backpacks so the straps, weight, and placement are appropriate\n• Basic stretching routines before and after sports\n• Simple posture habits for reading or using a tablet\n• Planning check-ins during busy school and sports seasons to stay ahead of overload"
+        "text": "• Choosing and fitting backpacks so the straps, weight, and placement are appropriate • Basic stretching routines before and after sports • Simple posture habits for reading or using a tablet • Planning check-ins during busy school and sports seasons to stay ahead of overload"
       },
       {
         "type": "p",
@@ -1691,12 +1815,12 @@ export const LIVE_ARTICLES = [
         "text": "If you are ready to support your child’s health with gentle, evidence-informed chiropractic care, our team at Your Health Now is here to help. Learn how a trusted pediatric chiropractor in Moorestown, NJ can address your child’s discomfort, improve mobility, and support their development. Schedule an appointment or ask questions about your child’s specific needs when you contact us today."
       }
     ],
+    seoDescription: "Learn what to look for in a pediatric chiropractor in Moorestown, NJ to support growth milestones with gentle, family-focused care and guidance.",
   },
   {
     slug: "pregnancy-chiropractor-visits-in-furlong",
     title: "Pregnancy Chiropractor Visits in Furlong for Pelvic Balance and Birth Prep",
     seoTitle: "Pregnancy Chiropractic Care for Pelvic Balance in Furlong",
-    documentTitle: "Pregnancy Chiropractic Care for Pelvic Balance in Furlong",
     excerpt: "Learn how a pregnancy chiropractor in Furlong, PA supports pelvic balance, mobility, and birth prep with gentle care and personalized guidance.",
     category: "Health & Wellness",
     date: "September 28, 2026",
@@ -1704,6 +1828,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/pregnancy-chiropractor-visits-in-furlong.jpg",
     imageAlt: "pregnant woman",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Pregnancy Chiropractic Care for Pelvic Balance in Furlong",
     related: [],
     body: [
       {
@@ -1740,7 +1865,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Low back pain or tightness\n• Pubic symphysis pain in the front of the pelvis\n• Hip pain or soreness when walking or rolling over\n• Sciatica or sharp, shooting pain into the leg\n• A sense of being “wobbly,” unstable, or uneven in the pelvis"
+        "text": "• Low back pain or tightness • Pubic symphysis pain in the front of the pelvis • Hip pain or soreness when walking or rolling over • Sciatica or sharp, shooting pain into the leg • A sense of being “wobbly,” unstable, or uneven in the pelvis"
       },
       {
         "type": "p",
@@ -1764,7 +1889,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Check how your pelvis and spine are aligned\n• Look at how your joints move when you walk or change positions\n• Feel for tight or guarded muscles around your hips and low back\n• Create a plan that shifts as you move through each trimester"
+        "text": "• Check how your pelvis and spine are aligned • Look at how your joints move when you walk or change positions • Feel for tight or guarded muscles around your hips and low back • Create a plan that shifts as you move through each trimester"
       },
       {
         "type": "p",
@@ -1772,7 +1897,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Less back, pelvic, and hip pain\n• Easier, more comfortable walking and sitting\n• Fewer posture-related headaches or upper back tension\n• More balanced space for baby to find a good position for birth"
+        "text": "• Less back, pelvic, and hip pain • Easier, more comfortable walking and sitting • Fewer posture-related headaches or upper back tension • More balanced space for baby to find a good position for birth"
       },
       {
         "type": "p",
@@ -1792,7 +1917,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Gentle pelvic and sacral adjustments to support more even motion\n• Soft-tissue work for tight muscles in the hips, glutes, and low back\n• Webster-style balancing approaches for the pelvis and surrounding tissues\n• Light stretching or guided movements to support better mobility"
+        "text": "• Gentle pelvic and sacral adjustments to support more even motion • Soft-tissue work for tight muscles in the hips, glutes, and low back • Webster-style balancing approaches for the pelvis and surrounding tissues • Light stretching or guided movements to support better mobility"
       },
       {
         "type": "p",
@@ -1804,7 +1929,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Avoiding direct pressure on your abdomen\n• Using belly-supporting pillows or table drops when helpful\n• Adjusting positions as your pregnancy progresses\n• Checking in often about how each position and touch feels"
+        "text": "• Avoiding direct pressure on your abdomen • Using belly-supporting pillows or table drops when helpful • Adjusting positions as your pregnancy progresses • Checking in often about how each position and touch feels"
       },
       {
         "type": "p",
@@ -1824,7 +1949,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• A detailed health history, including past injuries or surgeries\n• Questions about your pregnancy progress and any current concerns\n• Discussion of your birth preferences and what feels important to you\n• Review of any conditions that might affect how we care for you"
+        "text": "• A detailed health history, including past injuries or surgeries • Questions about your pregnancy progress and any current concerns • Discussion of your birth preferences and what feels important to you • Review of any conditions that might affect how we care for you"
       },
       {
         "type": "p",
@@ -1832,7 +1957,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Watching how you stand and walk to see your posture and gait\n• Light range-of-motion checks for your hips, low back, and pelvis\n• Gentle palpation of the spine and pelvic joints\n• Feeling for tight or guarded muscles and ligament tension"
+        "text": "• Watching how you stand and walk to see your posture and gait • Light range-of-motion checks for your hips, low back, and pelvis • Gentle palpation of the spine and pelvic joints • Feeling for tight or guarded muscles and ligament tension"
       },
       {
         "type": "p",
@@ -1856,7 +1981,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Specific training in prenatal and postnatal chiropractic care\n• Experience with techniques that focus on pelvic and sacral balance\n• A clear comfort with working alongside other birth professionals"
+        "text": "• Specific training in prenatal and postnatal chiropractic care • Experience with techniques that focus on pelvic and sacral balance • A clear comfort with working alongside other birth professionals"
       },
       {
         "type": "p",
@@ -1864,7 +1989,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• How do you approach pelvic balance in pregnancy?\n• How do you work with midwives, OBs or doulas?\n• What comfort measures do you use late in pregnancy?\n• Do you offer follow-up care after birth?"
+        "text": "• How do you approach pelvic balance in pregnancy? • How do you work with midwives, OBs or doulas? • What comfort measures do you use late in pregnancy? • Do you offer follow-up care after birth?"
       },
       {
         "type": "p",
@@ -1885,10 +2010,137 @@ export const LIVE_ARTICLES = [
     ],
   },
   {
+    slug: "soft-tissue-therapy-helps-desk-related-stiffness",
+    title: "How Soft Tissue Therapy in Saddle River, NJ Helps Desk-Related Stiffness",
+    seoTitle: "Ease Desk Stiffness With Targeted Soft Tissue Care",
+    excerpt: "Discover how soft tissue therapy in Saddle River, NJ can relieve desk-related stiffness, improve mobility, and support more comfortable daily movement",
+    category: "Health & Wellness",
+    date: "December 20, 2026",
+    readTime: 4,
+    image: "/images/articles/soft-tissue-therapy-helps-desk-related-stiffness.jpg",
+    imageAlt: "Soft Tissue Therapy",
+    author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Ease Desk Stiffness With Targeted Soft Tissue Care",
+    related: [],
+    body: [
+      {
+        "type": "h2",
+        "text": "Feel Looser and More Focused After Long Desk Days"
+      },
+      {
+        "type": "p",
+        "text": "Long hours at a computer can leave you feeling tight, achy, and distracted, even if you exercise regularly. Neck tension, stiff shoulders, upper-back discomfort, jaw clenching, forearm tightness, and hips that feel stuck after sitting are all common complaints we hear."
+      },
+      {
+        "type": "p",
+        "text": "At Your Health Now, we provide doctor-led chiropractic care, soft-tissue therapies, and root-cause-focused support for people who want to move more comfortably through their day. Soft tissue care is not a quick fix, but it may be one helpful part of a plan for improving daily movement and function."
+      },
+      {
+        "type": "h2",
+        "text": "Why Desk Work Creates Persistent Muscle Tension"
+      },
+      {
+        "type": "p",
+        "text": "Desk discomfort often builds slowly. A single workday may not feel like a big deal, but repeating the same posture day after day can add up. Screen time may encourage rounded shoulders, a forward head position, bent hips, and wrists held in one position while typing or using a mouse."
+      },
+      {
+        "type": "p",
+        "text": "Muscles and connective tissues can become irritated or guarded when they are asked to hold still for long periods. Stress, a workstation that does not fit your body well, limited movement, and poor recovery habits may all play a role."
+      },
+      {
+        "type": "p",
+        "text": "The spot that hurts is not always where the problem starts. During an evaluation, we may look at how different areas work together, including your:"
+      },
+      {
+        "type": "p",
+        "text": "• Neck, chest, shoulders, and upper back • Low back, hips, and glutes • Forearms, wrists, hands, and jaw • Movement habits during work and outside of work"
+      },
+      {
+        "type": "p",
+        "text": "This broader view can help us understand patterns that may be contributing to recurring stiffness."
+      },
+      {
+        "type": "h2",
+        "text": "How Soft Tissue Therapy in Saddle River, NJ Supports Movement"
+      },
+      {
+        "type": "p",
+        "text": "Soft tissue therapy in Saddle River, NJ involves hands-on care that may help address areas of muscle tightness, tenderness, and limited tissue movement. Rather than treating every person the same way, we begin by considering how your body moves, what your workday looks like, and where you feel discomfort."
+      },
+      {
+        "type": "p",
+        "text": "Our clinicians may assess posture, mobility, movement patterns, and areas where your body appears to be compensating. For example, shoulder discomfort may relate to tension through the chest, upper back, or neck. Forearm tightness may also connect with sustained wrist positioning or how you hold your shoulders while working."
+      },
+      {
+        "type": "p",
+        "text": "When clinically appropriate, soft-tissue work can complement chiropractic adjustments. These approaches may support joint mobility and muscle function as part of a fuller plan for stiffness tied to repetitive daily positions. The goal is not simply to chase a tight spot, but to better understand what may be keeping it from settling down."
+      },
+      {
+        "type": "h2",
+        "text": "What a Personalized Soft Tissue Visit May Include"
+      },
+      {
+        "type": "p",
+        "text": "Your visit starts with a conversation. We want to understand your symptoms, work demands, health history, activity level, and goals. From there, we examine your movement and the areas that seem most affected."
+      },
+      {
+        "type": "p",
+        "text": "Depending on your needs and response to care, treatment may include focused manual therapy for overworked muscles, myofascial restrictions, tender areas, or trigger points. We adjust the approach based on your comfort level and condition. Care should feel personalized, not like a one-size-fits-all routine."
+      },
+      {
+        "type": "p",
+        "text": "Support often continues beyond the treatment table. Based on your evaluation, we may discuss:"
+      },
+      {
+        "type": "p",
+        "text": "• Simple mobility work for stiff areas • Changes to posture or desk setup • More frequent movement during the workday • Strengthening or recovery habits that fit your routine • Follow-up care when it makes sense for your goals"
+      },
+      {
+        "type": "p",
+        "text": "Small changes can matter when they are practical enough to repeat consistently."
+      },
+      {
+        "type": "h2",
+        "text": "Support Better Workdays Between Appointments"
+      },
+      {
+        "type": "p",
+        "text": "The best desk position is often the next position. Staying in one “perfect” posture for hours can still leave you feeling stiff, so regular movement matters. Short breaks to stand, walk, roll your shoulders, gently move your neck, stretch your hips, or simply change positions may help break up long periods of sitting."
+      },
+      {
+        "type": "p",
+        "text": "Your workstation can also make a difference. We often encourage people to consider whether their screen is near eye level, whether the keyboard and mouse are easy to reach, and whether the lower back has comfortable support. Extended laptop use may be harder on the neck and shoulders when the screen sits low and the hands stay close together."
+      },
+      {
+        "type": "p",
+        "text": "Recovery is part of the picture, too. Stress, poor sleep, low hydration, and limited physical activity can affect how your body feels after a demanding day. Pay attention to patterns. You may notice more tightness after long meetings, travel, stressful deadlines, or hours without a chance to move."
+      },
+      {
+        "type": "h2",
+        "text": "Move More Comfortably with Personalized Care"
+      },
+      {
+        "type": "p",
+        "text": "Desk-related stiffness does not have to become your normal. When tightness, limited mobility, recurring discomfort, or reduced function continues despite your usual self-care, an evaluation may help clarify what is going on."
+      },
+      {
+        "type": "p",
+        "text": "A personalized plan may include soft tissue therapy, chiropractic care, or a combination based on your needs. Paying attention to your body’s patterns, moving regularly, and getting the right support can help you feel more comfortable at work, at home, and during the activities you enjoy."
+      },
+      {
+        "type": "h2",
+        "text": "Find Relief From Desk-Related Stiffness"
+      },
+      {
+        "type": "p",
+        "text": "At Your Health Now, we assess how tension and restricted movement may be affecting your daily comfort. Learn whether soft tissue therapy in Saddle River, NJ may fit your needs and support easier movement. To discuss your concerns and next steps with our team, contact us today."
+      }
+    ],
+  },
+  {
     slug: "spinal-decompression-therapy-disc-pain",
     title: "What Spinal Decompression Therapy in Haverford, PA Does for Disc Pain",
     seoTitle: "How Decompression Therapy Helps Relieve Disc Pain",
-    documentTitle: "How Decompression Therapy Helps Relieve Disc Pain",
     excerpt: "Learn how spinal decompression therapy in Haverford, PA reduces disc pressure, supports healing, and eases back pain without drugs or surgery",
     category: "Health & Wellness",
     date: "November 9, 2026",
@@ -1896,6 +2148,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/spinal-decompression-therapy-disc-pain.jpg",
     imageAlt: "Spinal Decompression",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "How Decompression Therapy Helps Relieve Disc Pain",
     related: [],
     body: [
       {
@@ -2156,7 +2409,6 @@ export const LIVE_ARTICLES = [
     slug: "sports-chiropractor-in-cherry-hill",
     title: "Sports Chiropractor in Cherry Hill: Building a Smarter Recovery Routine",
     seoTitle: "Smarter Sports Recovery Routines for Cherry Hill Athletes",
-    documentTitle: "Smarter Sports Recovery Routines for Cherry Hill Athletes",
     excerpt: "Learn how a sports chiropractor in Cherry Hill can support injury recovery, mobility, and performance with a personalized, proactive care routine.",
     category: "Health & Wellness",
     date: "December 14, 2026",
@@ -2164,6 +2416,7 @@ export const LIVE_ARTICLES = [
     image: "/images/articles/sports-chiropractor-in-cherry-hill.jpg",
     imageAlt: "Sports Chiropractor",
     author: "Dr. Chris Chianese, MS, DC, FMCP",
+    documentTitle: "Smarter Sports Recovery Routines for Cherry Hill Athletes",
     related: [],
     body: [
       {
@@ -2196,7 +2449,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Posture, joint mobility, and range of motion\n• Balance, muscle activation, and movement habits\n• Training volume, recent changes in activity, and recovery time\n• Previous injuries and areas that feel limited or uncomfortable"
+        "text": "• Posture, joint mobility, and range of motion • Balance, muscle activation, and movement habits • Training volume, recent changes in activity, and recovery time • Previous injuries and areas that feel limited or uncomfortable"
       },
       {
         "type": "p",
@@ -2240,7 +2493,7 @@ export const LIVE_ARTICLES = [
       },
       {
         "type": "p",
-        "text": "• Sleep habits and enough time to rest\n• Hydration and balanced nutrition\n• Gradual training progression rather than sudden spikes in activity\n• Rest days that may include gentle movement when appropriate\n• Stress levels and the demands of work, family, and travel"
+        "text": "• Sleep habits and enough time to rest • Hydration and balanced nutrition • Gradual training progression rather than sudden spikes in activity • Rest days that may include gentle movement when appropriate • Stress levels and the demands of work, family, and travel"
       },
       {
         "type": "p",
