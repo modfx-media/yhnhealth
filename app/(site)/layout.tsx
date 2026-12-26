@@ -94,6 +94,10 @@ export default async function SiteLayout({
       <body className="min-h-full flex flex-col font-sans bg-cream-light text-ink antialiased">
         <JsonLd data={orgGraph} />
         <Script
+          src="https://news.google.com/swg/js/v1/publisher.js"
+          strategy="afterInteractive"
+        />
+        <Script
           id="ga4-loader"
           src="https://www.googletagmanager.com/gtag/js?id=G-GX8PHZR3EG"
           strategy="afterInteractive"

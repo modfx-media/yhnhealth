@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { ArrowUpRight, Phone, MapPin, Mail, Clock, Video } from "lucide-react";
 import { TELEHEALTH_STATES } from "@/data/telehealth-states";
+import GoogleFavoritesButton from "@/components/GoogleFavoritesButton";
 
 /** Routes that render as standalone landing pages without the site chrome. */
 const BARE_ROUTES = ["/functional-medicine-special-offer"];
@@ -274,7 +275,13 @@ export default function Footer() {
 
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-3 px-6 py-5 text-[11px] uppercase tracking-[0.22em] text-white/50 md:flex-row lg:px-10">
-          <p>© {new Date().getFullYear()} Your Health Now. All rights reserved.</p>
+          <div
+            className="flex flex-wrap items-center justify-center gap-3 md:justify-start"
+            aria-label="Add Your Health Now to Google favorites"
+          >
+            <p>© {new Date().getFullYear()} Your Health Now. All rights reserved.</p>
+            <GoogleFavoritesButton theme="dark" className="normal-case tracking-normal opacity-90" />
+          </div>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-accent">Privacy</Link>
             <span className="h-3 w-px bg-white/20" />

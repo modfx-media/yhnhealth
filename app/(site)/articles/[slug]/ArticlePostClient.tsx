@@ -19,6 +19,7 @@ import {
   type Article,
   type ArticleBlock,
 } from "@/lib/articlesData";
+import GoogleFavoritesButton from "@/components/GoogleFavoritesButton";
 
 // Parses inline markdown-style links `[label](href)` into React nodes.
 // External URLs open in a new tab; internal paths use next/link.
@@ -257,10 +258,13 @@ export default function ArticlePostClient({
                   <ArrowLeft size={13} />
                   All Articles
                 </Link>
-                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-stone">
-                  <Share2 size={12} className="text-accent-dark" />
-                  Share with a friend
-                </span>
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-stone">
+                    <Share2 size={12} className="text-accent-dark" />
+                    Share with a friend
+                  </span>
+                  <GoogleFavoritesButton theme="light" className="normal-case tracking-normal" />
+                </div>
               </div>
             </article>
 
