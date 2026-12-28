@@ -29,7 +29,7 @@ export default function Page() {
               Privacy Policy
             </h1>
             <div className="mt-4 h-[3px] w-24 bg-accent" />
-            <p className="mt-4 text-sm text-stone">Last updated: December 16, 2026</p>
+            <p className="mt-4 text-sm text-stone">Last updated: December 28, 2026</p>
           </div>
         </section>
 
@@ -58,6 +58,33 @@ export default function Page() {
               Analytics and Google Search Console) to understand site traffic and improve
               the visitor experience. You can disable cookies in your browser settings; some
               site features may not function properly if cookies are disabled.
+            </p>
+
+            <h3>Microsoft Clarity</h3>
+            <p>
+              We partner with Microsoft Clarity and Microsoft Advertising to capture how
+              you use and interact with our website through behavioral metrics, heatmaps,
+              and session replay to improve and market our products/services.
+            </p>
+            <p>
+              Website usage data is captured using first- and third-party cookies and
+              other tracking technologies to determine the popularity of products/services
+              and online activity.
+            </p>
+            <p>
+              We also use this information for site optimization, fraud/security purposes,
+              and advertising.
+            </p>
+            <p>
+              For more information about how Microsoft collects and uses your data, visit
+              the Microsoft Privacy Statement at{" "}
+              <a
+                href="https://privacy.microsoft.com/en-US/privacystatement"
+                className="text-accent-dark"
+              >
+                https://privacy.microsoft.com/en-US/privacystatement
+              </a>
+              .
             </p>
 
             <h2>Data Security</h2>
