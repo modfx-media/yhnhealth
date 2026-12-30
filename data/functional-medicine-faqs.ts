@@ -2,7 +2,7 @@
 export const FUNCTIONAL_MEDICINE_FAQS: { q: string; a: string }[] = [
   {
     q: "What is functional medicine telehealth at Your Health Now?",
-    a: "Functional medicine telehealth is doctor-led Personalized Clinical Care with Dr. Chris Chianese, MS, DC, CPSC, IFM FMCP, delivered by secure video. Visits cover history, symptoms, goals, and whether a personalized care plan makes sense. Video does not shorten the agenda. It changes where you sit.",
+    a: "Functional medicine telehealth is doctor-led Personalized Clinical Care with Dr. Chris Chianese, DC, delivered by secure video. Visits cover history, symptoms, goals, and whether a personalized care plan makes sense. Video does not shorten the agenda. It changes where you sit.",
   },
   {
     q: "Which states can book a functional medicine video visit?",

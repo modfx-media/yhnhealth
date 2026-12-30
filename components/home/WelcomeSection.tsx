@@ -157,23 +157,6 @@ export default function WelcomeSection() {
             {PARAGRAPHS.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <p>
-              See both offices on the{" "}
-              <Link
-                href="/locations"
-                className="font-semibold text-brand underline decoration-accent/50 underline-offset-4 hover:text-accent-dark"
-              >
-                Merchantville, NJ and Chalfont, PA clinic locations
-              </Link>{" "}
-              page, or{" "}
-              <Link
-                href="/meet-the-doctor"
-                className="font-semibold text-brand underline decoration-accent/50 underline-offset-4 hover:text-accent-dark"
-              >
-                meet Dr. Chris, Dr. Marc, and Dr. Lillee Chianese
-              </Link>
-              .
-            </p>
           </div>
 
           {/* Pills */}

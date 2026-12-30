@@ -54,7 +54,7 @@ export default function MeetTeamSection() {
             >
               <Link
                 href={`/meet-the-doctor#${m.slug}`}
-                aria-label={`Read more about ${m.name}`}
+                aria-label={`Meet ${m.name} on the Your Health Now doctors page`}
                 className="block"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden">

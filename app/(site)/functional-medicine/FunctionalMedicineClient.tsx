@@ -10,6 +10,22 @@ import FMCPBadge from "@/components/FMCPBadge";
 import { TELEHEALTH_STATES } from "@/data/telehealth-states";
 import { FUNCTIONAL_MEDICINE_FAQS } from "@/data/functional-medicine-faqs";
 
+/** Live /functional-medicine/{state} URLs that are already in the sitemap. */
+const LIVE_TELEHEALTH_STATE_SLUGS = new Set([
+  "new-jersey",
+  "pennsylvania",
+  "florida",
+  "delaware",
+  "vermont",
+  "arizona",
+  "idaho",
+  "washington",
+  "washington-dc",
+]);
+const LIVE_TELEHEALTH_STATE_PAGES = TELEHEALTH_STATES.filter((state) =>
+  LIVE_TELEHEALTH_STATE_SLUGS.has(state.slug),
+);
+
 const PILLARS = [
   { icon: Atom, title: "Root-Cause Analysis", body: "We investigate biochemistry, gut health, hormones, and lifestyle to find why symptoms appear, not just what they look like." },
   { icon: Stethoscope, title: "Whole-Person Assessment", body: "A deep look that goes beyond a standard checkup: micronutrients, food sensitivity, hormonal health, and gut microbiome factors, translated into a personalized care plan." },
@@ -378,7 +394,7 @@ export default function FunctionalMedicineClient() {
               How functional medicine telehealth works.
             </h2>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-stone">
-              Functional medicine telehealth at Your Health Now is Personalized Clinical Care with Dr. Chris Chianese, MS, DC, CPSC, IFM FMCP. The consult, the history and symptom review, the decision about a care plan, and follow-up can all happen by secure video. In-person exams and chiropractic adjustments stay at the two clinics.
+              Functional medicine telehealth at Your Health Now is Personalized Clinical Care with Dr. Chris Chianese, DC. The consult, the history and symptom review, the decision about a care plan, and follow-up can all happen by secure video. In-person exams and chiropractic adjustments stay at the two clinics.
             </p>
           </FadeUp>
 
@@ -416,7 +432,7 @@ export default function FunctionalMedicineClient() {
               Open the page for the state where you live. Each page covers scheduling, whether a clinic is nearby, and what video care can and cannot include.
             </p>
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {TELEHEALTH_STATES.map((s) => (
+              {LIVE_TELEHEALTH_STATE_PAGES.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/functional-medicine/${s.slug}`}
