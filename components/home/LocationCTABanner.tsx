@@ -110,7 +110,7 @@ export default function LocationCTABanner() {
               href={loc.careHref}
               className="mt-5 text-[11px] font-bold uppercase tracking-[0.24em] text-white/85 underline-offset-4 hover:text-accent hover:underline"
             >
-              Chiropractic care in {loc.city}, {loc.state}
+              See the {loc.city}, {loc.state} clinic and both Your Health Now office locations
             </Link>
 
             {/* CTA */}

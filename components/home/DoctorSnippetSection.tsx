@@ -105,7 +105,7 @@ export default function DoctorSnippetSection() {
                 href="/meet-the-doctor#dr-chris"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-light"
               >
-                Read Full Bio
+                Meet Dr. Chris Chianese, DC, and the Your Health Now doctors
                 <ArrowUpRight
                   size={12}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

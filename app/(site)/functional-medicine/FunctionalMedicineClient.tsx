@@ -8,6 +8,23 @@ import { Breadcrumbs, BookingStrip, FadeUp } from "@/components/page/Primitives"
 import { useBookingPopup } from "@/components/BookingPopup";
 import FMCPBadge from "@/components/FMCPBadge";
 import { TELEHEALTH_STATES } from "@/data/telehealth-states";
+import { FUNCTIONAL_MEDICINE_FAQS } from "@/data/functional-medicine-faqs";
+
+/** Live /functional-medicine/{state} URLs that are already in the sitemap. */
+const LIVE_TELEHEALTH_STATE_SLUGS = new Set([
+  "new-jersey",
+  "pennsylvania",
+  "florida",
+  "delaware",
+  "vermont",
+  "arizona",
+  "idaho",
+  "washington",
+  "washington-dc",
+]);
+const LIVE_TELEHEALTH_STATE_PAGES = TELEHEALTH_STATES.filter((state) =>
+  LIVE_TELEHEALTH_STATE_SLUGS.has(state.slug),
+);
 
 const PILLARS = [
   { icon: Atom, title: "Root-Cause Analysis", body: "We investigate biochemistry, gut health, hormones, and lifestyle to find why symptoms appear, not just what they look like." },
@@ -77,7 +94,7 @@ export default function FunctionalMedicineClient() {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 className="mt-6 font-display text-5xl font-bold leading-[0.95] text-brand md:text-6xl lg:text-[5.5rem]"
               >
-                Functional <span className="font-script font-normal italic text-accent">Medicine.</span>
+                Functional Medicine Telehealth
               </motion.h1>
 
               <motion.p
@@ -365,6 +382,74 @@ export default function FunctionalMedicineClient() {
         </div>
       </section>
 
+      {/* Telehealth: how visits work, states, labs, pricing, and state-page links */}
+      <section className="relative bg-white">
+        <div className="mx-auto max-w-[1320px] px-6 py-20 lg:px-10 lg:py-24">
+          <FadeUp>
+            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.32em] text-accent-dark">
+              <Video size={12} />
+              Virtual Care
+            </p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight text-brand md:text-5xl">
+              How functional medicine telehealth works.
+            </h2>
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-stone">
+              Functional medicine telehealth at Your Health Now is Personalized Clinical Care with Dr. Chris Chianese, DC. The consult, the history and symptom review, the decision about a care plan, and follow-up can all happen by secure video. In-person exams and chiropractic adjustments stay at the two clinics.
+            </p>
+          </FadeUp>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <FadeUp>
+              <article className="h-full rounded-3xl border border-brand/10 bg-cream-light p-7 md:p-9">
+                <h3 className="font-display text-2xl font-bold text-brand">How a virtual visit works</h3>
+                <p className="mt-4 text-base leading-relaxed text-stone">
+                  New patients start with a free 30-minute consult, booked through Jane App or by calling (609) 651-7436. The call is a fit check. You talk through why you are calling, and Dr. Chris decides whether Personalized Clinical Care, a Health Optimization Program, or a different next step fits. It is not a treatment visit and it is not a diagnosis.
+                </p>
+                <p className="mt-4 text-base leading-relaxed text-stone">
+                  If you continue, the clinical visit reviews your health history, current symptoms, and goals. From there the work is a personalized care plan, ongoing clinical guidance, and close follow-up. That conversation can happen by secure video from any of the nine places we serve, or in person at Merchantville or Chalfont if you would rather be in the room. Clinic hours and the booking calendar are Eastern time, Monday through Friday, 7:30 a.m. to 8:00 p.m. If you live on Central, Mountain, or Pacific time, convert before you pick a slot. Time-zone notes for each place are on the state pages.
+                </p>
+              </article>
+            </FadeUp>
+            <FadeUp delay={0.08}>
+              <article className="h-full rounded-3xl border border-brand/10 bg-cream-light p-7 md:p-9">
+                <h3 className="font-display text-2xl font-bold text-brand">States served, labs, and pricing</h3>
+                <p className="mt-4 text-base leading-relaxed text-stone">
+                  Functional medicine telehealth is open to residents of New Jersey, Pennsylvania, Florida, Delaware, Vermont, Arizona, Idaho, Washington State, and Washington, D.C. The site describes that coverage as 9 states. The physical offices are in Merchantville, NJ and Chalfont, PA. Florida, Delaware, Vermont, Arizona, Idaho, Washington State, and Washington, D.C. are video only.
+                </p>
+                <p className="mt-4 text-base leading-relaxed text-stone">
+                  Labs follow the case. Diagnostic testing is selected case by case, not as one panel for every patient. If testing is appropriate, Dr. Chris explains what is needed and how it would be arranged during the consult or a follow-up. You do not travel to Merchantville or Chalfont for the video visits themselves.
+                </p>
+                <p className="mt-4 text-base leading-relaxed text-stone">
+                  Pricing starts with the free 30-minute consult. This site does not publish a fee schedule for later visits. Insurance coverage depends on your plan and the services involved. The free consult is where questions about insurance and payment are raised. No specific insurance benefit is promised here.
+                </p>
+              </article>
+            </FadeUp>
+          </div>
+
+          <FadeUp className="mt-10">
+            <h3 className="font-display text-2xl font-bold text-brand">Functional medicine telehealth by state</h3>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone">
+              Open the page for the state where you live. Each page covers scheduling, whether a clinic is nearby, and what video care can and cannot include.
+            </p>
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {LIVE_TELEHEALTH_STATE_PAGES.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/functional-medicine/${s.slug}`}
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-brand/10 bg-mist/40 px-5 py-4 transition-all hover:border-accent/40 hover:bg-white hover:shadow-card"
+                  >
+                    <span className="text-sm font-semibold text-brand">
+                      Functional medicine telehealth in {s.name}
+                    </span>
+                    <ArrowUpRight size={14} className="text-stone-light transition-colors group-hover:text-accent" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FadeUp>
+        </div>
+      </section>
+
       {/* States we serve by telehealth */}
       <section className="relative bg-mist/40">
         <div className="mx-auto max-w-[1320px] px-6 py-20 lg:px-10 lg:py-24">
@@ -412,6 +497,25 @@ export default function FunctionalMedicineClient() {
                   <ArrowUpRight size={14} className="text-stone-light transition-colors group-hover:text-accent" />
                 </Link>
               </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative bg-cream-light">
+        <div className="mx-auto max-w-[1320px] px-6 py-20 lg:px-10 lg:py-24">
+          <FadeUp>
+            <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-accent-dark">FAQ</p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight text-brand md:text-5xl">
+              Functional medicine telehealth questions.
+            </h2>
+          </FadeUp>
+          <div className="mt-10 divide-y divide-brand/10 rounded-3xl border border-brand/10 bg-white">
+            {FUNCTIONAL_MEDICINE_FAQS.map((item) => (
+              <div key={item.q} className="p-6 md:p-7">
+                <h3 className="font-display text-lg font-bold text-brand">{item.q}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-stone md:text-base">{item.a}</p>
+              </div>
             ))}
           </div>
         </div>
