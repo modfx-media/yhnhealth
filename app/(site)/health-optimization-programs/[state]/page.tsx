@@ -8,6 +8,8 @@ import { cmsMetadata } from "@/lib/cms/metadata";
 import { hoStateJsonLd } from "@/lib/schema";
 import { SITE_URL } from "@/lib/siteUrl";
 
+export const revalidate = 3600;
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {

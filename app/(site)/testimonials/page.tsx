@@ -7,6 +7,8 @@ import { GOOGLE_LOCATIONS } from "@/lib/reviews";
 import { REVIEWS, type Review } from "@/lib/testimonialsData";
 import TestimonialsClient from "./TestimonialsClient";
 
+export const revalidate = 3600;
+
 const PATH = "/testimonials";
 
 export async function generateMetadata(): Promise<Metadata> {

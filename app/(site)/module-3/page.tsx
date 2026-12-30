@@ -4,6 +4,8 @@ import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 import ModulePageBySlug from "@/components/page/ModulePageBySlug";
 
+export const revalidate = 3600;
+
 const PATH = "/module-3";
 
 export async function generateMetadata(): Promise<Metadata> {

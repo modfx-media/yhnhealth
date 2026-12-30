@@ -2,6 +2,8 @@ import { PUBLISHED_STATE_PAGES } from "@/content/states";
 import { HO_CONTENT_UPDATED } from "@/content/states/updated";
 import { SITE_URL } from "@/lib/siteUrl";
 
+export const revalidate = 3600;
+
 /** Published state guides only. Coming-soon states are not listed. */
 export function GET() {
   const urls = [

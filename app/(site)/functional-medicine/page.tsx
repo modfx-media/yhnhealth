@@ -4,6 +4,8 @@ import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 import FunctionalMedicineClient from "./FunctionalMedicineClient";
 
+export const revalidate = 3600;
+
 const PATH = "/functional-medicine";
 
 export async function generateMetadata(): Promise<Metadata> {

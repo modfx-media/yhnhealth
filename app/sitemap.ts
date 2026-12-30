@@ -11,7 +11,7 @@ import { queryPublishedPagesForSitemap, queryPublishedPostsForSitemap } from "@/
 import { isPublishDateLive } from "@/lib/ranked/dates";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const BASE = SITE_URL;
 
 function cmsSkip(meta?: { noIndex?: boolean | null; excludeFromSitemap?: boolean | null } | null) {

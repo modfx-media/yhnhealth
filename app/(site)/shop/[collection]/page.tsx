@@ -6,6 +6,8 @@ import { cmsMetadata } from "@/lib/cms/metadata";
 import { buildMetadata } from "@/lib/seoData";
 import { SHOP_COLLECTIONS, SHOP_PATH, shopCollection } from "@/lib/shop";
 
+export const revalidate = 3600;
+
 type Params = { collection: string };
 
 export function generateStaticParams(): Params[] {
