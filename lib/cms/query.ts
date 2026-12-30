@@ -1,6 +1,8 @@
-import { draftMode } from "next/headers";
+import { unstable_cache } from "next/cache";
+import type { Where } from "payload";
 import type { Page, Post } from "@/payload-types";
 import { isPublishDateLive } from "@/lib/ranked/dates";
+import { cmsCacheOptions } from "./cache";
 import { slugFromArticlePath } from "./paths";
 import { getCMS } from "./payload";
 import { withCMS } from "./safe";
@@ -9,75 +11,79 @@ export type RoutedContent =
   | { collection: "pages"; doc: Page }
   | { collection: "posts"; doc: Post };
 
-async function draftEnabled(): Promise<boolean> {
-  try {
-    const draft = await draftMode();
-    return draft.isEnabled;
-  } catch {
-    return false;
+export type PublishedGlobalSlug = "header" | "footer" | "site-settings";
+
+async function findRoutedContent(path: string, draft: boolean): Promise<RoutedContent | null> {
+  const payload = await getCMS();
+  const readOptions = draft ? { draft: true, overrideAccess: true } : { draft: false, overrideAccess: false };
+  const publishedOnly: Where[] = draft ? [] : [{ _status: { equals: "published" } }];
+
+  const pages = await payload.find({
+    collection: "pages",
+    where: { and: [{ path: { equals: path } }, ...publishedOnly] },
+    limit: 1,
+    depth: 1,
+    ...readOptions,
+  });
+
+  const page = pages.docs[0];
+  if (page && (draft || page._status === "published")) {
+    return { collection: "pages", doc: page as Page };
   }
+
+  const articleSlug = slugFromArticlePath(path);
+  const pathMatch: Where = articleSlug
+    ? {
+        or: [
+          { path: { equals: `/articles/${articleSlug}` } },
+          { path: { equals: `/blog/${articleSlug}` } },
+          { slug: { equals: articleSlug } },
+        ],
+      }
+    : { path: { equals: path } };
+  const posts = await payload.find({
+    collection: "posts",
+    where: { and: [pathMatch, ...publishedOnly] },
+    sort: "-publishDate",
+    limit: articleSlug ? 5 : 1,
+    depth: 2,
+    ...readOptions,
+  });
+
+  const post = articleSlug
+    ? posts.docs.find((doc) => doc.path === `/articles/${articleSlug}`) ||
+      posts.docs.find((doc) => doc.slug === articleSlug) ||
+      posts.docs.find((doc) => doc.path === `/blog/${articleSlug}`)
+    : posts.docs[0];
+  if (post && (draft || post._status === "published")) {
+    if (!draft && !isPublishDateLive(post.publishDate)) return null;
+    return { collection: "posts", doc: post as Post };
+  }
+
+  return null;
 }
 
-export async function queryRoutedContentByPath(path: string): Promise<RoutedContent | null> {
-  return withCMS(async () => {
-    const payload = await getCMS();
-    const isDraft = await draftEnabled();
+const getCachedRoutedContent = unstable_cache(
+  (path: string) => findRoutedContent(path, false),
+  ["cms-routed-content"],
+  cmsCacheOptions("cms:pages", "cms:posts"),
+);
 
-    const pages = await payload.find({
-      collection: "pages",
-      where: { path: { equals: path } },
-      limit: 1,
-      depth: 1,
-      draft: isDraft,
-      overrideAccess: isDraft,
-    });
-
-    const page = pages.docs[0];
-    if (page && (isDraft || page._status === "published")) {
-      return { collection: "pages", doc: page as Page };
-    }
-
-    const articleSlug = slugFromArticlePath(path);
-    const posts = await payload.find({
-      collection: "posts",
-      where: articleSlug
-        ? {
-            or: [
-              { path: { equals: `/articles/${articleSlug}` } },
-              { path: { equals: `/blog/${articleSlug}` } },
-              { slug: { equals: articleSlug } },
-            ],
-          }
-        : { path: { equals: path } },
-      sort: "-publishDate",
-      limit: articleSlug ? 5 : 1,
-      depth: 2,
-      draft: isDraft,
-      overrideAccess: isDraft,
-    });
-
-    const post = articleSlug
-      ? posts.docs.find((doc) => doc.path === `/articles/${articleSlug}`) ||
-        posts.docs.find((doc) => doc.slug === articleSlug) ||
-        posts.docs.find((doc) => doc.path === `/blog/${articleSlug}`)
-      : posts.docs[0];
-    if (post && (isDraft || post._status === "published")) {
-      if (!isDraft && !isPublishDateLive(post.publishDate)) return null;
-      return { collection: "posts", doc: post as Post };
-    }
-
-    return null;
-  }, null);
+export function queryRoutedContentByPath(path: string): Promise<RoutedContent | null> {
+  return withCMS(() => getCachedRoutedContent(path), null);
 }
 
-export async function queryPublishedPagesForSitemap() {
-  return withCMS(async () => {
+/** Uncached draft read for the dynamic draft preview route only. Never call from public render paths. */
+export function queryDraftRoutedContentByPath(path: string): Promise<RoutedContent | null> {
+  return withCMS(() => findRoutedContent(path, true), null);
+}
+
+const getCachedPublishedPagesForSitemap = unstable_cache(
+  async (): Promise<Page[]> => {
     const payload = await getCMS();
     const result = await payload.find({
       collection: "pages",
-      where: {
-        _status: { equals: "published" },
-      },
+      where: { _status: { equals: "published" } },
       limit: 5000,
       depth: 0,
       draft: false,
@@ -85,17 +91,21 @@ export async function queryPublishedPagesForSitemap() {
       pagination: false,
     });
     return result.docs as Page[];
-  }, [] as Page[]);
+  },
+  ["cms-sitemap-pages"],
+  cmsCacheOptions("cms:pages"),
+);
+
+export function queryPublishedPagesForSitemap(): Promise<Page[]> {
+  return withCMS(() => getCachedPublishedPagesForSitemap(), [] as Page[]);
 }
 
-export async function queryPublishedPostsForSitemap() {
-  return withCMS(async () => {
+const getCachedPublishedPostsForSitemap = unstable_cache(
+  async (): Promise<Post[]> => {
     const payload = await getCMS();
     const result = await payload.find({
       collection: "posts",
-      where: {
-        _status: { equals: "published" },
-      },
+      where: { _status: { equals: "published" } },
       limit: 2000,
       depth: 0,
       draft: false,
@@ -103,22 +113,31 @@ export async function queryPublishedPostsForSitemap() {
       pagination: false,
     });
     return result.docs as Post[];
-  }, [] as Post[]);
+  },
+  ["cms-sitemap-posts"],
+  cmsCacheOptions("cms:posts"),
+);
+
+export function queryPublishedPostsForSitemap(): Promise<Post[]> {
+  return withCMS(() => getCachedPublishedPostsForSitemap(), [] as Post[]);
 }
 
-export async function getPublishedGlobal<T>(slug: "header" | "footer" | "site-settings"): Promise<T | null> {
-  return withCMS(async () => {
+const getCachedPublishedGlobal = unstable_cache(
+  async (slug: PublishedGlobalSlug): Promise<unknown> => {
     const payload = await getCMS();
-    const isDraft = await draftEnabled();
     const doc = await payload.findGlobal({
       slug,
-      draft: isDraft,
-      overrideAccess: isDraft,
+      draft: false,
+      overrideAccess: false,
       depth: 1,
     });
-    if (!isDraft && doc && "_status" in doc && doc._status !== "published") {
-      return null;
-    }
-    return doc as T;
-  }, null);
+    if (doc && "_status" in doc && doc._status !== "published") return null;
+    return doc ?? null;
+  },
+  ["cms-global"],
+  cmsCacheOptions("cms:globals"),
+);
+
+export function getPublishedGlobal<T>(slug: PublishedGlobalSlug): Promise<T | null> {
+  return withCMS(async () => (await getCachedPublishedGlobal(slug)) as T | null, null);
 }

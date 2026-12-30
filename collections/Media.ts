@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 import path from "path";
 import { anyone, authenticated } from "@/lib/cms/access";
+import { cmsCollectionHooks } from "@/lib/cms/revalidate";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -10,6 +11,7 @@ export const Media: CollectionConfig = {
     read: anyone,
     update: authenticated,
   },
+  hooks: cmsCollectionHooks("media", () => null),
   fields: [
     {
       name: "alt",

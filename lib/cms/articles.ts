@@ -1,4 +1,6 @@
+import { unstable_cache } from "next/cache";
 import { ARTICLES, type Article } from "@/lib/articlesData";
+import { cmsCacheOptions } from "./cache";
 import { isPublishDateLive } from "@/lib/ranked/dates";
 import { getPublishedBlogPosts } from "@/lib/ranked/posts";
 import { blogPostToArticle } from "@/lib/ranked/to-article";
@@ -69,31 +71,38 @@ export function mergeArticles(fallback: Article[], cms: Article[]): Article[] {
   });
 }
 
-async function publishedCmsArticles(): Promise<Article[]> {
-  const payload = await getCMS();
-  const result = await payload.find({
-    collection: "posts",
-    where: { _status: { equals: "published" } },
-    sort: "-publishDate",
-    limit: 1000,
-    depth: 2,
-    draft: false,
-    overrideAccess: false,
-    pagination: false,
-  });
-  return (result.docs as Post[])
-    .filter((doc) => isPublishDateLive(doc.publishDate))
-    .map((doc) => postToArticle(doc));
-}
+const getCachedPublishedCmsArticles = unstable_cache(
+  async (): Promise<Article[]> => {
+    const payload = await getCMS();
+    const result = await payload.find({
+      collection: "posts",
+      where: { _status: { equals: "published" } },
+      sort: "-publishDate",
+      limit: 1000,
+      depth: 2,
+      draft: false,
+      overrideAccess: false,
+      pagination: false,
+    });
+    return (result.docs as Post[])
+      .filter((doc) => isPublishDateLive(doc.publishDate))
+      .map((doc) => postToArticle(doc));
+  },
+  ["cms-articles-index"],
+  cmsCacheOptions("cms:posts"),
+);
 
 /** Local articles plus published CMS posts. Same slug: CMS fields win, but a missing CMS image keeps the local file. A CMS copy of a local article is not listed twice. */
 export async function getArticlesForIndex(): Promise<Article[]> {
   const fallback = (await getPublishedBlogPosts().catch(() => [])).map(blogPostToArticle);
-  return withCMS(() => publishedCmsArticles().then((cms) => mergeArticles(fallback, cms)), fallback);
+  return withCMS(
+    async () => mergeArticles(fallback, await getCachedPublishedCmsArticles()),
+    fallback,
+  );
 }
 
-export async function getPublishedCmsArticleSlugs(): Promise<string[]> {
-  return withCMS(async () => {
+const getCachedPublishedCmsArticleSlugs = unstable_cache(
+  async (): Promise<string[]> => {
     const payload = await getCMS();
     const result = await payload.find({
       collection: "posts",
@@ -115,5 +124,11 @@ export async function getPublishedCmsArticleSlugs(): Promise<string[]> {
       if (slug) slugs.push(slug);
     }
     return slugs;
-  }, [] as string[]);
+  },
+  ["cms-article-slugs"],
+  cmsCacheOptions("cms:posts"),
+);
+
+export async function getPublishedCmsArticleSlugs(): Promise<string[]> {
+  return withCMS(() => getCachedPublishedCmsArticleSlugs(), [] as string[]);
 }
