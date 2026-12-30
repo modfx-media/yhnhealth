@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { ARTICLES, type Article } from "@/lib/articlesData";
 import { cmsCacheOptions } from "./cache";
 import { isPublishDateLive } from "@/lib/ranked/dates";
+import { getLocalBlogPosts } from "@/lib/ranked/local-posts";
 import { getPublishedBlogPosts } from "@/lib/ranked/posts";
 import { blogPostToArticle } from "@/lib/ranked/to-article";
 import type { Post } from "@/payload-types";
@@ -92,13 +93,18 @@ const getCachedPublishedCmsArticles = unstable_cache(
   cmsCacheOptions("cms:posts"),
 );
 
+function localArticlesFallback(): Article[] {
+  return getLocalBlogPosts()
+    .filter((post) => isPublishDateLive(post.publishDate))
+    .map(blogPostToArticle);
+}
+
 /** Local articles plus published CMS posts. Same slug: CMS fields win, but a missing CMS image keeps the local file. A CMS copy of a local article is not listed twice. */
 export async function getArticlesForIndex(): Promise<Article[]> {
-  const fallback = (await getPublishedBlogPosts().catch(() => [])).map(blogPostToArticle);
-  return withCMS(
-    async () => mergeArticles(fallback, await getCachedPublishedCmsArticles()),
-    fallback,
-  );
+  return withCMS(async () => {
+    const fallback = (await getPublishedBlogPosts()).map(blogPostToArticle);
+    return mergeArticles(fallback, await getCachedPublishedCmsArticles());
+  }, localArticlesFallback());
 }
 
 const getCachedPublishedCmsArticleSlugs = unstable_cache(
@@ -130,5 +136,5 @@ const getCachedPublishedCmsArticleSlugs = unstable_cache(
 );
 
 export async function getPublishedCmsArticleSlugs(): Promise<string[]> {
-  return withCMS(() => getCachedPublishedCmsArticleSlugs(), [] as string[]);
+  return getCachedPublishedCmsArticleSlugs();
 }

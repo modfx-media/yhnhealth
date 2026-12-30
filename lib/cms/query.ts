@@ -69,13 +69,14 @@ const getCachedRoutedContent = unstable_cache(
   cmsCacheOptions("cms:pages", "cms:posts"),
 );
 
+/** Throws on a database error. A successful lookup with no document returns null. */
 export function queryRoutedContentByPath(path: string): Promise<RoutedContent | null> {
-  return withCMS(() => getCachedRoutedContent(path), null);
+  return getCachedRoutedContent(path);
 }
 
 /** Uncached draft read for the dynamic draft preview route only. Never call from public render paths. */
 export function queryDraftRoutedContentByPath(path: string): Promise<RoutedContent | null> {
-  return withCMS(() => findRoutedContent(path, true), null);
+  return findRoutedContent(path, true);
 }
 
 const getCachedPublishedPagesForSitemap = unstable_cache(
@@ -96,8 +97,9 @@ const getCachedPublishedPagesForSitemap = unstable_cache(
   cmsCacheOptions("cms:pages"),
 );
 
+/** Throws on a database error so a failed sitemap regeneration keeps the previous sitemap. */
 export function queryPublishedPagesForSitemap(): Promise<Page[]> {
-  return withCMS(() => getCachedPublishedPagesForSitemap(), [] as Page[]);
+  return getCachedPublishedPagesForSitemap();
 }
 
 const getCachedPublishedPostsForSitemap = unstable_cache(
@@ -118,8 +120,9 @@ const getCachedPublishedPostsForSitemap = unstable_cache(
   cmsCacheOptions("cms:posts"),
 );
 
+/** Throws on a database error so a failed sitemap regeneration keeps the previous sitemap. */
 export function queryPublishedPostsForSitemap(): Promise<Post[]> {
-  return withCMS(() => getCachedPublishedPostsForSitemap(), [] as Post[]);
+  return getCachedPublishedPostsForSitemap();
 }
 
 const getCachedPublishedGlobal = unstable_cache(

@@ -11,16 +11,25 @@ import JsonLd from "@/components/JsonLd";
 import { articleJsonLd } from "@/lib/schema";
 import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
+import { isProductionBuild } from "@/lib/cms/safe";
+import { getLocalBlogPosts } from "@/lib/ranked/local-posts";
+import { RenderRoutedContent } from "@/components/cms/RenderRoutedContent";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const [local, cms] = await Promise.all([
-    getPublishedBlogSlugs().catch(() => [] as string[]),
-    getPublishedCmsArticleSlugs(),
-  ]);
-  return [...new Set([...local, ...cms])].map((slug) => ({ slug }));
+  try {
+    const [local, cms] = await Promise.all([
+      getPublishedBlogSlugs(),
+      getPublishedCmsArticleSlugs(),
+    ]);
+    return [...new Set([...local, ...cms])].map((slug) => ({ slug }));
+  } catch (error) {
+    if (!isProductionBuild()) throw error;
+    console.error("[articles] slug list failed during build; using local article slugs", error);
+    return getLocalBlogPosts().map((post) => ({ slug: post.slug }));
+  }
 }
 
 function ArticleNotFound() {
@@ -34,10 +43,21 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const posts = await getPublishedBlogPosts().catch(() => []);
+  let posts;
+  try {
+    posts = await getPublishedBlogPosts();
+  } catch (error) {
+    if (!isProductionBuild()) throw error;
+    posts = getLocalBlogPosts();
+  }
   const post = posts.find((p) => p.slug === slug);
   if (!post) {
-    const routed = await queryRoutedContentByPath(`/articles/${slug}`);
+    let routed = null;
+    try {
+      routed = await queryRoutedContentByPath(`/articles/${slug}`);
+    } catch (error) {
+      if (!isProductionBuild()) throw error;
+    }
     if (routed?.collection === "posts") {
       const canonical = canonicalSlugForCmsPost(routed.doc);
       if (canonical) {
@@ -83,19 +103,28 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
   const path = `/articles/${slug}`;
-  const posts = await getPublishedBlogPosts({ generateForSlug: slug }).catch(() => []);
+  let posts;
+  try {
+    posts = await getPublishedBlogPosts({ generateForSlug: slug });
+  } catch (error) {
+    if (!isProductionBuild()) throw error;
+    posts = getLocalBlogPosts();
+  }
   const post = posts.find((p) => p.slug === slug);
   if (!post) {
-    const routed = await queryRoutedContentByPath(path);
+    // A database error throws. notFound() runs only after a successful lookup with no document.
+    let routed = null;
+    try {
+      routed = await queryRoutedContentByPath(path);
+    } catch (error) {
+      if (!isProductionBuild()) throw error;
+    }
     if (routed?.collection === "posts") {
       const canonical = canonicalSlugForCmsPost(routed.doc);
       if (canonical) permanentRedirect(`/articles/${canonical}`);
+      return <RenderRoutedContent routed={routed} fallback={<ArticleNotFound />} />;
     }
-    return (
-      <CMSRoute path={path}>
-        <ArticleNotFound />
-      </CMSRoute>
-    );
+    return <ArticleNotFound />;
   }
   const all = posts.map(blogPostToArticle);
   const article = blogPostToArticle(post);

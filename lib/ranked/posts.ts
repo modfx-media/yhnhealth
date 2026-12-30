@@ -101,76 +101,68 @@ export async function getLiveRankedBlogPosts(
   opts: { generateCovers?: boolean; generateForSlug?: string } = {},
 ): Promise<BlogPostData[]> {
   if (!isRankedEnabled()) return []
-  if (!isRankedConfigured() && !projectId) return []
-  const id = projectId || process.env.RANKED_PROJECT_ID
-  if (!process.env.RANKED_API_KEY || !id) return []
-
-  try {
-    const items = await listRankedContent(id)
-    if (!rankedCalendarBelongsHere(items)) return []
-    const local = getLocalBlogPosts()
-    const candidates = items.filter(
-      (item) =>
-        shouldImportRankedItem(item, true, isBlogContentType, isRankedPostLive) &&
-        !duplicatesLocalPost(item.title, local),
-    )
-    const taken = new Set(local.map((p) => p.slug))
-    const reservedCovers = new Set(local.map((p) => p.coverImage))
-    const resolved = await Promise.all(
-      candidates.map(async (item) => {
-        let detail: RankedContentDetail | null = null
-        try {
-          detail = await getRankedContentDetail(item.id, id)
-        } catch (err) {
-          console.error(`[ranked] detail failed for ${item.id}`, err)
-        }
-        try {
-          const html = await resolveArticleHtml(item, detail)
-          if (!html) return null
-          return { source: detail ?? item, html }
-        } catch (err) {
-          console.error(`[ranked] article HTML failed for ${item.id}`, err)
-          return null
-        }
-      }),
-    )
-
-    const posts: BlogPostData[] = []
-    for (const row of resolved) {
-      if (!row) continue
-      const { source, html } = row
-      const slug = uniqueSlug(source.title, source.id, taken)
-      const post = htmlToBlogPost({
-        title: source.title,
-        html,
-        description: source.description,
-        publishDate: publishDateFromRanked(source.scheduled_date, source.created_at),
-        slug,
-        coverImage: source.featured_image_url,
-      })
-      if (!post) continue
-      const ownImage = source.featured_image_url?.trim()
-      if (ownImage) {
-        post.coverImage = ownImage
-      } else {
-        post.coverImage = await getRankedCoverImage({
-          contentId: source.id,
-          title: source.title,
-          slug,
-          generate: Boolean(opts.generateCovers) || opts.generateForSlug === slug,
-          reservedUrls: reservedCovers,
-        })
-      }
-      post.coverAlt = `${source.title} cover`
-      post.relatedPosts = relatedFromLocal(slug)
-      posts.push(post)
-      taken.add(slug)
-    }
-    return posts.filter((post) => isPublishDateLive(post.publishDate))
-  } catch (err) {
-    console.error('[ranked] failed to load content calendar', err)
-    return []
+  if (!isRankedConfigured() && !projectId) {
+    throw new Error('Ranked is enabled but RANKED_API_KEY or RANKED_PROJECT_ID is missing')
   }
+  const id = projectId || process.env.RANKED_PROJECT_ID
+  if (!process.env.RANKED_API_KEY || !id) {
+    throw new Error('Ranked is enabled but RANKED_API_KEY or project id is missing')
+  }
+
+  const items = await listRankedContent(id)
+  if (!rankedCalendarBelongsHere(items)) return []
+  const local = getLocalBlogPosts()
+  const candidates = items.filter(
+    (item) =>
+      shouldImportRankedItem(item, true, isBlogContentType, isRankedPostLive) &&
+      !duplicatesLocalPost(item.title, local),
+  )
+  const taken = new Set(local.map((p) => p.slug))
+  const reservedCovers = new Set(local.map((p) => p.coverImage))
+  const resolved = await Promise.all(
+    candidates.map(async (item) => {
+      const detail = await getRankedContentDetail(item.id, id)
+      const html = await resolveArticleHtml(item, detail)
+      if (!html) {
+        throw new Error(`[ranked] article HTML missing for ${item.id}`)
+      }
+      return { source: detail ?? item, html }
+    }),
+  )
+
+  const posts: BlogPostData[] = []
+  for (const row of resolved) {
+    const { source, html } = row
+    const slug = uniqueSlug(source.title, source.id, taken)
+    const post = htmlToBlogPost({
+      title: source.title,
+      html,
+      description: source.description,
+      publishDate: publishDateFromRanked(source.scheduled_date, source.created_at),
+      slug,
+      coverImage: source.featured_image_url,
+    })
+    if (!post) {
+      throw new Error(`[ranked] could not parse article HTML for ${source.id}`)
+    }
+    const ownImage = source.featured_image_url?.trim()
+    if (ownImage) {
+      post.coverImage = ownImage
+    } else {
+      post.coverImage = await getRankedCoverImage({
+        contentId: source.id,
+        title: source.title,
+        slug,
+        generate: Boolean(opts.generateCovers) || opts.generateForSlug === slug,
+        reservedUrls: reservedCovers,
+      })
+    }
+    post.coverAlt = `${source.title} cover`
+    post.relatedPosts = relatedFromLocal(slug)
+    posts.push(post)
+    taken.add(slug)
+  }
+  return posts.filter((post) => isPublishDateLive(post.publishDate))
 }
 
 export async function getLiveRankedBlogPost(slug: string): Promise<BlogPostData | undefined> {

@@ -9,6 +9,8 @@ import { canonicalSlugForCmsPost } from "@/lib/cms/articles";
 import { articlePublicPath } from "@/lib/cms/paths";
 import { queryPublishedPagesForSitemap, queryPublishedPostsForSitemap } from "@/lib/cms/query";
 import { isPublishDateLive } from "@/lib/ranked/dates";
+import { isProductionBuild } from "@/lib/cms/safe";
+import type { Page, Post } from "@/payload-types";
 
 
 export const revalidate = 3600;
@@ -20,10 +22,25 @@ function cmsSkip(meta?: { noIndex?: boolean | null; excludeFromSitemap?: boolean
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date("2026-09-02T12:00:00.000Z");
-  const [cmsPages, cmsPosts] = await Promise.all([
-    queryPublishedPagesForSitemap(),
-    queryPublishedPostsForSitemap(),
-  ]);
+  let cmsPages: Page[] = [];
+  let cmsPosts: Post[] = [];
+  let slugs: string[] = [];
+  try {
+    [cmsPages, cmsPosts, slugs] = await Promise.all([
+      queryPublishedPagesForSitemap(),
+      queryPublishedPostsForSitemap(),
+      getPublishedBlogSlugs(),
+    ]);
+  } catch (error) {
+    // A failed runtime read must throw so Next keeps the previous sitemap.
+    // During `next build`, fall back to the static URL list so the build succeeds.
+    if (!isProductionBuild()) throw error;
+    console.error("[sitemap] CMS or blog read failed during build; using the static URL list", error);
+    const { getLocalBlogPosts } = await import("@/lib/ranked/local-posts");
+    slugs = getLocalBlogPosts()
+      .filter((post) => isPublishDateLive(post.publishDate))
+      .map((post) => post.slug);
+  }
 
   const skip = new Set<string>();
   const cmsDates = new Map<string, Date>();
@@ -80,7 +97,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ].filter(Boolean) as MetadataRoute.Sitemap;
 
-  const slugs = await getPublishedBlogSlugs().catch(() => []);
   const articlePaths = new Set(slugs.map((slug) => `/articles/${slug}`));
   for (const path of cmsArticlePaths) articlePaths.add(path);
   const articles = [...articlePaths]
