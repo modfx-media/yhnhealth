@@ -37,9 +37,9 @@ export const SEO: Record<string, SeoEntry> = {
       "Ready to feel better? Reach out to your local chiro at Your Health Now. We serve patients across New Jersey and Pennsylvania. Schedule a visit today!",
   },
   "/functional-medicine": {
-    title: "Functional Medicine Doctor in Short Hills, NJ | YHN",
+    title: "Functional Medicine Telehealth in NJ, PA & Online | YHN",
     description:
-      "Your Health Now finds the root cause of your health issues. Work with our functional medicine doctor today! Serving Short Hills, NJ and beyond.",
+      "Doctor-led functional medicine telehealth from Your Health Now, with offices in Merchantville, NJ and Chalfont, PA and virtual care in 9 states. Book a free 30-minute consult.",
   },
   "/health-optimization-programs": {
     title: "Health Optimization Programs in NJ & PA | Your Health Now",

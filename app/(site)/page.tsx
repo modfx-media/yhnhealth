@@ -6,13 +6,15 @@ import { SITE_URL } from "@/lib/siteUrl";
 
 const PATH = "/";
 
+const HOME_TITLE = "Chiropractor in Chalfont, PA & Merchantville, NJ | Your Health Now";
+const HOME_DESCRIPTION =
+  "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Get doctor-led care for back pain, sciatica, and more.";
+
 const fallbackMetadata: Metadata = {
   title: {
-    absolute:
-      "Your Health Now | Chiropractic Care & Functional Medicine",
+    absolute: HOME_TITLE,
   },
-  description:
-    "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Get doctor-led care for back pain, sciatica, and more.",
+  description: HOME_DESCRIPTION,
   keywords: [
     "chiropractor chalfont pa",
     "chiropractor merchantville nj",
@@ -22,9 +24,8 @@ const fallbackMetadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
-    title: "Your Health Now | Chiropractic Care & Functional Medicine",
-    description:
-      "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Get doctor-led care for back pain, sciatica, and more.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: `${SITE_URL}/`,
     type: "website",
     siteName: "Your Health Now",
@@ -39,16 +40,30 @@ const fallbackMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Your Health Now | Chiropractic Care & Functional Medicine",
-    description:
-      "Your Health Now is a chiropractic and functional medicine clinic in Chalfont, PA and Merchantville, NJ. Get doctor-led care for back pain, sciatica, and more.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: ["/images/yhn-clone/your-health-now.jpg"],
   },
   robots: { index: true, follow: true },
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  return cmsMetadata(PATH, fallbackMetadata);
+  const meta = await cmsMetadata(PATH, fallbackMetadata);
+  return {
+    ...meta,
+    title: { absolute: HOME_TITLE },
+    description: HOME_DESCRIPTION,
+    openGraph: {
+      ...(typeof meta.openGraph === "object" ? meta.openGraph : {}),
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+    },
+    twitter: {
+      ...(typeof meta.twitter === "object" ? meta.twitter : {}),
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+    },
+  };
 }
 
 export default function HomePage() {

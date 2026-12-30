@@ -287,6 +287,85 @@ export function articleJsonLd(opts: {
 
 const DR_CHRIS_ID = `${SITE_URL}/meet-the-doctor#dr-chris`;
 
+function credential(name: string) {
+  return {
+    "@type": "EducationalOccupationalCredential",
+    name,
+  };
+}
+
+/** Person records for /meet-the-doctor. Credentials match the visible team bios. */
+export function meetTheDoctorJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/meet-the-doctor#dr-chris`,
+        name: "Dr. Chris Chianese",
+        honorificPrefix: "Dr.",
+        jobTitle: "Functional Medicine Physician and Chiropractic Physician",
+        url: `${SITE_URL}/meet-the-doctor#dr-chris`,
+        image: `${SITE_URL}/images/team/chris.webp`,
+        worksFor: { "@id": ORG_ID },
+        hasCredential: [
+          credential("MS Applied Nutrition"),
+          credential("Doctor of Chiropractic"),
+          credential("Certification in Patient-Specific Chiropractic (CPSC)"),
+          credential("FMCP (Functional Medicine Certified Professional)"),
+        ],
+        alumniOf: [
+          { "@type": "CollegeOrUniversity", name: "Marist College" },
+          { "@type": "CollegeOrUniversity", name: "Canisius College" },
+          { "@type": "CollegeOrUniversity", name: "Sherman College of Chiropractic" },
+        ],
+        memberOf: {
+          "@type": "Organization",
+          name: "Institute for Functional Medicine",
+          url: "https://www.ifm.org/",
+        },
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/meet-the-doctor#dr-marc`,
+        name: "Dr. Marc Chianese",
+        honorificPrefix: "Dr.",
+        jobTitle: "Chiropractic Physician",
+        url: `${SITE_URL}/meet-the-doctor#dr-marc`,
+        image: `${SITE_URL}/images/team/marc.webp`,
+        worksFor: { "@id": ORG_ID },
+        hasCredential: [
+          credential("MS Sport Health Science"),
+          credential("Doctor of Chiropractic"),
+          credential("Certification in Patient-Specific Chiropractic (CPSC)"),
+        ],
+        alumniOf: [
+          { "@type": "CollegeOrUniversity", name: "St. Joseph's University" },
+          { "@type": "CollegeOrUniversity", name: "Life University" },
+        ],
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/meet-the-doctor#dr-lillee`,
+        name: "Dr. Lillee Chianese",
+        honorificPrefix: "Dr.",
+        jobTitle: "Chiropractic Physician",
+        url: `${SITE_URL}/meet-the-doctor#dr-lillee`,
+        image: `${SITE_URL}/images/team/lillee.webp`,
+        worksFor: { "@id": ORG_ID },
+        hasCredential: [
+          credential("Doctor of Chiropractic"),
+          credential("Webster Technique Certified"),
+          credential("Active Release Technique (ART) Elite Provider"),
+          credential("Certification in Patient-Specific Chiropractic (CPSC)"),
+          credential("Nationally Registered Certified Medical Examiner (NRCME)"),
+        ],
+        alumniOf: [{ "@type": "CollegeOrUniversity", name: "Sherman College of Chiropractic" }],
+      },
+    ],
+  };
+}
+
 /** Schema graph for a /functional-medicine/{state} telehealth page. */
 export function stateTelehealthJsonLd(state: TelehealthState, reviewedDate: string) {
   const pageUrl = `${SITE_URL}/functional-medicine/${state.slug}`;
