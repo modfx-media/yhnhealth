@@ -8,6 +8,8 @@ import { cmsMetadata } from "@/lib/cms/metadata";
 import { hoHubJsonLd } from "@/lib/schema";
 import { SITE_URL } from "@/lib/siteUrl";
 
+export const revalidate = 3600;
+
 const PATH = "/states";
 
 export async function generateMetadata(): Promise<Metadata> {

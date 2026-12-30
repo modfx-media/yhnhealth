@@ -8,6 +8,7 @@ import {
 } from "@payloadcms/plugin-seo/fields";
 import { authenticated, authenticatedOrPublished } from "@/lib/cms/access";
 import { emptyStringToNull, emptyUniqueToNull } from "@/lib/cms/emptyToNull";
+import { cmsCollectionHooks } from "@/lib/cms/revalidate";
 import { previewFromPath } from "@/lib/cms/preview";
 import { PAGE_TEMPLATES } from "@/lib/cms/templates";
 
@@ -187,6 +188,7 @@ export const Pages: CollectionConfig = {
   ],
   hooks: {
     beforeValidate: [emptyUniqueToNull],
+    ...cmsCollectionHooks("pages", (doc) => doc?.path ?? null),
   },
   timestamps: true,
   versions: {

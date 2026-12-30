@@ -4,6 +4,8 @@ import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 import ContactClient from "./ContactClient";
 
+export const revalidate = 3600;
+
 const PATH = "/contact-us";
 
 export async function generateMetadata(): Promise<Metadata> {

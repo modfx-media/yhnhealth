@@ -4,6 +4,8 @@ import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 import { SITE_URL } from "@/lib/siteUrl";
 
+export const revalidate = 3600;
+
 const PATH = "/privacy-policy";
 
 const fallbackMetadata: Metadata = {

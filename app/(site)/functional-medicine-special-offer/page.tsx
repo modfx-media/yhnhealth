@@ -5,6 +5,8 @@ import FunctionalMedicineLPClient from "./FunctionalMedicineLPClient";
 import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 
+export const revalidate = 3600;
+
 const GOOGLE_ADS_ID = "AW-18270082937";
 
 const TITLE = "Functional Medicine Special Offer | Complimentary Consultation | Your Health Now";

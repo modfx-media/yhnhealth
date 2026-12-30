@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { authenticated, authenticatedOrPublished } from "@/lib/cms/access";
+import { cmsGlobalHooks } from "@/lib/cms/revalidate";
 
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
@@ -7,6 +8,7 @@ export const SiteSettings: GlobalConfig = {
     read: authenticatedOrPublished,
     update: authenticated,
   },
+  hooks: cmsGlobalHooks(),
   fields: [
     { name: "siteName", type: "text" },
     { name: "defaultOgImage", type: "text" },

@@ -2,6 +2,8 @@ import { SITE_URL } from "@/lib/siteUrl";
 import { TELEHEALTH_STATES } from "@/data/telehealth-states";
 import { PUBLISHED_STATE_PAGES } from "@/content/states";
 
+export const revalidate = 3600;
+
 /** Plain-text crawler guide for AI assistants (ChatGPT, Perplexity, Claude, etc). See GEO section of the SEO strategy guide. */
 export async function GET() {
   const stateLines = TELEHEALTH_STATES.map(

@@ -7,6 +7,8 @@ import { faqJsonLd } from "@/lib/schema";
 import { FUNCTIONAL_MEDICINE_FAQS } from "@/data/functional-medicine-faqs";
 import FunctionalMedicineClient from "./FunctionalMedicineClient";
 
+export const revalidate = 3600;
+
 const PATH = "/functional-medicine";
 const TITLE = "Functional Medicine Telehealth in NJ, PA & Online | YHN";
 const DESCRIPTION =

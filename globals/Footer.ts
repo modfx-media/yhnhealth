@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { authenticated, authenticatedOrPublished } from "@/lib/cms/access";
+import { cmsGlobalHooks } from "@/lib/cms/revalidate";
 
 const linkFields = [
   { name: "label", type: "text" as const },
@@ -12,6 +13,7 @@ export const Footer: GlobalConfig = {
     read: authenticatedOrPublished,
     update: authenticated,
   },
+  hooks: cmsGlobalHooks(),
   fields: [
     {
       name: "quickLinks",

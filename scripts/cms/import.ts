@@ -179,6 +179,7 @@ async function main() {
           payload.updateGlobal({
             slug: slug as "header" | "footer" | "site-settings",
             data,
+            context: { disableRevalidate: true },
             draft: true,
             overrideAccess: true,
           }),
@@ -218,6 +219,7 @@ async function main() {
               collection: record.collection,
               id: existing.id,
               data: cleaned,
+              context: { disableRevalidate: true },
               draft: true,
               overrideAccess: true,
             }),
@@ -228,6 +230,7 @@ async function main() {
             payload.create({
               collection: record.collection,
               data: cleaned,
+              context: { disableRevalidate: true },
               draft: true,
               overrideAccess: true,
             }),

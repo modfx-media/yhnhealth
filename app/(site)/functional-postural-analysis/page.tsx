@@ -5,7 +5,7 @@ import { cmsMetadata } from "@/lib/cms/metadata";
 import ServicePageBySlug from "@/components/page/ServicePageBySlug";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const PATH = "/functional-postural-analysis";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -6,6 +6,8 @@ import ThankYouClient from "./ThankYouClient";
 import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 
+export const revalidate = 3600;
+
 const GOOGLE_ADS_ID = "AW-18270082937";
 
 const TITLE = "Thank You - Consultation Booked | Your Health Now";

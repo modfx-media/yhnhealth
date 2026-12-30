@@ -10,6 +10,7 @@ import { authenticated, authenticatedOrPublished } from "@/lib/cms/access";
 import { emptyStringToNull, emptyUniqueToNull } from "@/lib/cms/emptyToNull";
 import { articlePublicPath, normalizeArticlePath } from "@/lib/cms/paths";
 import { previewFromPath } from "@/lib/cms/preview";
+import { cmsCollectionHooks } from "@/lib/cms/revalidate";
 
 function postPreviewPath(data: { slug?: unknown; path?: unknown } | null | undefined): string | null {
   return previewFromPath(
@@ -187,6 +188,7 @@ export const Posts: CollectionConfig = {
         return data;
       },
     ],
+    ...cmsCollectionHooks("posts", (doc) => articlePublicPath(doc ?? {})),
   },
   timestamps: true,
   versions: {
