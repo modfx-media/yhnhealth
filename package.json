@@ -6,7 +6,7 @@
     "dev": "next dev",
     "predev": "node scripts/sync-live-articles.mjs",
     "build": "next build",
-    "prebuild": "node scripts/sync-live-articles.mjs",
+    "prebuild": "node scripts/check-embeds.mjs && node scripts/sync-live-articles.mjs",
     "sync:articles": "node scripts/sync-live-articles.mjs",
     "start": "next start",
     "lint": "eslint",

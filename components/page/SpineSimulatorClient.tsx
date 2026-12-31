@@ -5,6 +5,9 @@ import { motion } from "motion/react";
 import { ArrowRight, Activity, Phone } from "lucide-react";
 import { Breadcrumbs, FadeUp } from "@/components/page/Primitives";
 
+// Self-hosted in public/; scripts/check-embeds.mjs fails the build if it goes missing.
+const SIMULATOR_SRC = "/content/chiromatrix/3d_spine/nerve_chart/index.htm";
+
 export default function SpineSimulatorClient() {
   return (
     <main>
@@ -63,7 +66,7 @@ export default function SpineSimulatorClient() {
             <FadeUp>
               <div className="overflow-hidden rounded-3xl border border-brand/10 shadow-card">
                 <iframe
-                  src="https://yhnhealth.com/content/chiromatrix/3d_spine/nerve_chart/index.htm"
+                  src={SIMULATOR_SRC}
                   title="3D Spine Simulator - Nerve Chart"
                   className="h-[720px] w-full bg-white"
                   loading="lazy"
@@ -74,7 +77,7 @@ export default function SpineSimulatorClient() {
                 Simulator content provided by ChiroMatrix. If the embed does not load, you
                 can{" "}
                 <a
-                  href="https://yhnhealth.com/content/chiromatrix/3d_spine/nerve_chart/index.htm"
+                  href={SIMULATOR_SRC}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent-dark underline"
